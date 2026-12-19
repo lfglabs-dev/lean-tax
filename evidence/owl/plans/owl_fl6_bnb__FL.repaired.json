@@ -1,0 +1,103 @@
+{
+ "years": [
+  {
+   "state": "FL",
+   "conv": "6929211/100",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "454923/20",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "sell": [
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "1888341/25",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "129313/20",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "sell": [
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "5757583/100",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "64326/25",
+   "whsaJill": "0",
+   "sell": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "100000",
+   "wiraJack": "0",
+   "wiraJill": "685603/5",
+   "wrothJack": "0",
+   "wrothJill": "1065911/100",
+   "whsaJack": "26451/10",
+   "whsaJill": "0",
+   "sell": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "9738441/50",
+   "wiraJill": "15339723/400",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "271917/100",
+   "whsaJill": "0",
+   "sell": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "23942861536906657927/97656250000000",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "0",
+   "whsaJill": "139764/25",
+   "sell": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  }
+ ]
+}

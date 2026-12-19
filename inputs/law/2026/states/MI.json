@@ -1,0 +1,73 @@
+{
+  "code": "MI",
+  "name": "Michigan",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+        "min_age": 59.5,
+        "cap_per_person": 135220,
+        "agi_limit": null,
+        "note": "MCL 206.30(1)(f), (10) as amended by 2023 PA 4: from tax year 2026 every taxpayer regardless of birth year may subtract public + private retirement benefits up to the indexed private maximum, $67,610 single / $135,220 per joint return for 2026, pooled between the spouses (joint_cap). IRA distributions qualify if the recipient is 59 1/2+ (Treasury); Treasury FAQ: a rollover from a regular IRA to a Roth IRA is an allowable subtraction. No income limit.",
+        "joint_cap": true
+      }
+    ],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 0,
+    "personal_exemption_per_person": 5900,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0.0425"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": false, "deductions": true, "credits": false},
+  "sources": [
+    {
+      "what": "Michigan Treasury calendar-year withholding information: 2026 rate 4.25%, personal exemption $5,900",
+      "url": "https://www.michigan.gov/taxes/business-taxes/withholding/calendar-year-tax-information",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Revenue Administrative Bulletin 2026-1 (retirement and pension benefits after 2023 PA 4 and 2025 PA 24): tax year 2026 and after, regardless of year of birth, combined public and private benefits deductible up to the inflation-adjusted private maximum ($65,897 / $131,794 in 2025)",
+      "url": "https://www.michigan.gov/taxes/rep-legal/rab/2026-revenue-administrative-bulletins/revenue-administrative-bulletin-2026-1",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Michigan Office of Retirement Services, PA 4 of 2023 FAQ: 2026 maximum $67,610 single / $135,220 joint, available to all retirees regardless of birth year",
+      "url": "https://www.michigan.gov/ors/public-act-4-of-2023-faq",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Treasury: IRA distributions qualify for the subtraction if the recipient is 59 1/2 or older (or disabled / SEPP / beneficiary); Roth IRA distributions not in AGI",
+      "url": "https://www.michigan.gov/taxes/iit/tax-guidance/tax-situations/retirement-and-pension-benefits/qualified-pension-distribution-requirements/individual-plans",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Treasury pension FAQ: 'Is a rollover from a regular IRA to a Roth IRA an allowable subtraction? You may qualify...' (subject to the birth-year limits, now fully phased in); joint filers use the older spouse's birth year",
+      "url": "https://www.michigan.gov/taxes/questions/iit/accordion/pension/withholding-for-pension-recipients-frequently-asked-questions-faqs",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Treasury treats 401(k)/403(b) distributions funded solely by elective deferrals (plan without retirement-age/service conditions) as non-qualifying; IRA distributions (incl. rollover IRAs) qualify at 59 1/2+ - model assumes all IRA withdrawals/conversions qualify; if Treasury traced 401(k)-rollover money the exclusion would shrink (low probability)",
+    "City income taxes (Detroit 2.4%; about two dozen other cities, mostly 1% for residents) - $0 outside those cities, ~$1,500-$4,500/yr if resident in Detroit",
+    "Michigan standard deduction alternative ($40,000 MFJ for those born 1953+ who reached 67) is inferior to the retirement subtraction here - $0",
+    "Homestead property tax credit is limited by total household resources well below this household's income - ~$0",
+    "Flat rate can be cut temporarily by the MCL 206.51 revenue trigger in later years - small"
+  ]
+}

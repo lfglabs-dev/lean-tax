@@ -1,0 +1,45 @@
+{
+  "code": "NH",
+  "name": "New Hampshire",
+  "year": 2026,
+  "has_income_tax": false,
+
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+
+  "deductions": {
+    "standard_deduction_mfj": 0,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+
+  "brackets_mfj": [[0, "0"]],
+
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+
+  "separate_ltcg_tax": null,
+
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+
+  "sources": [
+    {"what": "NH DRA, Interest & Dividends Tax: repealed (HB 2, 2023) for taxable periods beginning after December 31, 2024; returns are still due for 2024 and earlier", "url": "https://revenue.nh.gov/taxes-glance/interest-dividends-tax", "accessed": "2026-12-17"},
+    {"what": "NH DRA release on the 2023 tax law changes: HB 2 moves the I&D Tax repeal up to taxable periods beginning after Dec 31, 2024 (3% rate for periods ending on/after Dec 31, 2024)", "url": "https://revenue.nh.gov/news-and-media/nh-department-revenue-administration-develops-comprehensive-guide-detailing-2023-tax", "accessed": "2026-12-17"},
+    {"what": "Tax Foundation 2026 state income tax table (cross-check only: New Hampshire has no individual income tax)", "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/", "accessed": "2026-12-17"}
+  ],
+  "unmodeled": [
+    "New Hampshire never taxed wages. Its Interest & Dividends Tax (3% in 2024) is repealed for 2025 and later, so 2026 dividends and capital gains are untaxed: $0."
+  ]
+}

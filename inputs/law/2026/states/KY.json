@@ -1,0 +1,68 @@
+{
+  "code": "KY",
+  "name": "Kentucky",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+        "min_age": 0,
+        "cap_per_person": 31110,
+        "agi_limit": null,
+        "note": "KRS 141.019(1)(l); 740 instructions Sch. M line 9: up to $31,110 per taxpayer, any age, computed separately for each spouse; covers pensions, annuities, IRAs, 401(k) and 'income received from converting a regular IRA to a Roth IRA'."
+      }
+    ],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 6720,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0.035"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 40,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+  "sources": [
+    {
+      "what": "KY DOR 2026 Withholding Tax Formula (42A003, 10-2025): 2026 rate 3.5%, standard deduction $3,360",
+      "url": "https://revenue.ky.gov/Forms/2026%20Withholding%20Formula.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "KY DOR announcement (Sept 4, 2025): 2026 standard deduction $3,360 (KRS 141.081, inflation-adjusted)",
+      "url": "https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2026-Standard-Deduction.aspx",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 Form 740 instructions (latest published): pension income exclusion $31,110 per taxpayer incl. Roth conversions; Social Security exempt; one standard deduction on a joint return (status 3) vs one per spouse on a combined separate return (status 2, 'usually results in a lower tax'); OBBBA tips/overtime/car-loan deductions not allowed",
+      "url": "https://revenue.ky.gov/Forms/740%20Packet%20Instructions.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 Schedule ITC: personal tax credit 40 for each spouse 65 or over (and 40 if blind)",
+      "url": "https://revenue.ky.gov/Forms/Schedule%20ITC%20(2025).pdf",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Standard deduction set to 2 x $3,360 = $6,720, i.e. Filing Status 2 (married filing separately on a combined return), which the 740 instructions say usually gives lower tax; a true joint return (status 3) allows one $3,360. Needs each spouse to have >= $3,360 of KY income — $118/yr difference",
+    "Local occupational license taxes on wages (e.g. Louisville Metro ~2.2%, Lexington-Fayette 2.25%, many counties/cities ~1-2%), not on retirement income or investment income — roughly $1,500-$4,000/yr in the 2026-2028 wage years, $0 after",
+    "Pension exclusion is computed on Schedule P (can exceed $31,110) only for pre-1998 KY/federal government service credit — $0 assuming Jill's pension is private",
+    "Family size tax credit (income up to 133% of poverty threshold) — $0",
+    "2026 Form 740 not yet published; rate and standard deduction from DOR 2026 notices, exclusion statutory — $0 expected",
+    "Indexing: 'deductions' is false because the $31,110 pension exclusion is fixed in statute (KRS 141.019) and the model indexes exclusion caps with that flag; the $3,360-per-spouse standard deduction is CPI-indexed in law (KRS 141.081) - holding it at 2026 understates the deduction by ~$190-$1,000 in 2027-2031 (~$7-$35/yr of tax), smaller than the cap error avoided (up to ~$160 per person-year)."
+  ]
+}

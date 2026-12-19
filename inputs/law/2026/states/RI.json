@@ -1,0 +1,89 @@
+{
+  "code": "RI",
+  "name": "Rhode Island",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": {"exempt_if_agi_at_most": 138100},
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension"],
+        "min_age": 67,
+        "cap_per_person": 50000,
+        "agi_limit": 138100,
+        "note": "R.I. Gen. Laws 44-30-12(c)(9): up to $50,000 per individual of federally taxable pensions/annuities/401(k)/403(b)/457 (Form 1040 line 5b). The taxpayer must have reached SSA full retirement age (67 for anyone born 1960+). 2026 MFJ federal AGI limit $138,100 (all-or-nothing). IRAs, including Roth conversions, do not qualify (RI Pub 2026-01)."
+      }
+    ],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 32900,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65,
+    "standard_deduction_phaseout": {"agi_threshold": 257275, "reduction_per_dollar": "0.8832214765"}
+  },
+  "brackets_mfj": [[0, "0.0375"], [82050, "0.0475"], [186450, "0.0599"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "wage_payroll_tax": {"rate": "0.011", "wage_cap_per_person": 100000},
+  "indexing": {"brackets": true, "deductions": true, "credits": false},
+  "sources": [
+    {
+      "what": "RI Division of Taxation ADV 2025-22, inflation-adjusted amounts for TY2026: standard deduction MFJ $22,400; exemption $5,250; deduction/exemption phase-out $261,000-$290,800 (increment $7,450); uniform rate schedule 3.75% to $82,050, 4.75% to $186,450, 5.99% above (read via its Wayback Machine copy; tax.ri.gov blocks automated access)",
+      "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2025-11/ADV_2025_22_Inflation_Adjustments.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "RI Division of Taxation ADV 2026-24, items for TY2026: Social Security and pension/401(k)/annuity modification income limit $138,100 MFJ; 2026 rate schedule repeated; TY2027 high-income surtax; age requirement for SS modification eliminated from TY2027 (read via Wayback Machine copy)",
+      "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/ADV_2026_24_Inflation_Adjustments.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2026 RI-1040 instructions (Nov 2026 draft), Schedule M lines 1q (SS modification, full retirement age) and 1r (pension modification up to $50,000; only taxpayers born on or before Jan 1, 1960 qualify for 2026; AGI <= $138,100 MFJ) (read via Wayback Machine copy)",
+      "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/2026%201040R%20Instructions_112026_b.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "RI Publication 2026-01 Retirement Income Guide: $50,000 pension modification applied per individual; IRAs (traditional, Roth, SEP, SIMPLE) do not qualify; AGI threshold applies to joint AGI (read via Wayback Machine copy)",
+      "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-02/PUB_2026-01_Retirement_Income_Guide.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "RI Division of Taxation 2026 Summary of Legislative Changes (FY2027 budget, H 7127 Sub A Art. 6): SS modification age requirement removed for TY2027+; high-income surtax 1%/2%/3% over $1M for TY2027/2028/2029+ (read via Wayback Machine copy)",
+      "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-07/2026_summary_of_legislative_changes.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Tax Foundation, State Individual Income Tax Rates and Brackets 2026 (cross-check only): RI 3.75%/4.75% > $82,050/5.99% > $186,450; std ded $22,400; exemption $5,250; phase-out $261,000-$290,800",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "RI DLT TDI/TCI: withholding rate 1.1% of the first $100,000 of 2026 earnings (taxable wage base adjusted annually; 2027 not yet published - indexed with the 'brackets' flag)",
+      "url": "https://dlt.ri.gov/individuals/temporary-disability-caregiver-insurance/claimants/tdi-and-tci-tax-information",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "RI deduction/exemption phase-out (ADV 2025-22 amounts): standard deduction $22,400 and exemptions 2 x $5,250 are both reduced 20% for each $7,450 step (a partial step counting as a step) of modified federal AGI over $261,000, nothing left over $290,800. Encoded by folding the exemptions into the standard deduction ($32,900, both indexed alike) with a linear phase-out through the middle of each step: from $257,275 (= 261,000 - 7,450/2) at 32,900 x 20% / 7,450 = 0.88322 per $",
+      "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2025-11/ADV_2025_22_Inflation_Adjustments.pdf",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Standard deduction + exemptions phase-out ($261,000-$290,800) is encoded as a linear ramp through the middle of the 20% steps (exemptions folded into the standard deduction). Max error half a step: $3,290 of deduction (~$200/yr) near each step edge, and the ramp ends at $294,525 instead of $290,800. The step rounding (partial step = full step) is from the worksheet structure; tax.ri.gov could not be re-read in this pass to confirm it.",
+    "SS modification in 2026 also requires full retirement age (Jill reaches FRA 67 in 2033); the age test is not encoded. No effect in 2026 (no SS yet). The FY2027 budget removes the age test from TY2027, so the encoding matches 2027+ law. The $138,100 threshold is an all-or-nothing cliff, as encoded, and is indexed.",
+    "Pension modification: full retirement age is approximated by min_age 67 (FRA is 67 for anyone born 1960+). Only Form 1040 line 5b pension/annuity/401(k) income qualifies; IRA withdrawals and Roth conversions never do. Impact: $0 in 2026-2031, since Jill's pension starts in 2031 at age 65, before her FRA.",
+    "High-income surtax from TY2027 (1% in 2027, 2% in 2028, 3% from 2029 on RI taxable income over an indexed $1M) is not modeled. Impact: $0 unless taxable income exceeds $1M.",
+    "RI tax-table rounding below $100k of taxable income is not modeled. Impact: negligible."
+  ]
+}

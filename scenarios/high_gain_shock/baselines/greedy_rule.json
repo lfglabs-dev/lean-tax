@@ -1,0 +1,115 @@
+{
+ "years": [
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "spending": "120000",
+   "stateTaxPaid": "0",
+   "sell": [
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "spending": "102800",
+   "stateTaxPaid": "0",
+   "sell": [
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "spending": "528392/5",
+   "stateTaxPaid": "0",
+   "sell": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "spending": "543187/5",
+   "stateTaxPaid": "0",
+   "sell": [
+    "1605423483/16000",
+    "122715374448048210749/30718750000000000",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "spending": "2791981/25",
+   "stateTaxPaid": "0",
+   "sell": [
+    "0",
+    "1978958386978586467046283/30718750000000000000",
+    "666253117425917453328568539/15098265625000000000000",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "spending": "5740313/50",
+   "stateTaxPaid": "0",
+   "sell": [
+    "0",
+    "0",
+    "1296057100262980553745798399039/14841595109375000000000000",
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  }
+ ]
+}

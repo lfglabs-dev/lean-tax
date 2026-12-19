@@ -1,0 +1,59 @@
+{
+  "code": "OK",
+  "name": "Oklahoma",
+  "year": 2026,
+  "has_income_tax": true,
+
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+        "min_age": 0,
+        "cap_per_person": 10000,
+        "agi_limit": null,
+        "note": "Schedule 511-A line 6 'Other retirement income' (68 O.S. 2358; OAC 710:50-15-49(d)-(e)): each individual may exclude up to $10,000 of retirement benefits from IRC 401/403/408 (IRA)/457 plans, capped at the amount in federal AGI. No age test. Oklahoma government pensions share the same $10,000 cap (line 5). Roth conversions are treated here as 408 IRA distributions; no OTC rule addresses them directly."
+      }
+    ],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+
+  "deductions": {
+    "standard_deduction_mfj": 12700,
+    "personal_exemption_per_person": 1000,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+
+  "brackets_mfj": [[0, "0"], [7500, "0.025"], [9800, "0.035"], [14400, "0.045"]],
+
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+
+  "separate_ltcg_tax": null,
+
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+
+  "sources": [
+    {"what": "2026 Oklahoma Resident Individual Income Tax Packet (Form 511 instructions, OTC software-developer edition): what's new (top rate 4.5%), standard deduction MFJ $12,700, $1,000 per exemption, extra 65+ exemption only if federal AGI <= $25,000 MFJ (Roth conversion income excluded from that limit), Schedule 511-A line 2 (Social Security subtracted), lines 5-6 ($10,000 retirement exclusions incl. IRC 408 IRAs), 2026 tax tables", "url": "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/software-developers/Dev511-Pkt-26.pdf", "accessed": "2026-12-17"},
+    {"what": "Enrolled HB 2764 (2025), 68 O.S. 2355(D): from TY2026, MFJ 0% on first $7,500, 2.5% on next $2,300, 3.5% on next $4,600, 4.5% on remainder; 2355(E) 0.25-point rate cuts on SBOE revenue certification", "url": "https://www.oklegislature.gov/cf_pdf/2025-26%20ENR/hB/HB2764%20ENR.PDF", "accessed": "2026-12-17"},
+    {"what": "OAC 710:50-15-49, deduction for retirement income (qualifying plans incl. IRC 408; $10,000 per individual)", "url": "https://www.law.cornell.edu/regulations/oklahoma/OAC-710-50-15-49", "accessed": "2026-12-17"},
+    {"what": "Tax Foundation, State Individual Income Tax Rates and Brackets 2026 (cross-check only): OK 2.5% > $7,500, 3.5% > $9,800, 4.5% > $14,400; std ded $12,700", "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/", "accessed": "2026-12-17"}
+  ],
+
+  "unmodeled": [
+    "Roth conversions in the $10,000 retirement exclusion: no OTC guidance says whether they qualify. They are included here as IRC 408 IRA distributions. Impact if OTC disallowed them: up to $450/yr more tax for Jack in conversion years with no other IRA or pension income.",
+    "Extra $1,000 exemption per person 65+ applies only if federal AGI is $25,000 or less (MFJ, excluding conversion income). Impact: $0 for this household.",
+    "Oklahoma capital gain deduction (Schedule 511-A line 12) covers only Oklahoma-sourced assets: OK real property, or stock of OK-headquartered companies held 2+ years. Impact: $0 for a diversified portfolio.",
+    "HB 2764 trigger: rates fall 0.25 point after each SBOE certification (first possible preliminary certification December 2026, effective the January 1 after the February certification). Not reflected because brackets are not indexed. Impact: about -$0 to -$400/yr per cut.",
+    "Itemized deductions (capped at $17,000 except charity and medical), the sales tax relief credit and child credits are income-limited or irrelevant. Impact: $0."
+  ]
+}

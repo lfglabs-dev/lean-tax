@@ -1,0 +1,75 @@
+{
+  "code": "IN",
+  "name": "Indiana",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 0,
+    "personal_exemption_per_person": 1000,
+    "senior_exemption_per_person": 1000,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0.0295"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+  "by_year": {
+    "2027": {
+      "brackets_mfj": [[0, "0.029"]]
+    }
+  },
+  "sources": [
+    {
+      "what": "Indiana DOR rates page: individual adjusted gross income tax rate 2.95% for 2026, 2.90% in 2027 (IC 6-3-2-1)",
+      "url": "https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Indiana DOR seniors page: $1,000 exemption per taxpayer/spouse 65+; additional $500 per 65+ person if federal AGI < $40,000; Social Security, military, civil service deductions only (no general pension/IRA deduction)",
+      "url": "https://www.in.gov/dor/i-am-a/individual/seniors/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Indiana DOR deductions page: Social Security deducted; civil service annuity (62+, $16,000 less SS) and military deductions; homeowner property tax deduction up to $2,500",
+      "url": "https://secure.in.gov/dor/i-am-a/individual/deductions",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2026 IT-40 Schedule 3 (exemptions: $2,000 MFJ base = $1,000 per spouse, IC 6-3-1-3.5) — download blocked by Cloudflare from this network; listed on the 2026 forms page",
+      "url": "https://forms.in.gov/Download.aspx?id=17311",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Indiana DOR 2027 Volunteer Handbook (for TY2026, rev. Nov 2026): 2026 OBBBA-related deductions limited to tips, overtime, auto-loan interest; Social Security not taxed",
+      "url": "https://secure.in.gov/dor/files/volunteer-handbook.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Indiana DOR Departmental Notice #1 (effective Jan 1, 2027): 'For 2027, the state adjusted gross income tax rate for individuals is 2.90%' -> by_year 2027",
+      "url": "https://www.in.gov/dor/files/dn01.pdf",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "County income tax on residents (rate of the county of residence on Jan 1, roughly 0.5%-3.4%, e.g. Marion 2.02%; Departmental Notice #1) on Indiana AGI after exemptions, including IRA withdrawals and Roth conversions — roughly $1,500-$4,000/yr at $100k-$200k of income",
+    "Additional $500 exemption per 65+ person only if federal AGI < $40,000 — $0 at this income",
+    "Homeowner's residential property tax deduction (up to $2,500) or renter's deduction (up to $3,000) — up to ~$74/yr",
+    "No general pension/IRA exclusion; civil service annuity deduction (62+) and military deduction apply only to federal civilian/military retirement — $0 assuming Jill's pension is private",
+    "Unified tax credit for the elderly (income < $10,000) and 2026-only tips/overtime/car-loan deductions do not apply — $0",
+    "2026 IT-40 booklet published but not retrievable here (Cloudflare); exemption amounts are statutory and unchanged — $0 expected"
+  ]
+}

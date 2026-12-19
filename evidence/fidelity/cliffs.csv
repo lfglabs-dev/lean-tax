@@ -1,0 +1,107 @@
+probe,variant,target,case,quantity,ours,taxcalc,policyengine,agrees_to_the_cent,note
+irmaa_table,magi,217999,IRMAA-217999,medicare_premium_per_person,2434.80,,,yes,"tier starts at MAGI > 218,000; CMS 2026 table gives 2434.80/yr per person"
+irmaa_table,magi,218000,IRMAA-218000,medicare_premium_per_person,2434.80,,,yes,"tier starts at MAGI > 218,000; CMS 2026 table gives 2434.80/yr per person; jump from MAGI 217,999: +0.00"
+irmaa_table,magi,218001,IRMAA-218001,medicare_premium_per_person,3583.20,,,yes,"tier starts at MAGI > 218,000; CMS 2026 table gives 3583.20/yr per person; jump from MAGI 218,000: +1148.40"
+irmaa_table,magi,273999,IRMAA-273999,medicare_premium_per_person,3583.20,,,yes,"tier starts at MAGI > 274,000; CMS 2026 table gives 3583.20/yr per person"
+irmaa_table,magi,274000,IRMAA-274000,medicare_premium_per_person,3583.20,,,yes,"tier starts at MAGI > 274,000; CMS 2026 table gives 3583.20/yr per person; jump from MAGI 273,999: +0.00"
+irmaa_table,magi,274001,IRMAA-274001,medicare_premium_per_person,5319.60,,,yes,"tier starts at MAGI > 274,000; CMS 2026 table gives 5319.60/yr per person; jump from MAGI 274,000: +1736.40"
+irmaa_table,magi,341999,IRMAA-341999,medicare_premium_per_person,5319.60,,,yes,"tier starts at MAGI > 342,000; CMS 2026 table gives 5319.60/yr per person"
+irmaa_table,magi,342000,IRMAA-342000,medicare_premium_per_person,5319.60,,,yes,"tier starts at MAGI > 342,000; CMS 2026 table gives 5319.60/yr per person; jump from MAGI 341,999: +0.00"
+irmaa_table,magi,342001,IRMAA-342001,medicare_premium_per_person,7054.80,,,yes,"tier starts at MAGI > 342,000; CMS 2026 table gives 7054.80/yr per person; jump from MAGI 342,000: +1735.20"
+irmaa_table,magi,409999,IRMAA-409999,medicare_premium_per_person,7054.80,,,yes,"tier starts at MAGI > 410,000; CMS 2026 table gives 7054.80/yr per person"
+irmaa_table,magi,410000,IRMAA-410000,medicare_premium_per_person,7054.80,,,yes,"tier starts at MAGI > 410,000; CMS 2026 table gives 7054.80/yr per person; jump from MAGI 409,999: +0.00"
+irmaa_table,magi,410001,IRMAA-410001,medicare_premium_per_person,8790.00,,,yes,"tier starts at MAGI > 410,000; CMS 2026 table gives 8790.00/yr per person; jump from MAGI 410,000: +1735.20"
+irmaa_table,magi,749999,IRMAA-749999,medicare_premium_per_person,8790.00,,,yes,"tier starts at MAGI >= 750,000; CMS 2026 table gives 8790.00/yr per person"
+irmaa_table,magi,750000,IRMAA-750000,medicare_premium_per_person,9370.80,,,yes,"tier starts at MAGI >= 750,000; CMS 2026 table gives 9370.80/yr per person; jump from MAGI 749,999: +580.80"
+irmaa_table,magi,750001,IRMAA-750001,medicare_premium_per_person,9370.80,,,yes,"tier starts at MAGI >= 750,000; CMS 2026 table gives 9370.80/yr per person; jump from MAGI 750,000: +0.00"
+irmaa,ret,217999,CA-P-IRMAA-217999-ret (all 7 detailed states),agi,217999.00,217999.00,217999.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 2434.80/yr per person, 2434.80/yr for the 1 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,ss,217999,CA-P-IRMAA-217999-ss (all 7 detailed states),agi,217999.00,217999.00,217999.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 2434.80/yr per person, 4869.60/yr for the 2 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,work,217999,CA-P-IRMAA-217999-work (all 7 detailed states),agi,217999.00,217999.00,217999.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 2434.80/yr per person, 0.00/yr for the 0 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,ret,218000,CA-P-IRMAA-218000-ret (all 7 detailed states),agi,218000.00,218000.00,218000.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 2434.80/yr per person, 2434.80/yr for the 1 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,ss,218000,CA-P-IRMAA-218000-ss (all 7 detailed states),agi,218000.00,218000.00,218000.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 2434.80/yr per person, 4869.60/yr for the 2 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,work,218000,CA-P-IRMAA-218000-work (all 7 detailed states),agi,218000.00,218000.00,218000.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 2434.80/yr per person, 0.00/yr for the 0 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,ret,218001,CA-P-IRMAA-218001-ret (all 7 detailed states),agi,218001.00,218001.00,218001.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 3583.20/yr per person, 3583.20/yr for the 1 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,ss,218001,CA-P-IRMAA-218001-ss (all 7 detailed states),agi,218001.00,218001.00,218001.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 3583.20/yr per person, 7166.40/yr for the 2 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,work,218001,CA-P-IRMAA-218001-work (all 7 detailed states),agi,218001.00,218001.00,218001.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 3583.20/yr per person, 0.00/yr for the 0 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,ret,273999,CA-P-IRMAA-273999-ret (all 7 detailed states),agi,273999.00,273999.00,273999.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 3583.20/yr per person, 3583.20/yr for the 1 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,ret,274000,CA-P-IRMAA-274000-ret (all 7 detailed states),agi,274000.00,274000.00,274000.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 3583.20/yr per person, 3583.20/yr for the 1 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,ret,274001,CA-P-IRMAA-274001-ret (all 7 detailed states),agi,274001.00,274001.00,274001.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 5319.60/yr per person, 5319.60/yr for the 1 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,ret,341999,CA-P-IRMAA-341999-ret (all 7 detailed states),agi,341999.00,341999.00,341999.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 5319.60/yr per person, 5319.60/yr for the 1 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,ret,342000,CA-P-IRMAA-342000-ret (all 7 detailed states),agi,342000.00,342000.00,342000.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 5319.60/yr per person, 5319.60/yr for the 1 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,ret,342001,CA-P-IRMAA-342001-ret (all 7 detailed states),agi,342001.00,342001.00,342001.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 7054.80/yr per person, 7054.80/yr for the 1 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,ret,409999,CA-P-IRMAA-409999-ret (all 7 detailed states),agi,409999.00,409999.00,409999.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 7054.80/yr per person, 7054.80/yr for the 1 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,ret,410000,CA-P-IRMAA-410000-ret (all 7 detailed states),agi,410000.00,410000.00,410000.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 7054.80/yr per person, 7054.80/yr for the 1 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,ret,410001,CA-P-IRMAA-410001-ret (all 7 detailed states),agi,410001.00,410001.00,410001.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 8790.00/yr per person, 8790.00/yr for the 1 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,ret,749999,CA-P-IRMAA-749999-ret (all 7 detailed states),agi,749999.00,749999.00,749999.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 8790.00/yr per person, 8790.00/yr for the 1 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,ret,750000,CA-P-IRMAA-750000-ret (all 7 detailed states),agi,750000.00,750000.00,750000.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 9370.80/yr per person, 9370.80/yr for the 1 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+irmaa,ret,750001,CA-P-IRMAA-750001-ret (all 7 detailed states),agi,750001.00,750001.00,750001.00,yes,"our Medicare Part B+D if this MAGI is the look-back (t-2) MAGI: 9370.80/yr per person, 9370.80/yr for the 1 spouse(s) 65+. The oracles compute no IRMAA; they confirm the MAGI (= AGI)"
+niit,ret,249999,CA-P-NIIT-249999-ret (all 7 detailed states),niit,0.00,0.00,0.00,yes,
+niit,ret,249999,CA-P-NIIT-249999-ret (all 7 detailed states),agi,249999.00,249999.00,249999.00,yes,
+niit,work,249999,CA-P-NIIT-249999-work (all 7 detailed states),niit,0.00,0.00,0.00,yes,
+niit,work,249999,CA-P-NIIT-249999-work (all 7 detailed states),agi,249999.00,249999.00,249999.00,yes,
+niit,ret,250000,CA-P-NIIT-250000-ret (all 7 detailed states),niit,0.00,0.00,0.00,yes,
+niit,ret,250000,CA-P-NIIT-250000-ret (all 7 detailed states),agi,250000.00,250000.00,250000.00,yes,
+niit,work,250000,CA-P-NIIT-250000-work (all 7 detailed states),niit,0.00,0.00,0.00,yes,
+niit,work,250000,CA-P-NIIT-250000-work (all 7 detailed states),agi,250000.00,250000.00,250000.00,yes,
+niit,ret,250001,CA-P-NIIT-250001-ret (all 7 detailed states),niit,0.04,0.04,0.04,yes,
+niit,ret,250001,CA-P-NIIT-250001-ret (all 7 detailed states),agi,250001.00,250001.00,250001.00,yes,
+niit,work,250001,CA-P-NIIT-250001-work (all 7 detailed states),niit,0.04,0.04,0.04,yes,
+niit,work,250001,CA-P-NIIT-250001-work (all 7 detailed states),agi,250001.00,250001.00,250001.00,yes,
+addl_medicare,wages,249999,CA-P-AMT-249999 (all 7 detailed states),additional_medicare_tax,0.00,0.00,0.00,yes,
+addl_medicare,wages,250000,CA-P-AMT-250000 (all 7 detailed states),additional_medicare_tax,0.00,0.00,0.00,yes,
+addl_medicare,wages,250001,CA-P-AMT-250001 (all 7 detailed states),additional_medicare_tax,0.01,0.01,0.01,yes,
+senior_ded,two,149999,CA-P-SEN-149999-two (all 7 detailed states),senior_deduction,12000.00,12000.00,12000.00,yes,
+senior_ded,two,149999,CA-P-SEN-149999-two (all 7 detailed states),taxable_income,102499.00,102499.00,102499.00,yes,
+senior_ded,two,149999,CA-P-SEN-149999-two (all 7 detailed states),federal_income_tax,10543.73,10543.73,10543.73,yes,
+senior_ded,two,150000,CA-P-SEN-150000-two (all 7 detailed states),senior_deduction,12000.00,12000.00,12000.00,yes,
+senior_ded,two,150000,CA-P-SEN-150000-two (all 7 detailed states),taxable_income,102500.00,102500.00,102500.00,yes,
+senior_ded,two,150000,CA-P-SEN-150000-two (all 7 detailed states),federal_income_tax,10544.00,10544.00,10544.00,yes,
+senior_ded,two,150001,CA-P-SEN-150001-two (all 7 detailed states),senior_deduction,11999.88,11999.88,11999.88,yes,
+senior_ded,two,150001,CA-P-SEN-150001-two (all 7 detailed states),taxable_income,102501.12,102501.12,102501.12,yes,
+senior_ded,two,150001,CA-P-SEN-150001-two (all 7 detailed states),federal_income_tax,10544.30,10544.30,10544.30,yes,
+senior_ded,two,249999,CA-P-SEN-249999-two (all 7 detailed states),senior_deduction,0.12,0.12,0.12,yes,
+senior_ded,two,249999,CA-P-SEN-249999-two (all 7 detailed states),taxable_income,214498.88,214498.88,214498.88,yes,
+senior_ded,two,249999,CA-P-SEN-249999-two (all 7 detailed states),federal_income_tax,35563.75,35563.75,35563.75,yes,
+senior_ded,two,250001,CA-P-SEN-250001-two (all 7 detailed states),senior_deduction,0.00,0.00,0.00,yes,
+senior_ded,two,250001,CA-P-SEN-250001-two (all 7 detailed states),taxable_income,214501.00,214501.00,214501.00,yes,
+senior_ded,two,250001,CA-P-SEN-250001-two (all 7 detailed states),federal_income_tax,35564.22,35564.22,35564.22,yes,
+senior_ded,one,149999,CA-P-SEN-149999-one (all 7 detailed states),senior_deduction,6000.00,6000.00,6000.00,yes,
+senior_ded,one,149999,CA-P-SEN-149999-one (all 7 detailed states),taxable_income,110149.00,110149.00,110149.00,yes,
+senior_ded,one,149999,CA-P-SEN-149999-one (all 7 detailed states),federal_income_tax,12609.23,12609.23,12609.23,yes,
+senior_ded,one,150000,CA-P-SEN-150000-one (all 7 detailed states),senior_deduction,6000.00,6000.00,6000.00,yes,
+senior_ded,one,150000,CA-P-SEN-150000-one (all 7 detailed states),taxable_income,110150.00,110150.00,110150.00,yes,
+senior_ded,one,150000,CA-P-SEN-150000-one (all 7 detailed states),federal_income_tax,12609.50,12609.50,12609.50,yes,
+senior_ded,one,150001,CA-P-SEN-150001-one (all 7 detailed states),senior_deduction,5999.94,5999.94,5999.94,yes,
+senior_ded,one,150001,CA-P-SEN-150001-one (all 7 detailed states),taxable_income,110151.06,110151.06,110151.06,yes,
+senior_ded,one,150001,CA-P-SEN-150001-one (all 7 detailed states),federal_income_tax,12609.79,12609.79,12609.79,yes,
+senior_ded,one,249999,CA-P-SEN-249999-one (all 7 detailed states),senior_deduction,0.06,0.06,0.06,yes,
+senior_ded,one,249999,CA-P-SEN-249999-one (all 7 detailed states),taxable_income,216148.94,216148.94,216148.94,yes,
+senior_ded,one,249999,CA-P-SEN-249999-one (all 7 detailed states),federal_income_tax,35926.77,35926.77,35926.77,yes,
+senior_ded,one,250001,CA-P-SEN-250001-one (all 7 detailed states),senior_deduction,0.00,0.00,0.00,yes,
+senior_ded,one,250001,CA-P-SEN-250001-one (all 7 detailed states),taxable_income,216151.00,216151.00,216151.00,yes,
+senior_ded,one,250001,CA-P-SEN-250001-one (all 7 detailed states),federal_income_tax,35927.22,35927.22,35927.22,yes,
+ss_provisional,ira,31999,CA-P-SSB-31999 (all 7 detailed states),taxable_social_security,0.00,0.00,0.00,yes,
+ss_provisional,ira,32001,CA-P-SSB-32001 (all 7 detailed states),taxable_social_security,0.50,0.50,0.50,yes,
+ss_provisional,ira,43999,CA-P-SSB-43999 (all 7 detailed states),taxable_social_security,5999.50,5999.50,5999.50,yes,
+ss_provisional,ira,44001,CA-P-SSB-44001 (all 7 detailed states),taxable_social_security,6000.85,6000.85,6000.85,yes,
+cg0_top,ira,98899,CA-P-CG0-98899 (all 7 detailed states),taxable_income,98899.00,98899.00,98899.00,yes,
+cg0_top,ira,98899,CA-P-CG0-98899 (all 7 detailed states),federal_income_tax,5371.88,5371.88,5371.88,yes,
+cg0_top,ira,98900,CA-P-CG0-98900 (all 7 detailed states),taxable_income,98900.00,98900.00,98900.00,yes,
+cg0_top,ira,98900,CA-P-CG0-98900 (all 7 detailed states),federal_income_tax,5372.00,5372.00,5372.00,yes,
+cg0_top,ira,98901,CA-P-CG0-98901 (all 7 detailed states),taxable_income,98901.00,98901.00,98901.00,yes,
+cg0_top,ira,98901,CA-P-CG0-98901 (all 7 detailed states),federal_income_tax,5372.27,5372.27,5372.27,yes,
+age65,head,64,CA-P-AGE-64 (all 7 detailed states),taxable_income,37800.00,37800.00,37800.00,yes,
+age65,head,64,CA-P-AGE-64 (all 7 detailed states),federal_income_tax,2840.00,2840.00,2840.00,yes,
+age65,head,65,CA-P-AGE-65 (all 7 detailed states),taxable_income,30150.00,30150.00,30150.00,yes,
+age65,head,65,CA-P-AGE-65 (all 7 detailed states),federal_income_tax,2015.00,2015.00,2015.00,yes,
+wa_cg_std_ded,ret,289999,WA-P-WACG-289999-ret,state_income_tax,0.00,,0.00,yes,"model: 7% of LTCG over the WA.json exemption 290,000 (grid probe assumed 290,000), 9.9% on the part over a further $1,000,000"
+wa_cg_std_ded,work,289999,WA-P-WACG-289999-work,state_income_tax,0.00,,0.00,yes,"model: 7% of LTCG over the WA.json exemption 290,000 (grid probe assumed 290,000), 9.9% on the part over a further $1,000,000"
+wa_cg_std_ded,ret,290000,WA-P-WACG-290000-ret,state_income_tax,0.00,,0.00,yes,"model: 7% of LTCG over the WA.json exemption 290,000 (grid probe assumed 290,000), 9.9% on the part over a further $1,000,000"
+wa_cg_std_ded,work,290000,WA-P-WACG-290000-work,state_income_tax,0.00,,0.00,yes,"model: 7% of LTCG over the WA.json exemption 290,000 (grid probe assumed 290,000), 9.9% on the part over a further $1,000,000"
+wa_cg_std_ded,ret,290001,WA-P-WACG-290001-ret,state_income_tax,0.07,,0.07,yes,"model: 7% of LTCG over the WA.json exemption 290,000 (grid probe assumed 290,000), 9.9% on the part over a further $1,000,000"
+wa_cg_std_ded,work,290001,WA-P-WACG-290001-work,state_income_tax,0.07,,0.07,yes,"model: 7% of LTCG over the WA.json exemption 290,000 (grid probe assumed 290,000), 9.9% on the part over a further $1,000,000"
+wa_cg_std_ded,ret,291000,WA-P-WACG-291000-ret,state_income_tax,70.00,,70.00,yes,"model: 7% of LTCG over the WA.json exemption 290,000 (grid probe assumed 290,000), 9.9% on the part over a further $1,000,000"
+wa_cg_std_ded,work,291000,WA-P-WACG-291000-work,state_income_tax,70.00,,70.00,yes,"model: 7% of LTCG over the WA.json exemption 290,000 (grid probe assumed 290,000), 9.9% on the part over a further $1,000,000"
+wa_cg_surcharge,ret,1289999,WA-P-WACG-1289999-ret,state_income_tax,69999.93,,69999.93,yes,"model: 7% of LTCG over the WA.json exemption 290,000 (grid probe assumed 290,000), 9.9% on the part over a further $1,000,000"
+wa_cg_surcharge,ret,1290000,WA-P-WACG-1290000-ret,state_income_tax,70000.00,,70000.00,yes,"model: 7% of LTCG over the WA.json exemption 290,000 (grid probe assumed 290,000), 9.9% on the part over a further $1,000,000"
+wa_cg_surcharge,ret,1290001,WA-P-WACG-1290001-ret,state_income_tax,70000.10,,70000.10,yes,"model: 7% of LTCG over the WA.json exemption 290,000 (grid probe assumed 290,000), 9.9% on the part over a further $1,000,000"

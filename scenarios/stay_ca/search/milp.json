@@ -1,0 +1,142 @@
+{
+ "case": "stay_ca",
+ "kept_states": [
+  "CA",
+  "FL"
+ ],
+ "dominated_states": {
+  "NH": "FL",
+  "NV": "FL",
+  "SD": "FL",
+  "TN": "FL",
+  "TX": "FL",
+  "WY": "FL",
+  "AK": "FL",
+  "AL": "FL",
+  "AR": "FL",
+  "AZ": "FL",
+  "CO": "FL",
+  "CT": "FL",
+  "DC": "FL",
+  "DE": "FL",
+  "GA": "FL",
+  "HI": "FL",
+  "IA": "FL",
+  "ID": "FL",
+  "IL": "FL",
+  "IN": "FL",
+  "KS": "FL",
+  "KY": "FL",
+  "LA": "FL",
+  "MA": "FL",
+  "MD": "FL",
+  "ME": "FL",
+  "MI": "FL",
+  "MN": "FL",
+  "MO": "FL",
+  "MS": "FL",
+  "MT": "FL",
+  "NC": "FL",
+  "ND": "FL",
+  "NE": "FL",
+  "NJ": "FL",
+  "NM": "FL",
+  "NY": "FL",
+  "OH": "FL",
+  "OK": "FL",
+  "OR": "FL",
+  "PA": "FL",
+  "RI": "FL",
+  "SC": "FL",
+  "UT": "FL",
+  "VA": "FL",
+  "VT": "FL",
+  "WA": "FL",
+  "WI": "FL",
+  "WV": "FL"
+ },
+ "patterns": [
+  {
+   "pattern": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "tag": "WWWWWW",
+   "bounds_time_s": 1.1455504894256592,
+   "eps": {
+    "cols": 632,
+    "rows": 681,
+    "integers": 114,
+    "household_binaries": 90,
+    "state_block_binaries": 12,
+    "state_choice_binaries": 12,
+    "highs": {
+     "solver": "highs",
+     "status": "Optimal",
+     "time_s": 1.7622652053833008,
+     "obj_k": 896.5664500064942,
+     "bound_k": 896.5664500064942,
+     "gap": 0.0,
+     "nodes": 5,
+     "obj_usd": 896566.4500064942,
+     "bound_usd": 896566.4500064942
+    },
+    "scip": {
+     "solver": "scip",
+     "status": "optimal",
+     "time_s": 1.163440465927124,
+     "obj_k": 896.5664500064951,
+     "bound_k": 896.5664500064951,
+     "gap": 0.0,
+     "nodes": 1,
+     "obj_usd": 896566.4500064951,
+     "bound_usd": 896566.4500064951
+    },
+    "path": [
+     "CA",
+     "CA",
+     "CA",
+     "CA",
+     "CA",
+     "CA"
+    ]
+   },
+   "closure": {
+    "cols": 632,
+    "rows": 681,
+    "integers": 114,
+    "household_binaries": 90,
+    "state_block_binaries": 12,
+    "state_choice_binaries": 12,
+    "highs": {
+     "solver": "highs",
+     "status": "Optimal",
+     "time_s": 2.5650925636291504,
+     "obj_k": 896.5664500064942,
+     "bound_k": 896.5664500064942,
+     "gap": 0.0,
+     "nodes": 5,
+     "obj_usd": 896566.4500064942,
+     "bound_usd": 896566.4500064942
+    }
+   }
+  }
+ ],
+ "polish": [
+  {
+   "pattern": "WWWWWW",
+   "status": "problem is solved [optimal]",
+   "time_s": 0.05531144142150879,
+   "cmd": "/home/user/opt/soplex/bin/soplex --readmode=1 --solvemode=2 -f0 -o0 -X=/home/user/lean-tax/.work/search/stay_ca/work/polish_WWWWWW.sol /home/user/lean-tax/.work/search/stay_ca/work/polish_WWWWWW.lp",
+   "exact_violations": [],
+   "lp_objective": "14031264942601624766104208679/15650000000000000000000",
+   "lp_objective_usd": 896566.4500064936
+  }
+ ],
+ "best_pattern": "WWWWWW",
+ "wall_s": 6.9832024574279785
+}

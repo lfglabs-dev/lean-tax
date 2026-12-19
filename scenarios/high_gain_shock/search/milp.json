@@ -1,0 +1,142 @@
+{
+ "case": "high_gain_shock",
+ "kept_states": [
+  "CA",
+  "FL"
+ ],
+ "dominated_states": {
+  "NH": "FL",
+  "NV": "FL",
+  "SD": "FL",
+  "TN": "FL",
+  "TX": "FL",
+  "WY": "FL",
+  "AK": "FL",
+  "AL": "FL",
+  "AR": "FL",
+  "AZ": "FL",
+  "CO": "FL",
+  "CT": "FL",
+  "DC": "FL",
+  "DE": "FL",
+  "GA": "FL",
+  "HI": "FL",
+  "IA": "FL",
+  "ID": "FL",
+  "IL": "FL",
+  "IN": "FL",
+  "KS": "FL",
+  "KY": "FL",
+  "LA": "FL",
+  "MA": "FL",
+  "MD": "FL",
+  "ME": "FL",
+  "MI": "FL",
+  "MN": "FL",
+  "MO": "FL",
+  "MS": "FL",
+  "MT": "FL",
+  "NC": "FL",
+  "ND": "FL",
+  "NE": "FL",
+  "NJ": "FL",
+  "NM": "FL",
+  "NY": "FL",
+  "OH": "FL",
+  "OK": "FL",
+  "OR": "FL",
+  "PA": "FL",
+  "RI": "FL",
+  "SC": "FL",
+  "UT": "FL",
+  "VA": "FL",
+  "VT": "FL",
+  "WA": "FL",
+  "WI": "FL",
+  "WV": "FL"
+ },
+ "patterns": [
+  {
+   "pattern": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "tag": "WWWWWW",
+   "bounds_time_s": 0.46656179428100586,
+   "eps": {
+    "cols": 630,
+    "rows": 671,
+    "integers": 108,
+    "household_binaries": 85,
+    "state_block_binaries": 11,
+    "state_choice_binaries": 12,
+    "highs": {
+     "solver": "highs",
+     "status": "Optimal",
+     "time_s": 1.825920820236206,
+     "obj_k": 1502.5430451135455,
+     "bound_k": 1502.5430451135455,
+     "gap": 0.0,
+     "nodes": 9,
+     "obj_usd": 1502543.0451135456,
+     "bound_usd": 1502543.0451135456
+    },
+    "scip": {
+     "solver": "scip",
+     "status": "optimal",
+     "time_s": 4.729216575622559,
+     "obj_k": 1502.5430451135453,
+     "bound_k": 1502.5430451135453,
+     "gap": 0.0,
+     "nodes": 5,
+     "obj_usd": 1502543.0451135454,
+     "bound_usd": 1502543.0451135454
+    },
+    "path": [
+     "FL",
+     "FL",
+     "FL",
+     "FL",
+     "FL",
+     "FL"
+    ]
+   },
+   "closure": {
+    "cols": 630,
+    "rows": 671,
+    "integers": 108,
+    "household_binaries": 85,
+    "state_block_binaries": 11,
+    "state_choice_binaries": 12,
+    "highs": {
+     "solver": "highs",
+     "status": "Optimal",
+     "time_s": 1.5781257152557373,
+     "obj_k": 1502.5430451135508,
+     "bound_k": 1502.5430451135508,
+     "gap": 0.0,
+     "nodes": 11,
+     "obj_usd": 1502543.0451135507,
+     "bound_usd": 1502543.0451135507
+    }
+   }
+  }
+ ],
+ "polish": [
+  {
+   "pattern": "WWWWWW",
+   "status": "problem is solved [optimal]",
+   "time_s": 0.018891096115112305,
+   "cmd": "/home/user/opt/soplex/bin/soplex --readmode=1 --solvemode=2 -f0 -o0 -X=/home/user/lean-tax/.work/search/high_gain_shock/work/polish_WWWWWW.sol /home/user/lean-tax/.work/search/high_gain_shock/work/polish_WWWWWW.lp",
+   "exact_violations": [],
+   "lp_objective": "122841010358120348287424406532859020894476765291/81755401788730377111700000000000000000000",
+   "lp_objective_usd": 1502543.0451135456
+  }
+ ],
+ "best_pattern": "WWWWWW",
+ "wall_s": 8.725391864776611
+}

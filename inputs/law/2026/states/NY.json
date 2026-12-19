@@ -1,0 +1,126 @@
+{
+  "code": "NY",
+  "name": "New York (state tax only; NYC/Yonkers excluded)",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+        "min_age": 59.5,
+        "cap_per_person": 20000,
+        "agi_limit": null,
+        "note": "Pension, annuity and IRA income exclusion, Tax Law 612(c)(3-a) (IT-201 line 29). Up to $20,000 per spouse aged 59 1/2+, each on their own income; an unused part cannot be shifted to the other spouse. Covers periodic private pensions and periodic or lump-sum IRA distributions. The taxable amount of a traditional-to-Roth conversion qualifies at 59 1/2+ (TSB-M-98(7)I). No income limit."
+      }
+    ],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 16050,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+  "brackets_mfj": [
+    [0, "0.039"],
+    [17150, "0.044"],
+    [23600, "0.0515"],
+    [27900, "0.054"],
+    [161550, "0.059"],
+    [323200, "0.0685"],
+    [2155350, "0.0965"],
+    [5000000, "0.103"],
+    [25000000, "0.109"]
+  ],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "recapture": [
+    {"agi_threshold": 107650, "rate": "0.00666", "cap": 333},
+    {"agi_threshold": 161550, "rate": "0.01614", "cap": 807},
+    {"agi_threshold": 323200, "rate": "0.06142", "cap": 3071}
+  ],
+  "separate_ltcg_tax": null,
+  "wage_payroll_tax": {"rate": "0.00432", "wage_cap_per_person": 95349.54},
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+  "by_year": {
+    "2027": {
+      "brackets_mfj": [
+        [0, "0.038"],
+        [17150, "0.043"],
+        [23600, "0.0505"],
+        [27900, "0.053"],
+        [161550, "0.058"],
+        [323200, "0.0685"],
+        [2155350, "0.0965"],
+        [5000000, "0.103"],
+        [25000000, "0.109"]
+      ],
+      "recapture": [
+        {"agi_threshold": 107650, "rate": "0.00666", "cap": 333},
+        {"agi_threshold": 161550, "rate": "0.01616", "cap": 808},
+        {"agi_threshold": 323200, "rate": "0.06786", "cap": 3393}
+      ],
+      "wage_payroll_tax": {"rate": "0.00452", "wage_cap_per_person": 99958.04}
+    }
+  },
+  "sources": [
+    {
+      "what": "2026 IT-201-I: NYS tax rate schedule MFJ (3.9% to $17,150; 4.4% to $23,600; 5.15% to $27,900; 5.4% to $161,550; 5.9% to $323,200; 6.85% to $2,155,350; 9.65% to $5M; 10.3% to $25M; 10.9% above); standard deduction table $16,050 MFJ; line 29 pension/annuity/IRA exclusion; Tax computation worksheets 1-3 for NY AGI > $107,650",
+      "url": "https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Tax Law 601(a)(1)(vii) (2026 MFJ rates), (a)(1)(viii) (2027-2032 rates), (d-5)(1) (2026 MFJ supplemental tax: recapture base/incremental benefit) and (d-6)(1) (2027-2032)",
+      "url": "https://www.nysenate.gov/legislation/laws/TAX/601",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "TSB-M-98(7)I, New York Tax Treatment of Roth IRAs (Dec 24, 1998): conversion income is taxable as federally and up to $20,000 of it can be excluded if the taxpayer is 59 1/2 at the time of the conversion",
+      "url": "https://www.tax.ny.gov/pdf/memos/income/m98_7i.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Tax Foundation 2026 state income tax table (cross-check only: same 9 MFJ brackets, $16,050 standard deduction, notes tax benefit recapture)",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2026 IT-201-I tax computation worksheets 1-3 (MFJ, NYS AGI > $107,650): worksheet 1 (TI <= $161,550) tax = T(TI) + (5.4% x TI - T(TI)) x min(1, (AGI - 107,650)/50,000) [= $333 x fraction for TI >= $27,900]; worksheet 2 (TI $161,550-$323,200) recapture base $333 + incremental $807 x min(1,(AGI-161,550)/50,000); worksheet 3 (TI $323,200-$2,155,350) base $1,140 + incremental $3,071 x min(1,(AGI-323,200)/50,000). Encoded as recapture entries ($333 / $807 / $3,071 ramped over $50,000 of AGI)",
+      "url": "https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Tax Law 601(a)(1)(viii) (MFJ rates for tax years 2027-2032: 3.8% / 4.3% / 5.05% / 5.3% / 5.8% on the same brackets, 6.85%+ unchanged) and 601(d-6)(1) (2027-2032 recapture: $0/$333 for TI $27,900-161,550, $333/$808 for $161,550-323,200, $1,141/$3,393 for $323,200-2,155,350) -> by_year 2027",
+      "url": "https://www.nysenate.gov/legislation/laws/TAX/601",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "NY Workers' Compensation Board / DFS: 2026 Paid Family Leave employee contribution 0.432% of wages, annual maximum $411.91 (wage cap = 411.91 / 0.00432 = $95,349.54); 2027: 0.452%, maximum $451.81 (cap $99,958.04) -> by_year 2027",
+      "url": "https://www.wcb.ny.gov/content/main/forms/PFLDocs/pfl-pay-deduction-notice-2026.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "NY WCB press release: 2027 Paid Family Leave employee contribution 0.452% of wages, annual maximum $451.81",
+      "url": "https://www.wcb.ny.gov/content/main/PressRe/paid-family-leave-2027.jsp",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Supplemental tax ('tax benefit recapture'): encoded as three AGI-ramped recapture entries (worksheets 1-3). In law tiers 2 and 3 apply only when NY taxable income exceeds $161,550 / $323,200; the model's recapture depends on AGI only, so when AGI > $161,550 but taxable income is still <= $161,550 (e.g. $20k-$40k of pension/IRA exclusions plus the $16,050 deduction) it overstates NY tax by min($807, 1.614% x (AGI - 161,550)), up to $807/yr; exact otherwise apart from the 4-decimal rounding of the phase-in fraction and worksheet 1 for TI < $27,900 (not reachable at AGI > $107,650 here). Tiers for TI > $2,155,350: $0 here.",
+    "2033+ rates and recapture amounts revert (Tax Law 601(a)(1)(viii) ends with 2032): outside the 2026-2031 horizon.",
+    "New York City resident income tax (3.078%-3.876%) and the Yonkers resident surcharge (16.75% of NYS tax) are excluded. $0 outside NYC/Yonkers; roughly $4,000-$7,000/yr if living in NYC.",
+    "Pensions from NY State/local governments and from the federal government are fully exempt (IT-201 line 26), not limited to $20,000. If Jill's pension is public, the excess over the $20k cap (shared with IRA income) is also exempt: about 5.4-5.9% of that excess.",
+    "Only pension/IRA income received on or after the day the person turns 59 1/2 qualifies. Jill (born 1966) turns 59 1/2 between Jul 2025 and Jun 2026, so a 2026 exclusion may be partial; the model uses age at year end. $0-$1,180 in 2026 only, and only if Jill has IRA/pension income in early 2026.",
+    "NY household credit (federal AGI <= $32,000), NY itemized deductions, and the 414(h) add-back (public-employee contributions only): $0 for this household.",
+    "Disability benefits (DBL) employee contribution 0.5% of wages, max $0.60/week: $31.20 per working spouse per year in 2026-2028 - not encoded (one payroll rate/cap per state)."
+  ]
+}

@@ -1,0 +1,1 @@
+{"name": "multi_move_col", "description": "Up to three moves; spending scales with each state's cost of living; 2026-2027 wages require living in California.", "max_moves": 3, "col_enabled": true, "wages_tied_to_home": [2026, 2027], "shock": null}

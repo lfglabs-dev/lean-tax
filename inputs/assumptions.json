@@ -1,0 +1,16 @@
+{
+  "_note": "Defaults. Edit freely; every scenario re-runs from these values.",
+  "inflation": "0.028",
+  "returns": {
+    "_source": "Owl 'conservative' fixed rates: stocks 6%, bonds 4%; initial allocations Jack 60/40, Jill 50/50 (glide path ignored over 6 years)",
+    "jack": "0.052",
+    "jill": "0.050",
+    "joint": "0.051"
+  },
+  "dividend_yield": "0.017",
+  "spending_floor_2026": 100000,
+  "move_cost_2026": 20000,
+  "index_law_after_2026": true,
+  "medicare_growth": "0.028",
+  "col_source": "inputs/law/col_rpp.json"
+}

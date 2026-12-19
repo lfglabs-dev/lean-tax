@@ -1,0 +1,92 @@
+{
+  "code": "ND",
+  "name": "North Dakota",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0.4",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": "federal",
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0"], [82800, "0.0195"], [304850, "0.025"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": true, "deductions": true, "credits": false},
+  "by_year": {
+    "2028": {
+      "income_base": {
+        "retirement_exclusions": [
+          {
+            "applies_to": ["pension", "ira_distributions", "roth_conversions", "investment_income"],
+            "min_age": 65,
+            "cap_per_person": 6000,
+            "joint_cap": false,
+            "cap_phaseout": {"agi_threshold": 150000, "reduction_per_dollar": "0.06"},
+            "agi_limit": null,
+            "agi_tiers": [],
+            "note": "OBBBA senior deduction (IRC 151(d)(5)(C), TY2025-2028), carried into ND through federal taxable income: $6,000 per spouse 65+, each reduced by 6% of MAGI over $150,000 (MFJ); fixed amounts. Only in by_year 2028 (Jack's only qualifying year; set there so the amounts are not indexed) and removed from 2029. Limited here to the person's pension, IRA, conversion and investment income (the federal deduction is not)."
+          }
+        ]
+      }
+    },
+    "2029": {
+      "income_base": {
+        "retirement_exclusions": []
+      }
+    }
+  },
+  "sources": [
+    {
+      "what": "2026 Form ND-1ES (SFN 28709, 12-2025), 2026 Forms ND-1 and ND-EZ Tax Rate Schedules, MFJ: 0% to $82,800; 1.95% of the amount over $82,800 to $304,850; $4,329.98 + 2.50% over $304,850",
+      "url": "https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28709-form-nd-1es-2026.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 ND-1 instruction booklet (latest published). Starting point is federal taxable income (Form 1040 line 15), conformed to OBBBA incl. the $6,000 senior deduction. Line 6: 40% net LTCG exclusion; line 13: 40% qualified dividend exclusion; line 15: SS exclusion; line 14: military retirement; line 22: marriage penalty credit",
+      "url": "https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/2025-individual-income-tax-booklet.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 Form ND-1 (line 1b federal taxable income; lines 6, 13, 15 subtractions; line 22 marriage penalty credit)",
+      "url": "https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28702-form-nd-1-2025.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "ND Office of State Tax Commissioner individual income tax page (2025 MFJ brackets $80,975 / $298,075; rates per N.D.C.C. 57-38-30.3, brackets inflation-indexed)",
+      "url": "https://www.tax.nd.gov/individual-income-tax",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Tax Foundation 2026 state income tax table (cross-check only: rates 0/1.95/2.5% match; TF shows 2025 bracket widths, superseded by the official 2026 ND-1ES schedule)",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "IRC 151(d)(5)(C) as added by Pub. L. 119-21 (OBBBA) sec. 70103: $6,000 deduction per qualified individual 65+ for TY2025-2028, the $6,000 reduced by 6% of MAGI over $150,000 on a joint return; ND taxable income starts from federal taxable income -> by_year 2028 exclusion entry",
+      "url": "https://www.law.cornell.edu/uscode/text/26/151",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "ND taxable income starts from federal taxable income, expressed as federal AGI minus the federal standard deduction (incl. 65+ add-on). The OBBBA senior deduction it also carries is encoded as a by_year 2028 exclusion entry (Jack is the only spouse 65+ in TY2025-2028), limited to his pension/IRA/conversion/investment income - $0 difference unless that income is under $6,000.",
+    "40% qualified dividend exclusion (Form ND-1 line 13: 40% x qualified dividends from Form 1040 line 3a). Not expressible: about 0.78% of qualified dividends (about $50-$200/yr), $0 when ND taxable income is in the 0% bracket.",
+    "Marriage penalty credit (Form ND-1 line 22; 2025 values): requires joint ND taxable income > $81,036 and the lower-earning spouse's qualified income > $47,550; maximum $312. Only possible in 2026-2028 if both spouses earn wages above about $47.5k: <= $312/yr.",
+    "The 2026 ND-1 booklet is not yet published. The subtractions (SS, 40% LTCG, 40% qualified dividends) are from the 2025 booklet; the 2026 brackets are official (2026 ND-1ES): about $0.",
+    "No general pension/IRA/Roth-conversion exclusion. Military retirement, licensed peace officer retirement and Railroad Retirement subtractions do not apply: $0."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "code": "AK",
+  "name": "Alaska",
+  "year": 2026,
+  "has_income_tax": false,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 0,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "wage_payroll_tax": {"rate": "0.005", "wage_cap_per_person": 54200},
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+  "sources": [
+    {
+      "what": "Alaska Statutes Title 43 ch. 20: the net income tax (AS 43.20.011) applies to corporations only; the individual income tax was repealed in 1980",
+      "url": "https://www.akleg.gov/basis/statutes.asp#43.20.011",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Cross-check: Tax Foundation 2026 state individual income tax rates (Alaska: none)",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Alaska DOL Employment Security Tax: 2026 employee rate 0.50% on the taxable wage base $54,200",
+      "url": "https://labor.alaska.gov/estax/2026-experience-rates.html",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "No state or local income tax on individuals; the Permanent Fund Dividend is income received, not a tax, and is federally taxable only - $0 state tax impact. The employee unemployment-insurance contribution (0.5% of the first $54,200 of wages in 2026, ~$271 per working spouse) is encoded as wage_payroll_tax; the wage base is indexed with the 'brackets' flag (false), so it is held at $54,200 (~$10/yr)."
+  ]
+}

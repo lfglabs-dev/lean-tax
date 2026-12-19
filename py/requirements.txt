@@ -1,0 +1,9 @@
+# Untrusted tooling only (search and certificate builder). The Lean proofs, `lean-tax`, `audit/check_inputs.py`
+# and the fidelity harness need only Python 3.11+ and the standard library.
+# Versions below are the ones the recorded results were produced with.
+numpy==2.5.5
+scipy==1.18.1
+highspy==1.16.1
+pyscipopt==6.3.0
+z3-solver==5.5.0.0
+# SoPlex 8.0.2 (exact rational mode) is built from source: scripts/setup_ubuntu.sh

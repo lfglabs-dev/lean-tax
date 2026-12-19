@@ -1,0 +1,25 @@
+{
+  "year": 2026,
+  "_status": "verified 2026-12-17: every value matches Rev. Proc. 2025-32, the OBBBA text, the SSA 2026 wage base and Tax-Calculator 6.9.1 current law for 2026 (see sources); no value changed",
+  "brackets_mfj": [[0, "0.10"], [24800, "0.12"], [100800, "0.22"], [211400, "0.24"], [403550, "0.32"], [512450, "0.35"], [768700, "0.37"]],
+  "standard_deduction_mfj": 32200,
+  "additional_65_per_person_married": 1650,
+  "senior_deduction": {"amount_per_person": 6000, "phaseout_start_mfj": 150000, "phaseout_rate": "0.06", "last_year": 2028},
+  "capital_gains_mfj": [[0, "0"], [98900, "0.15"], [613700, "0.20"]],
+  "niit": {"rate": "0.038", "threshold_mfj": 250000},
+  "retirement_earnings_test": {
+    "under_fra": 24480, "fra_year": 65160,
+    "source": "https://www.ssa.gov/news/press/factsheets/colafacts2026.pdf"
+  },
+  "social_security_taxability_mfj": {"base1": 32000, "base2": 44000},
+  "payroll": {"ss_rate": "0.062", "ss_wage_base": 184500, "medicare_rate": "0.0145", "addl_medicare_rate": "0.009", "addl_medicare_threshold_mfj": 250000},
+  "indexed": ["brackets_mfj", "standard_deduction_mfj", "additional_65_per_person_married", "capital_gains_mfj", "payroll.ss_wage_base"],
+  "sources": [
+    {"what": "2026 inflation adjustments: MFJ brackets (sec. 4.01 Table 1), basic standard deduction $32,200 (sec. 4.14(1)), aged/blind add-on $1,650 married (sec. 4.14(3)), 0%/15% capital-gains breakpoints $98,900/$613,700 (sec. 4.03)", "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf", "accessed": "2026-12-17"},
+    {"what": "OBBBA (P.L. 119-21) sec. 70103, IRC 151(d)(5)(C): $6,000 per qualified individual (65+), taxable years beginning before 2029; 'the $6,000 amount ... shall be reduced (but not below zero) by 6 percent of so much of the taxpayer's modified adjusted gross income as exceeds $75,000 ($150,000 in the case of a joint return)'. Not indexed.", "url": "https://www.congress.gov/119/bills/hr1/BILLS-119hr1enr.pdf", "accessed": "2026-12-17"},
+    {"what": "Senior deduction phase-out is per person: 2025 Schedule 1-A Part V computes line 35 = $6,000 - 6% x (MAGI - $150,000) once and enters it for each qualifying spouse (lines 36a, 36b; line 37 = sum), so a couple's $12,000 is gone at MAGI $250,000", "url": "https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf", "accessed": "2026-12-17"},
+    {"what": "2026 OASDI contribution and benefit base $184,500 (SSA notice, 90 FR 49047, Nov 3 2025); indexed to the national average wage index, not to CPI", "url": "https://www.govinfo.gov/content/pkg/FR-2025-11-03/pdf/2025-19763.pdf", "accessed": "2026-12-17"},
+    {"what": "Statutory, not indexed: NIIT 3.8% over $250,000 joint (IRC 1411); Additional Medicare Tax 0.9% over $250,000 joint (IRC 3101(b)(2)); Social Security base amounts $32,000/$44,000 joint (IRC 86(c))", "url": "https://www.law.cornell.edu/uscode/text/26/1411", "accessed": "2026-12-17"},
+    {"what": "Cross-check: all values equal Tax-Calculator 6.9.1 policy_current_law.json for 2026 (II_brk1-6, STD, STD_Aged, CG_brk1-2, NIIT_thd/rt, SS_thd1-2, SS_Earnings_c, FICA rates, AMEDT_ec/rt, SeniorDed_c/ps/prt; SeniorDed_c = 0 from 2029)", "url": "https://pypi.org/project/taxcalc/6.9.1/", "accessed": "2026-12-17"}
+  ]
+}

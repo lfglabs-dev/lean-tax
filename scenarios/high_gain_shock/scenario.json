@@ -1,0 +1,1 @@
+{"name": "high_gain_shock", "description": "Forced $500k sale of a concentrated stock position (basis $100k) in 2026; at most one move.", "max_moves": 1, "col_enabled": false, "wages_tied_to_home": [], "shock": {"year": 2026, "proceeds": 500000, "basis": 100000}}

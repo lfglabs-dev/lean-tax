@@ -1,0 +1,79 @@
+{
+  "code": "DC",
+  "name": "District of Columbia",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 30000,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 1650,
+    "senior_age": 65
+  },
+  "brackets_mfj": [
+    [0, "0.04"],
+    [10000, "0.06"],
+    [40000, "0.065"],
+    [60000, "0.085"],
+    [250000, "0.0925"],
+    [500000, "0.0975"],
+    [1000000, "0.1075"]
+  ],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": false, "deductions": true, "credits": false},
+  "by_year": {
+    "2030": {
+      "deductions": {
+        "standard_deduction_mfj": "federal",
+        "senior_exemption_per_person": 0
+      }
+    }
+  },
+  "sources": [
+    {
+      "what": "OTR Notice of Oct. 1, 2026 Tax Changes (FY2027 Budget Support Act, Act 26-0418): TY2026 DC basic standard deduction $30,000 MFJ (decoupled from federal for 2026-2029); DC enhanced senior deduction for those qualifying federally; tips/overtime/car-loan deductions",
+      "url": "https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "D.C. Code 47-1801.04(3A) and (44)(v): standard deduction TY2025-2029 = basic standard deduction ($30,000 joint, COLA from 2027) + additional standard deduction under IRC 63(c)(3)",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/47-1801.04",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Federal 2026 additional standard deduction for a married person 65+: $1,650 (Rev. Proc. 2025-32)",
+      "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "OTR individual income tax rates for tax years beginning after 12/31/2021 (same schedule for all filing statuses)",
+      "url": "https://otr.cfo.dc.gov/page/dc-individual-and-fiduciary-income-tax-rates",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Cross-check: Tax Foundation 2026 table",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "DC enhanced senior deduction (TY2026-2028): taxpayers qualifying for the federal $6,000-per-person 65+ deduction (phased out 6% of MAGI over $150k) also deduct it in DC — up to $510 per person-year (Jack in 2028 only within its window)",
+    "Pension exclusion up to $3,000 for DC-government or federal pensions/annuities at 62+ only (no private pensions, IRAs or conversions) — up to $255/yr if Jill's pension is a federal/DC government pension",
+    "Schedule H property tax credit (refundable, max $1,475 in 2026; household income limit $92,100 for seniors) — only in low-income years; not modeled",
+    "Standard deduction: DC basic amount $30,000 MFJ for 2026, CPI-indexed 2027-2029 (modeled with the 'deductions' flag), re-coupled to the federal standard deduction (incl. the 65+ additional amount) from TY2030 (by_year 2030 'federal')."
+  ]
+}

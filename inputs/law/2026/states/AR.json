@@ -1,0 +1,58 @@
+{
+  "code": "AR",
+  "name": "Arkansas",
+  "year": 2026,
+  "has_income_tax": true,
+
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+        "min_age": 59.5,
+        "cap_per_person": 6000,
+        "agi_limit": null,
+        "note": "First $6,000 per taxpayer of employer-plan distributions (any age) and traditional IRA distributions after age 59 1/2, combined cap $6,000 (A.C.A. 26-51-307; 2025 AR1000F instructions lines 18A/18B). A Roth conversion is a taxable traditional-IRA distribution after 59 1/2 and is not excluded by the instructions. Both spouses are past 59 1/2 in every model year."
+      }
+    ],
+    "ltcg_exclusion_rate": "0.5",
+    "federal_income_tax_deduction": null
+  },
+
+  "deductions": {
+    "standard_deduction_mfj": 4940,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+
+  "brackets_mfj": [[0, "0"], [5600, "0.02"], [11200, "0.03"], [16000, "0.034"], [26400, "0.037"]],
+
+  "credits": {
+    "personal_credit_per_person": 29,
+    "senior_credit_per_person": 29,
+    "senior_age": 65,
+    "phaseout": null
+  },
+
+  "separate_ltcg_tax": null,
+
+  "indexing": {"brackets": true, "deductions": true, "credits": false},
+
+  "sources": [
+    {"what": "Act 1 of the 2026 First Extraordinary Session (HB 1001, signed May 6, 2026), A.C.A. 26-51-201(a)(4), TY2026: net income <= $94,700: 0% to $5,599, 2% $5,600-$11,199, 3% $11,200-$15,999, 3.4% $16,000-$26,399, 3.7% $26,400-$94,700; net income > $94,700: 2% to $4,700, 3.7% above, bracket adjustment $290->$0 for $94,701-$97,600; tables indexed annually (a)(5)", "url": "https://npr.brightspotcdn.com/a3/71/ed966e5b46c5be3992703b405077/binder1.pdf", "accessed": "2026-12-17"},
+    {"what": "EY Tax Alert 2026-1239: HB 1001 lowers top individual rate 3.9% -> 3.7% retroactive to Jan 1, 2026", "url": "https://taxnews.ey.com/news/2026-1239-arkansas-law-lowers-top-individual-income-tax-rate-retroactive-to-january-1-2026", "accessed": "2026-12-17"},
+    {"what": "DFA 2026 withholding formula: same 2026 bracket thresholds, $2,470 standard deduction per person, $29 personal tax credit", "url": "https://www.dfa.arkansas.gov/wp-content/uploads/whformula_2026.pdf", "accessed": "2026-12-17"},
+    {"what": "2025 AR1000F/AR1000NR instructions (latest published): standard deduction $4,940 MFJ; $29 personal credit per spouse plus $29 per spouse 65+; $6,000 retirement exemption rules; Social Security exempt; HSA and IRA adjustments allowed; filing status 4", "url": "https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf", "accessed": "2026-12-17"},
+    {"what": "2025 AR1000D: 50% of net capital gain taxable (gain above $10M exempt)", "url": "https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000D_CapitalGains.pdf", "accessed": "2026-12-17"},
+    {"what": "Cross-check: Tax Foundation 2026 table (shows pre-HB 1001 3.9% rate; superseded)", "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/", "accessed": "2026-12-17"}
+  ],
+  "unmodeled": [
+    "Brackets are the statutory 2026 table for net income <= $94,700. A joint return with net income > $97,600 is taxed 2% on the first $4,700 and 3.7% above, about $287 more (phased in $94,701-$97,600). Couples may instead file status 4 (separately on the same return), each spouse using the table on his/her own net income, which usually recovers that and can save more — net error of this file roughly -$370 to +$290/yr",
+    "'65 Special' credit: extra $29 per spouse 65+ who claims no retirement exemption — at most $58/yr",
+    "2026 standard deduction: $4,940 MFJ ($2,470 each) is the latest published figure (2025 return, 2026 withholding formula); a small 2026 inflation bump is possible — under $10/yr"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "code": "WA",
+  "name": "Washington",
+  "year": 2026,
+  "has_income_tax": false,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 0,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": {
+    "exemption": 290000,
+    "brackets": [[0, "0.07"], [1000000, "0.099"]]
+  },
+  "wage_payroll_tax": {"rate": "0.0138716", "wage_cap_per_person": null},
+  "indexing": {"brackets": true, "deductions": true, "credits": false},
+  "by_year": {
+    "2027": {
+      "wage_payroll_tax": {"rate": "0.014284"}
+    }
+  },
+  "sources": [
+    {
+      "what": "WA DOR capital gains tax 'Updated Amounts' table: 2026 standard deduction $290,000 (2025 $278,000); charitable threshold $290,000, max charitable deduction $116,000",
+      "url": "https://dor.wa.gov/node/151401",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "WA DOR capital gains tax overview: 7% rate, exempt assets list (real estate, retirement accounts, condemnation, livestock, depreciable business assets, timber, commercial fishing privileges, auto-dealer goodwill), family-owned small business deduction",
+      "url": "https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "WA DOR special notice: tiered rates from tax year 2025 - 7% on first $1,000,000 of taxable WA capital gains, 9.9% (7% + 2.9%) above",
+      "url": "https://dor.wa.gov/forms-publications/publications-subject/special-notices/new-tiered-rates-washingtons-capital-gains-tax",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "RCW 82.87.040: 7% tax plus additional 2.9% on Washington capital gains exceeding $1,000,000 (from 1/1/2025)",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=82.87.040",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "RCW 82.87.060: standard deduction per individual; spouses/domestic partners share one deduction whether filing jointly or separately",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=82.87.060",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "RCW 82.87.150: annual Seattle-CPI adjustment of the standard deduction and charitable amounts (the $1,000,000 rate threshold is not indexed)",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=82.87.150",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "ESSB 6346, ch. 238 Laws of 2026: 9.9% tax on Washington taxable income beginning Jan 1, 2028, $1,000,000 deduction, credit for capital-gains excise paid",
+      "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/6346-S.SL.htm",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "ESD: Paid Family & Medical Leave premium 1.13% of wages in 2026 (employees pay 71.43%)",
+      "url": "https://esd.wa.gov/about-us/news-release/2025/paid-family-medical-leave-premium-rate-increases-113-2026",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "WA Cares Fund employer information: 0.58% of gross wages, employee-paid, no wage cap",
+      "url": "https://wacaresfund.wa.gov/employers",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Cross-check: Tax Foundation 2026 table (shows 2025 deduction $278,000; superseded by DOR 2026 figure)",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "ESD news release (2025): 2026 PFML premium 1.13% of wages, employees pay 71.43% (= 0.80716%), up to the Social Security wage base ($184,500 in 2026)",
+      "url": "https://esd.wa.gov/about-us/news-release/2025/paid-family-medical-leave-premium-rate-increases-113-2026",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "ESD news release (2026): 2027 PFML premium 1.2%, employees pay 70.7% (= 0.8484%) -> by_year 2027 rate 0.8484% + 0.58% = 1.4284%",
+      "url": "https://esd.wa.gov/about-us/news-release/2026/paid-family-medical-leave-premium-rate-increases-12-2027",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "WA Cares Fund employer page: premium 0.58% of gross wages, employee-paid, not capped -> wage_payroll_tax rate 0.80716% + 0.58% = 1.38716% with no cap (exact while each spouse's wages are below the PFML cap)",
+      "url": "https://wacaresfund.wa.gov/employers",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Paid Leave WA 2026 paycheck insert: premium 1.13% of gross wages up to the Social Security cap of $184,500",
+      "url": "https://paidleave.wa.gov/app/uploads/2025/12/Paycheck-insert-2026-1.pdf",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Payroll premiums: PFML employee share (0.80716% in 2026, 0.8484% in 2027, up to the Social Security wage base) plus WA Cares 0.58% (no cap) are encoded as one uncapped rate; exact while each spouse earns less than the wage base ($184,500 in 2026). 2028+ PFML rate not yet set (2027 rate carried forward).",
+    "Capital-gains excise: one $290,000 deduction per married couple, CPI-indexed; the 'brackets' indexing flag (which drives the separate capital-gains tax and the payroll cap) is now true so the deduction is indexed, which also indexes the fixed $1,000,000 9.9% threshold - $0 for this household (gains far below $1.29M).",
+    "New 9.9% income tax from 1 Jan 2028 (ESSB 6346) on WA taxable income above a $1,000,000 deduction, with a credit for capital-gains excise paid - $0 for this household unless one year's income exceeds ~$1M",
+    "Capital-gains excise base is federal net long-term capital gain from non-exempt assets only (stocks/bonds/funds); gains on real estate (e.g. the vacation condo), retirement accounts and other exempt assets, the qualified family-owned small business deduction, and the charitable deduction (gifts above $290,000, max $116,000) are not modeled - $0 for this household's stock lots"
+  ]
+}

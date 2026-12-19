@@ -1,0 +1,85 @@
+{
+  "code": "DE",
+  "name": "Delaware",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions", "investment_income"],
+        "min_age": 60,
+        "cap_per_person": 12500,
+        "agi_limit": null,
+        "note": "Age 60+ (at Dec 31): pensions plus 'eligible retirement income' excluded up to $12,500 per spouse (30 Del. C. 1106(b)(3)b.2 and f.1.A). Eligible income includes distributions from IRC 4974 plans (IRAs, 401(k), 457), so a Roth conversion (taxable traditional-IRA distribution, no early-withdrawal penalty) qualifies; it also includes dividends, capital gains, interest and net rents; 'investment_income' = the person's half of joint dividends + long-term gains. Both spouses are 60+ in every model year."
+      }
+    ],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 6500,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 2500,
+    "senior_age": 65
+  },
+  "brackets_mfj": [
+    [0, "0"],
+    [2000, "0.022"],
+    [5000, "0.039"],
+    [10000, "0.048"],
+    [20000, "0.052"],
+    [25000, "0.0555"],
+    [60000, "0.066"]
+  ],
+  "credits": {
+    "personal_credit_per_person": 110,
+    "senior_credit_per_person": 110,
+    "senior_age": 60,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "wage_payroll_tax": {"rate": "0.004", "wage_cap_per_person": 184500},
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+  "sources": [
+    {
+      "what": "30 Del. C. 1102(a)(14): rates for tax years after 2013 (unchanged for 2026; HB 13 bracket increases not enacted)",
+      "url": "https://delcode.delaware.gov/title30/c011/sc01/index.html",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "30 Del. C. 1106 (pension/eligible retirement income exclusion, Social Security subtraction, domicile requirement), 1108 (standard deduction $6,500 joint, +$2,500 per spouse 65+), 1110 ($110 personal credit each, +$110 each age 60+)",
+      "url": "https://delcode.delaware.gov/title30/c011/sc02/index.html",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "SB 219 (153rd GA, signed 8/17/2026, ch. 85:426) with Senate Amendment 1: military pension phase-up from 2027 and new 3-year/5-year Delaware domicile requirement for the age-60+ exclusion",
+      "url": "https://legis.delaware.gov/BillDetail/142742",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 PIT-RES instructions (latest published): pension exclusion worksheet, eligible retirement income list, filing statuses 2/3/4, standard and additional standard deduction, personal and 60+ credits",
+      "url": "https://revenuefiles.delaware.gov/2025/PITForms_Instructions/Instructions/PIT-RES_Instructions_2025-01.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Cross-check: Tax Foundation 2026 table (same brackets, $6,500 MFJ, $110 credits)",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Delaware Paid Leave FAQ: contributions guaranteed through 2026 at 0.8% of wages (employers with 25+ employees), employees can be required to pay up to 50% (0.4%), wages up to the Social Security limit",
+      "url": "https://laborfiles.delaware.gov/main/pfl/FAQs/DDOL41583_HowPaidLeaveWorks_FAQs_v1.pdf",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "New domicile test (SB 219 + SA 1, signed Aug 17, 2026): the 60+ exclusion requires >= 3 years of Delaware domicile (if domiciled before 2027) or >= 5 years (if domiciled 2027 or later). File assumes long-time residents; a household moving to Delaware gets no exclusion for 3-5 years — up to 2 x $12,500 x 6.6% = $1,650/yr. Whether DOR applies the test to TY2026 is unconfirmed",
+    "Married filing combined separate (status 4): each spouse applies the full rate schedule to his/her own income (joint accounts split 1/2 each); file uses the single joint schedule — overstates tax by up to ~$1,000/yr when both spouses have income above ~$9,400",
+    "Eligible retirement income also includes interest and net rents (not in the model) - $0.",
+    "Paid Leave employee share assumes an employer with 25+ employees (0.4%); 10-24 employees: 0.16%; 2027+ rate not yet set (2026 rate carried forward)."
+  ]
+}

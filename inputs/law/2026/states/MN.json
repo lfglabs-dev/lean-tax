@@ -1,0 +1,74 @@
+{
+  "code": "MN",
+  "name": "Minnesota",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": {
+      "exempt_phaseout": {"agi_threshold": 110780, "reduction_per_dollar": "0.35"}
+    },
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 30600,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 1600,
+    "senior_age": 65,
+    "standard_deduction_phaseout": {"agi_threshold": 244400, "reduction_per_dollar": "0.03"}
+  },
+  "brackets_mfj": [[0, "0.0535"], [48700, "0.068"], [193480, "0.0785"], [337930, "0.0985"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "recapture": [{"agi_threshold": 337800, "rate": "0.00985", "cap": 2135}],
+  "separate_ltcg_tax": null,
+  "wage_payroll_tax": {"rate": "0.0044", "wage_cap_per_person": 184500},
+  "indexing": {"brackets": true, "deductions": true, "credits": false},
+  "sources": [
+    {
+      "what": "MN DOR Tax Year 2026 Inflation-Adjusted Amounts: MFJ bracket thresholds $48,700 / $193,480 / $337,930; standard deduction $30,600 MFJ, +$1,600 per spouse 65+; standard deduction limitation thresholds $244,400 / $337,800; Social Security simplified-subtraction phase-out threshold $110,780 MFJ; alternate subtraction $5,840 / $88,630; public pension subtraction $27,690 MFJ",
+      "url": "https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "MN DOR Tax Year 2026 Tax Professional Desk Reference Chart (2026 brackets 5.35% / 6.8% / 7.85% / 9.85%, standard and additional standard deductions)",
+      "url": "https://www.revenue.state.mn.us/sites/default/files/2026-12/tax-year-2026-tax-professional-desk-reference-chart-final.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "MN DOR Income Tax Calculations for Tax Year 2026 (MFJ rate schedule)",
+      "url": "https://www.revenue.state.mn.us/sites/default/files/2026-10/it-algorithm-26.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Minn. Stat. 290.0132 subd. 26: Social Security subtraction = greater of simplified subtraction (all taxable SS, reduced 10% per $4,000 of AGI over the threshold) or alternate subtraction",
+      "url": "https://www.revisor.mn.gov/statutes/cite/290.0132",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Minn. Stat. 290.0123 subd. 5: standard deduction reduced by the lesser of 3% of AGI over the 1st threshold plus 10% over the 2nd, or 80%",
+      "url": "https://www.revisor.mn.gov/statutes/cite/290.0123",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Minn. Stat. 268B.14 subd. 3-4: premiums from Jan 1, 2026 at 0.88% of wages up to the Social Security wage base (OASDI maximum); employers pay at least 50%, so up to 0.44% from employees (DEED: rate unchanged for 2027)",
+      "url": "https://www.revisor.mn.gov/statutes/cite/268B.14",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Social Security simplified subtraction (290.0132 subd. 26) loses 10% of the taxable benefit per $4,000 (or fraction) of AGI over $110,780, i.e. it is a percentage-of-benefit phase-out, not a fixed $ rate. Encoded in the LINEAR form (closer than the cliff): exempt = taxable SS - 0.35 x (AGI - 110,780), which reaches 0 at $146,780 (the statutory end) for a taxable benefit of $12,600, the household's 2028-2031 average (85% of Jill's ~$13.4k-$15.9k benefit). Error: the 10% steps and benefit drift, at most ~10% of the benefit (~$1,300 of income, ~$90/yr). The alternate subtraction ($5,840 less 20% of provisional income over $88,630) only matters below ~$118k of provisional income where the simplified one is larger - ~$0.",
+    "Standard deduction limitation (290.0123 subd. 5): 3% of AGI over $244,400 is encoded as the standard deduction phase-out (exact up to $337,800); the extra 10% of AGI over $337,800 is encoded as a recapture valued at the 9.85% top rate, capped at the 80% overall limit ($24,480 - $2,802 already lost) x 9.85% = $2,135. The 65+ additional deduction is not reduced in the model (only Jack, 2028+; <= $160/yr when AGI > $244k).",
+    "Public pension subtraction (governmental pensions only) up to $27,690 MFJ, phased out over $110,780 AGI - only if Jill's pension is public; up to pension x 6.8%",
+    "Marriage credit for two-earner couples (2026-2028 wage years, depends on the lower earner's wages) - $0 if only one spouse works, otherwise a few hundred dollars",
+    "Age 65 / disabled subtraction (Schedule M1R) and net investment income tax (1% over $1M) - income limits make both $0 here"
+  ]
+}

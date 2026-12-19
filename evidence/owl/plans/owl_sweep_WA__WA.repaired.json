@@ -1,0 +1,103 @@
+{
+ "years": [
+  {
+   "state": "WA",
+   "conv": "6929211/100",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "57196943/2500",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "sell": [
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "WA",
+   "conv": "1888341/25",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "1312133811/200000",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "sell": [
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "WA",
+   "conv": "5757583/100",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "64326/25",
+   "whsaJill": "0",
+   "sell": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "WA",
+   "conv": "100000",
+   "wiraJack": "0",
+   "wiraJill": "549593/4",
+   "wrothJack": "0",
+   "wrothJill": "1045309/100",
+   "whsaJack": "26451/10",
+   "whsaJill": "0",
+   "sell": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "WA",
+   "conv": "0",
+   "wiraJack": "10095383/50",
+   "wiraJill": "1522311/40",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "271917/100",
+   "whsaJill": "0",
+   "sell": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "WA",
+   "conv": "0",
+   "wiraJack": "23209457271281657927/97656250000000",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "0",
+   "whsaJill": "139764/25",
+   "sell": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+  "code": "FL",
+  "name": "Florida",
+  "year": 2026,
+  "has_income_tax": false,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 0,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+  "sources": [
+    {
+      "what": "Fla. Const. art. VII, s. 5(a): no tax on the income of natural persons who are residents (beyond amounts creditable against federal tax)",
+      "url": "https://www.flsenate.gov/Laws/Constitution#A7S05",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "None: Florida levies no personal income tax at state or local level, so wages, IRA withdrawals, Roth conversions, pension, Social Security, dividends and capital gains are all untaxed — $0"
+  ]
+}

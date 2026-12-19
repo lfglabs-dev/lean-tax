@@ -1,0 +1,16 @@
+# build output
+lean/.lake/
+.venv*/
+__pycache__/
+*.pyc
+# pipeline scratch space (searches, certificate builder output, jobs)
+.work/
+# certificates are committed gzipped; scripts/unpack_certificates.sh makes the raw file the Lean files read
+scenarios/*/certificate.json
+# unpacked archives
+oracles/out/
+evidence/owl/owl_out/
+evidence/fidelity/fed_*.csv
+evidence/fidelity/state_income_tax.csv
+evidence/fidelity/ours.jsonl
+evidence/fidelity/ours_irmaa.jsonl

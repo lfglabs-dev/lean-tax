@@ -1,0 +1,134 @@
+{
+  "code": "ME",
+  "name": "Maine",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension", "ira_distributions"],
+        "min_age": 55,
+        "cap_per_person": 49824,
+        "agi_limit": null,
+        "note": "36 M.R.S. 5122(2)(M-2), Schedule 1S line 4: each spouse may deduct up to $49,824 (2026 = max annual SS benefit at full retirement age) of his/her own eligible pension income: employer plans (401(a), 401(k), 403, 457(b)) and IRA distributions; no minimum age except distributions before 55 (non-SEPP) are excluded. Roth conversions explicitly do NOT qualify. Cap reduced by the person's Social Security; phased out in proportion to federal AGI over ~$255,750 (2026 est.) per $100,000, encoded as five 20% steps at the middle of each $20,000 (agi_tiers).",
+        "agi_tiers": [[265750, "0.2"], [285750, "0.2"], [305750, "0.2"], [325750, "0.2"], [345750, "0.2"]]
+      }
+    ],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 31400,
+    "personal_exemption_per_person": 5300,
+    "senior_exemption_per_person": 1650,
+    "senior_age": 65,
+    "standard_deduction_phaseout": {"agi_threshold": 204550, "reduction_per_dollar": "0.2093333333"}
+  },
+  "brackets_mfj": [[0, "0.058"], [54850, "0.0675"], [129750, "0.0715"], [1500000, "0.0915"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "recapture": [{"agi_threshold": 409150, "rate": "0.0060632", "cap": 757.9}],
+  "separate_ltcg_tax": null,
+  "wage_payroll_tax": {"rate": "0.005", "wage_cap_per_person": 184500},
+  "indexing": {"brackets": true, "deductions": true, "credits": false},
+  "by_year": {
+    "2027": {
+      "brackets_mfj": [[0, "0.058"], [56500, "0.0675"], [133750, "0.0715"], [1545600, "0.0915"]],
+      "deductions": {
+        "standard_deduction_mfj": "federal",
+        "personal_exemption_per_person": 5450,
+        "senior_exemption_per_person": 0,
+        "standard_deduction_phaseout": {"agi_threshold": 210850, "reduction_per_dollar": "0.245"}
+      }
+    }
+  },
+  "sources": [
+    {
+      "what": "MRS 2026 Individual Income Tax Rates (revised May 20, 2026): MFJ 5.8% < $54,850, 6.75% to $129,750, 7.15% above; 2% surcharge on Maine taxable income > $1,500,000 MFJ (top bracket 9.15%); personal exemption $5,300; standard deduction $31,400 MFJ + $1,650 per spouse 65+",
+      "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/2026-05/ind_tax_rate_sched_2026_rev.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Maine Tax Alert Vol. 36 Issue 10 (Aug 2026): 2% surcharge enacted for 2026 (36 M.R.S. 5111(7)); 2026 basic standard deduction $31,400 MFJ plus IRC 63(c)(3) additional amount, subject to phase-out",
+      "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/ta_august2026_vol36_iss10.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2026 Form 1040ES-ME (rev. July 2026): maximum pension income deduction $49,824 for 2026; personal exemption phase-out note; 2026 rate schedules",
+      "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_1040es_fillable.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2026 standard deduction phase-out worksheet (36 M.R.S. 5124-C(2)): MFJ Maine AGI $204,550 over a $150,000 range",
+      "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_item_stand_%20ded_phaseout_wksht_0.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2026 personal exemption phase-out worksheet (36 M.R.S. 5126-A(2)): MFJ Maine AGI $409,150 over a $125,000 range",
+      "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_1040es_pers_exempt_phaseout_wksht.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 Form 1040ME instructions: Schedule 1S line 3 Social Security subtraction; line 4 pension deduction scope (IRAs included, Traditional-to-Roth conversions excluded, pre-55 distributions excluded, only the person who earned the benefit), phase-out for federal AGI > $250,000 MFJ indexed after 2025",
+      "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_1040me_gen_instr_w_cover_pg.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 Schedule 1S: pension worksheet (cap less SS and RR benefits received) and Worksheet for Phaseout of Non-Military Pension Income Deduction ($250,000-$350,000 MFJ)",
+      "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_1040me_sch_1s_fillable.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Maine DOL Paid Family and Medical Leave employer FAQ (July 2026): contributions 1% of wages for 2025-2027, no more than 0.5% from the employee, wages up to the Social Security wage base",
+      "url": "https://www.maine.gov/paidleave/docs/2026/employers/faq/employerFAQenglish.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "36 M.R.S. 5124-C(2) and the 2026 standard deduction phase-out worksheet: deduction x (Maine AGI - $204,550) / $150,000 is lost (MFJ) -> phase-out rate 31,400 / 150,000 = 0.2093333 per $ on the basic amount",
+      "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_item_stand_%20ded_phaseout_wksht_0.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "36 M.R.S. 5126-A(2) and the 2026 personal exemption phase-out worksheet: exemptions x (Maine AGI - $409,150) / $125,000 are lost (MFJ) -> recapture of 2 x $5,300 x 7.15% = $757.90 at 0.0715 x 10,600 / 125,000 = 0.0060632 per $ of AGI",
+      "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_1040es_pers_exempt_phaseout_wksht.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "36 M.R.S. 5122(2)(M-3) and the 2025 Schedule 1S phase-out worksheet: the non-military pension deduction is reduced by (federal AGI - applicable amount) / $100,000; applicable amount $250,000 MFJ for 2025, indexed from 2026 (2026 figure not yet published; ~$255,750 using Maine Revenue Services' cost-of-living factor ~1.023)",
+      "url": "https://legislature.maine.gov/statutes/36/title36sec5122.html",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "MRS 2027 individual income tax rate schedule (Nov 5, 2026): MFJ 5.8% < $56,500, 6.75% to $133,750, 7.15% above, 2% surcharge over $1,545,600; personal exemption $5,450; standard deduction = federal ($33,200 MFJ) -> by_year 2027 brackets",
+      "url": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/ind_tax_rate_sched_2027.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "36 M.R.S. 5124-C(1-D) (PL 2025 c. 650 Pt. K sec. 15): from TY2027 the standard deduction equals the federal standard deduction (basic + IRC 63(c)(3) additional amount), still subject to the sub-sec. 2 phase-out -> by_year 2027 deductions 'federal', senior exemption 0 (the 65+ add-on is inside 'federal')",
+      "url": "https://legislature.maine.gov/statutes/36/title36sec5124-C.html",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "36 M.R.S. 5403(4): the $160,000 MFJ phase-out start is indexed by chained CPI (June 2017 base); 2027 value estimated as 160,000 x 1.318 (the 2027 chained-CPI COLA MRS applies to the personal exemption; the 2026 threshold $204,550 implies the same index) = $210,880, rounded down to $50 -> $210,850 (MRS has not published the 2027 worksheet)",
+      "url": "https://legislature.maine.gov/statutes/36/title36sec5403.html",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Pension deduction cap is reduced dollar-for-dollar by the person's Social Security received (taxable or not): Jill's $49,824 cap shrinks by her SS from 2028 (Jack has no SS in the horizon) - model overstates Jill's deduction by up to her SS, ~$1,000-$2,500/yr when she has IRA/pension income",
+    "Pension deduction phase-out (federal AGI over the applicable amount, proportional over $100,000): encoded as five 20% agi_tiers at $265,750 ... $345,750 (2026 applicable amount estimated at $255,750); max error 10% of the deduction (~$350/yr) inside the band, exact outside it.",
+    "Standard deduction phase-out from 2027: the law removes deduction x (Maine AGI - threshold)/150,000, i.e. a rate of total deduction/150,000 that grows with the federal amount and the 65+ add-ons (0.221 in 2027 to ~0.272 in 2031 in the model); encoded at a fixed 0.245 (the 2029 value), so the phase-out is up to ~$3,300-$4,000 of deduction off at the top of the band (<= ~$290/yr, only in $210k-$360k AGI years). The 2027 threshold $210,850 is an estimate (+-$50).",
+    "Standard deduction phase-out (Maine AGI $204,550-$354,550 MFJ in 2026) is encoded on the basic $31,400 for 2026 (no spouse is 65+ until 2028; from 2027 'federal' includes the 65+ add-on, which then phases out too). Maine AGI excludes Social Security and the pension deduction; the model tests federal AGI, so in years with IRA withdrawals it can phase the deduction out too early - up to 0.209 x (taxable SS + pension deduction) of deduction, ~$100-$700/yr in $205k+ AGI years (exact when the high AGI comes from Roth conversions, which get no pension deduction).",
+    "Personal exemption phase-out (Maine AGI $409,150-$534,150) is encoded as a recapture valued at the 7.15% rate (exact while Maine taxable income is between $129,750 and $1.5M); reachable only in a $400k+ year (e.g. the high-gain shock).",
+    "2025 pension-deduction phase-out thresholds and the 2% surcharge threshold are inflation-indexed after 2026; surcharge modeled as a 9.15% bracket above $1.5M - ~$0 for this household",
+    "Refundable sales tax fairness / property tax fairness credits are income-limited (well below this household's income) - ~$0"
+  ]
+}

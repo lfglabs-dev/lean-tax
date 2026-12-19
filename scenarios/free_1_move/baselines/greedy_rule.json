@@ -1,0 +1,115 @@
+{
+ "years": [
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "spending": "120000",
+   "stateTaxPaid": "0",
+   "sell": [
+    "18598202500/3294691",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "spending": "102800",
+   "stateTaxPaid": "0",
+   "sell": [
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "spending": "528392/5",
+   "stateTaxPaid": "0",
+   "sell": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "spending": "543187/5",
+   "stateTaxPaid": "0",
+   "sell": [
+    "2479725873877419/26357528000",
+    "1851115378093091484021533/101208789156250000000",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "2543865799408399908760300717/101208789156250000000000",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "spending": "2791981/25",
+   "stateTaxPaid": "0",
+   "sell": [
+    "0",
+    "5025505646050252205673962661/101208789156250000000000",
+    "0",
+    "552308875440108302769/41183637500000000",
+    "1460360129361933739323967/51479546875000000000",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "582441041/5500",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "spending": "5740313/50",
+   "stateTaxPaid": "0",
+   "sell": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+  "code": "ID",
+  "name": "Idaho",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": "federal",
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0"], [9622, "0.053"]],
+  "credits": {
+    "personal_credit_per_person": 155,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": true, "deductions": true, "credits": false},
+  "sources": [
+    {
+      "what": "2025 Form 40/43 instructions (EIN00046, 03-02-2026; latest published): rate 5.3%; tax = 5.3% x (Idaho taxable income - $9,622) MFJ; standard deduction = federal amount incl. 65+ add-on; federal Schedule 1-A deductions allowed (line 18); Social Security subtracted (Form 39R line 7); Food Tax Credit $155 per person; retirement benefits deduction limited to qualifying public/military pensions; IRC conformity as of Jan 1, 2026",
+      "url": "https://tax.idaho.gov/document-mngr/forms_EIN00046",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Idaho State Tax Commission online guide: 2025 rate 5.3% on Idaho taxable income",
+      "url": "https://tax.idaho.gov/taxes/income-tax/individual-income/online-guide/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "HB 559 (2026) conformity to OBBBA incl. enhanced senior deduction, retroactive to Jan 1, 2025 (signed Feb 10, 2026)",
+      "url": "https://www.eastidahonews.com/2026/02/idaho-governor-signs-into-law-nearly-all-tax-changes-from-federal-big-beautiful-bill/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Cross-check: EY Tax News 2026-1829, Idaho 2026 withholding tables, rate 5.3% unchanged for 2026",
+      "url": "https://taxnews.ey.com/news/2026-1829",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "2026 zero-rate amount (Idaho Code 63-3024, inflation-indexed) not yet published; 2025 value $9,622 MFJ used — ~$10-$20/yr",
+    "Federal Schedule 1-A enhanced senior deduction ($6,000 per person 65+, reduced 6% of MAGI over $150,000, TY2025-2028) flows into Idaho taxable income via HB 559; the 'federal' standard deduction here excludes it — $0 in 2026 (both under 65), up to ~$318 in 2028 for Jack",
+    "Food Tax Credit ($155 per person, Idaho Code 63-3024A) is refundable; modeled as a nonrefundable credit — matters only if Idaho tax before credits < $310, ≤ $310/yr",
+    "Retirement benefits deduction (Idaho Code 63-3022A) applies only to civil service, military and Idaho police/fire pensions at 65+, capped and reduced by Social Security; Jill's pension assumed private — $0",
+    "Idaho capital gains deduction covers only Idaho real property / Idaho business property, not securities — $0",
+    "$10 permanent building fund tax per return — $10/yr"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "code": "GA",
+  "name": "Georgia",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions", "investment_income"],
+        "min_age": 62,
+        "cap_per_person": 35000,
+        "agi_limit": null,
+        "note": "O.C.G.A. 48-7-27(a)(5)(A)(xiii) as amended by HB 463 (2026): $35,000 per taxpayer aged 62-64 (each spouse separately, own income only). Retirement income includes pensions, taxable IRA distributions, interest, dividends, net capital gains and net rents (IT-511 retirement income worksheet); 'investment_income' = the person's half of joint dividends + long-term gains (joint income is split 50/50). Roth conversions included: GA follows federal conversion taxability and they are 'Taxable IRA distributions' on the worksheet (no explicit DOR ruling)."
+      },
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions", "investment_income"],
+        "min_age": 65,
+        "cap_per_person": 30000,
+        "agi_limit": null,
+        "note": "Incremental tier: at 65+ the per-person cap is $65,000 for TY2026 (same statute), expressed as the 62+ $35,000 tier plus this $30,000 tier (entries are stacked: this one only sees income the first did not exclude)."
+      }
+    ],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 30000,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0.0499"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+  "by_year": {
+    "2027": {
+      "income_base": {
+        "retirement_exclusions": [
+          {
+            "applies_to": ["pension", "ira_distributions", "roth_conversions", "investment_income"],
+            "min_age": 62,
+            "cap_per_person": 35000,
+            "agi_limit": null,
+            "note": "O.C.G.A. 48-7-27(a)(5)(A)(xiii) as amended by HB 463 (2026): $35,000 per taxpayer aged 62-64 (each spouse separately, own income only). Retirement income includes pensions, taxable IRA distributions, interest, dividends, net capital gains and net rents (IT-511 retirement income worksheet); 'investment_income' = the person's half of joint dividends + long-term gains (joint income is split 50/50). Roth conversions included: GA follows federal conversion taxability and they are 'Taxable IRA distributions' on the worksheet (no explicit DOR ruling)."
+          },
+          {
+            "applies_to": ["pension", "ira_distributions", "roth_conversions", "investment_income"],
+            "min_age": 65,
+            "cap_per_person": 35000,
+            "agi_limit": null,
+            "note": "From TY2027 the 65+ cap is $70,000 (new 48-7-27(a)(5)(A)(xiv), HB 463, unconditional): the 62+ $35,000 tier plus this $35,000 tier."
+          }
+        ]
+      }
+    }
+  },
+  "sources": [
+    {
+      "what": "HB 463 (2026), as passed House and Senate: TY2026 rate 4.99% (48-7-20(a.1)); MFJ standard deduction $30,000 for 2026 (48-7-27(a)(1)(B)(i)); retirement exclusion $35,000 (62-64) / $65,000 (65+) through TY2026, $70,000 from 2027; dependent exemption only (48-7-26(b))",
+      "url": "https://www.legis.ga.gov/api/legislation/document/20252026/249080",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Governor's release: HB 463 signed May 11, 2026; rate 5.19% -> 4.99% effective Jan 1, 2026",
+      "url": "https://gov.georgia.gov/press-releases/2026-05-11/gov-kemp-signs-legislation-lowering-taxes-and-supporting-economic-growth",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 IT-511 booklet (latest published): retirement exclusion rules and worksheet (interest, dividends, capital gains, taxable IRA distributions, pensions, up to $5,000 earned income; joint income split 50/50); IRA-to-Roth conversion taxability same as IRS; Social Security subtraction; no age-65 standard deduction add-on and no taxpayer/spouse personal exemption since 2024",
+      "url": "https://dor.georgia.gov/document/document/2025-it-511-individual-income-tax-booklet/download",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "GA DOR Retirement Income Exclusion page (income types, 62+ eligibility, each spouse separately)",
+      "url": "https://dor.georgia.gov/retirement-income-exclusion",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Cross-check: EY Tax News 2026-1249 on HB 463",
+      "url": "https://taxnews.ey.com/news/2026-1249",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "HB 463 (2026) new O.C.G.A. 48-7-27(a)(5)(A)(xiv): 'For taxable years beginning on or after January 1, 2027 ... an amount of $70,000.00' for taxpayers 65 or older (not tied to the revenue triggers) -> by_year 2027; rate -0.125 pt/yr from 2027 toward 3.99% and standard deduction +$750/yr toward $36,000 are each delayed by an OPB determination (new 48-7-27(a)(1.1)) and are not encoded",
+      "url": "https://www.legis.ga.gov/api/legislation/document/20252026/249080",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Retirement exclusion also covers interest, net rents and up to $5,000 of earned income per qualifying person (Jack's wages in 2026-2028 while 62+); not expressible (wages are not an applies_to type) - up to $5,000 x 4.99% = ~$250/yr in 2026-2028 when Jack's cap is not filled by retirement/investment income. Dividends/LTCG are now included and split 50/50 between spouses regardless of the actual owner of the lot.",
+    "Roth conversions in the exclusion rest on the IT-511 statement that GA follows federal conversion taxability (worksheet line 11 'Taxable IRA distributions'); no explicit DOR ruling found. If excluded from the exclusion: up to ~$1,750/yr (Jack 2026-27)",
+    "2026 IT-511/Form 500 not yet published; definitions taken from the 2025 booklet, amounts from HB 463 — $0 expected",
+    "Overtime/cash-tip exclusions ($1,750 each, 2026-2028), low income credit (AGI < $20,000) and one-time surplus refunds do not apply to this household — $0",
+    "HB 463 rate cuts (-0.125 pt/yr from 2027 toward 3.99%) and standard-deduction steps (+$750/yr toward $36,000 MFJ) are CONTINGENT: each step is delayed a year unless OPB certifies by Dec 1 that (1) the revenue estimate is >= 3% above the current year, (2) last year's net revenue exceeded each of the three prior years, and (3) the Revenue Shortfall Reserve covers the step's cost. The Dec 1, 2026 determination was not found, so the 2026 rate and deduction are carried forward. If no step is delayed: 2027 4.865% / $30,750 ... 2031 4.365% / $33,750, GA tax overstated by ~$200/yr (2027) rising to ~$1,000/yr (2031)."
+  ]
+}

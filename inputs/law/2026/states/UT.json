@@ -1,0 +1,86 @@
+{
+  "code": "UT",
+  "name": "Utah",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": {
+      "exempt_phaseout": {"agi_threshold": 90000, "reduction_per_dollar": "0.561797752809"}
+    },
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 0,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0.0445"]],
+  "credits": {
+    "personal_credit_per_person": 966,
+    "senior_credit_per_person": 99,
+    "senior_age": 65,
+    "phaseout": {"agi_threshold": 37392, "reduction_per_dollar": "0.013"}
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": false, "deductions": false, "credits": true},
+  "sources": [
+    {
+      "what": "S.B. 60 (2026 G.S.), enrolled: individual rate cut from 4.5% to 4.45%, retrospective to taxable years beginning on/after Jan 1, 2026",
+      "url": "https://le.utah.gov/Session/2026/bills/enrolled/SB0060.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Utah Code 59-10-104 (as amended 2026): tax = 4.45% of state taxable income",
+      "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S104_2026050620260506.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Utah Code 59-10-1018 (eff. 1/1/2026): taxpayer tax credit = 6% of federal standard deduction (or itemized less state income tax) + 6% of dependent exemptions; reduced $0.013 per $ of state taxable income over joint base ($30,190 in 2020 dollars, CPI-indexed, joint = 2 x single)",
+      "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1018_2026050620260506.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Utah Pub. 14 withholding guide (2026, 4.45%): married phase-out start $18,696 per earner, i.e. single base $18,696 -> joint base $37,392 for 2026 (2025: $36,426)",
+      "url": "https://www.utah.gov/pmn/files/1422167.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "H.B. 210 4th Sub. (2026), draft: lists 2026 indexed bases $18,696 single / $37,392 joint (corroborates the CPI computation)",
+      "url": "https://le.utah.gov/Session/2026/bills/introduced/HB0210S04.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Utah Code 59-10-1042 (eff. 1/1/2026): Social Security credit = 4.45% x SS included in state taxable income, reduced $0.025 per $ of MAGI over $90,000 (joint), not indexed",
+      "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1042_2026010120250507.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Rev. Proc. 2025-32 / OBBBA: 2026 federal standard deduction MFJ $32,200; additional amount for age 65+ (married) $1,650 per person",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Cross-check: Tax Foundation 2026 table (shows pre-SB 60 rate 4.5% and 2025 phase-out $36,426)",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Social Security credit (59-10-1042) re-expressed as a subtraction: credit = 4.45% x (taxable SS - (0.025/0.0445) x (MAGI - 90,000)), so exempt_phaseout rate = 0.025 / 0.0445 = 0.5617977...; exact while the flat 4.45% rate applies",
+      "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1042_2026010120250507.pdf",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Utah has no standard deduction or personal exemption for the couple; they are replaced by the taxpayer tax credit modeled above: 6% x federal standard deduction ($32,200 -> $966 per spouse; 6% x $1,650 = $99 per spouse 65+), phased out 1.3 cents per $ above $37,392 (fully gone near $186k AGI). The OBBBA $6,000 senior deduction is not part of the federal standard deduction and is not in the credit base - $0",
+    "Social Security credit: encoded exactly as an exempt_phaseout (4.45% x subtraction = credit). MAGI in 59-10-1042 adds back items this household does not have (tax-exempt interest etc.), so federal AGI is used - $0.",
+    "Credit phase-out base is Utah state taxable income (federal AGI plus Utah additions such as non-Utah municipal interest, minus subtractions) rather than federal AGI - ~$0 for this household",
+    "Retirement credit (Utah Code 59-10-1019) applies only to taxpayers born before 1953 - $0; no Utah exclusion for pensions, IRA distributions or Roth conversions (conversions fully taxable at 4.45%)",
+    "2026 TC-40 not yet published (Dec 2026): joint phase-out base $37,392 computed from the statute's CPI-U indexing and confirmed by the 2026 withholding guide - uncertainty ~$0-15"
+  ]
+}

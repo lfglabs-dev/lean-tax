@@ -1,0 +1,12 @@
+PASS 2028 Jill receives $0 on $85,000 wages and $13,440.90 without wages
+PASS 2029 benefits resume
+PASS unindexed earnings test at 24480, withholding 0
+PASS unindexed earnings test at 24482, withholding 1
+PASS 2026 IRMAA thresholds in thousands (218, 274, 342, 410, 750)
+PASS 2027 IRMAA thresholds in thousands (224, 282, 352, 422, 750)
+PASS 2028 IRMAA thresholds in thousands (230, 290, 362, 434, 771)
+PASS 2029 IRMAA thresholds in thousands (236, 298, 372, 446, 792)
+PASS 2030 IRMAA thresholds in thousands (244, 306, 382, 458, Fraction(1629, 2))
+PASS 2031 IRMAA thresholds in thousands (250, 314, 392, 470, 837)
+PASS 2028 $1 Medicare withdrawal from Jack HSA, legal=True
+PASS 2028 $1 Medicare withdrawal from Jill HSA, legal=False

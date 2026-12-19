@@ -1,0 +1,103 @@
+{
+  "code": "NJ",
+  "name": "New Jersey",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": true,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+        "min_age": 62,
+        "cap_per_person": 100000,
+        "agi_limit": null,
+        "note": "NJ-1040 line 28a pension exclusion (2026 NJ-1040 instructions p.20; GIT-1&2 Jan 2026). It covers line-20a income: taxable pensions, annuities and IRA withdrawals, including the taxable amount of a traditional-to-Roth conversion (instructions p.14: conversions go on line 20a). Only the income of a spouse who is 62+ (or disabled) on Dec 31 qualifies: Jack from 2025, Jill from 2028. MFJ maximum is $100,000 for the couple (joint_cap). Line-28a chart (MFJ): 100% up to $100,000 of NJ total income, 50% for $100,001-$125,000, 25% for $125,001-$150,000, 0 above (agi_tiers; tested on federal AGI, see unmodeled).",
+        "joint_cap": true,
+        "agi_tiers": [[100000, "0.5"], [125000, "0.25"], [150000, "0.25"]]
+      }
+    ],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 0,
+    "personal_exemption_per_person": 1000,
+    "senior_exemption_per_person": 1000,
+    "senior_age": 65
+  },
+  "brackets_mfj": [
+    [0, "0.014"],
+    [20000, "0.0175"],
+    [50000, "0.0245"],
+    [70000, "0.035"],
+    [80000, "0.05525"],
+    [150000, "0.0637"],
+    [500000, "0.0897"],
+    [1000000, "0.1075"]
+  ],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "wage_payroll_tax": {"rate": "0.0042", "wage_cap_per_person": 171100},
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+  "by_year": {
+    "2027": {
+      "wage_payroll_tax": {"rate": "0.0048", "wage_cap_per_person": 177100}
+    }
+  },
+  "sources": [
+    {
+      "what": "2026 NJ-1040 instructions, Tax Rate Schedules Table B (MFJ): 1.4% to $20k, 1.75% to $50k, 2.45% to $70k, 3.5% to $80k, 5.525% to $150k, 6.37% to $500k, 8.97% to $1M, 10.75% above",
+      "url": "https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2026 NJ-1040 instructions: line 6 regular exemption $1,000 each; line 7 Senior 65+ $1,000 each; no standard deduction; Social Security not taxable; 401(k) contributions excluded up to the federal limit; only Archer MSAs (not HSAs) excluded",
+      "url": "https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2026 NJ-1040 instructions: line 20a (IRA conversion to Roth reported on line 20a); line 28a pension exclusion chart (MFJ: $100,000 / 50% / 25% of line 20a for line-27 income $0-100k / 100,001-125k / 125,001-150k); line 28b and Worksheet D (other retirement income exclusion)",
+      "url": "https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "GIT-1 & 2 Retirement Income (Jan 2026): pension exclusion eligibility (62+ on Dec 31, total income <= $150,000), one-spouse-qualifies rule, Roth conversion taxable to the extent not previously NJ-taxed, unclaimed pension exclusion",
+      "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tgi-ee/git1&2.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "TB-39(R) Cafeteria Plans: NJ does not follow IRC 125; salary-reduction benefits (incl. payroll HSA contributions) stay in NJ wages; 401(k) follows federal treatment (N.J.S.A. 54A:6-21)",
+      "url": "https://nj.gov/treasury/taxation/pdf/pubs/tb/tb39r.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Tax Foundation 2026 state income tax table (cross-check only: same brackets, $2,000 MFJ exemption)",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "NJ DOL Employer Services rate information: 2026 worker contributions TDI 0.19% + FLI 0.23% on wages up to $171,100; 2027 TDI 0.24% + FLI 0.24% up to $177,100 (by_year 2027); UI 0.3825% + WF/SWF 0.0425% on wages up to $44,800 (2026)",
+      "url": "https://www.nj.gov/labor/ea/employer-services/rate-info/",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "The cliff test uses NJ total income (line 27), not federal AGI. Line 27 = wages net of 401(k) but including payroll HSA contributions, plus interest, dividends, net gains, and line-20a pensions/IRA/conversions; Social Security is excluded. The model compares federal AGI, which includes taxable SS, so from 2028 (Jill's SS) it can deny an exclusion NJ allows: up to about $1,000-$5,000/yr in years with NJ income near $100k.",
+    "Other retirement income exclusion (line 28b, Worksheet D). It is available if a spouse is 62+, I <= $150,000, and earned income (wages + business + partnership + S-corp, lines 15/18/21/22) is <= $3,000. The unused part of the maximum pension exclusion can then shelter any other income (dividends, LTCG, interest). That maximum is $100,000 if I <= $100k, 50% of I at $100,001-125k, 25% of I at $125,001-150k. Relevant only 2029+ (no wages). Up to about $1,500-$4,000/yr when NJ income is <= $100k.",
+    "IRA basis: traditional-IRA contributions were never NJ-deductible, so the part of withdrawals/conversions that returns NJ-taxed contributions is excluded (Worksheet C, line 20b). Money rolled over from a 401(k) is fully taxable. $0 unless the IRAs hold NJ-taxed contributions.",
+    "NJ does not recognize HSAs. Contributions are taxed (modeled via addback). Interest, dividends and gains earned inside the HSA are also NJ-taxable each year: about $0-$100/yr.",
+    "Property tax deduction (up to $15,000 of NJ property tax, or 18% of rent) or the $50 property tax credit, for a NJ homeowner/tenant: up to about $950/yr (15,000 x 6.37%) if the couple owns a NJ home.",
+    "NJ has no lower capital-gains rate (modeled: gains taxed as ordinary income). Net losses in one income category cannot offset another category: about $0 here.",
+    "Special Exclusion ($6,000 MFJ) applies only to taxpayers who can never receive Social Security or Railroad Retirement. Not applicable: $0.",
+    "Brackets, exemptions and the $100k/$125k/$150k thresholds are fixed in statute (N.J.S.A. 54A:2-1, 54A:3-1, 54A:6-10/-15) and not indexed (modeled via indexing=false).",
+    "Worker unemployment / workforce contributions (UI 0.3825% + WF/SWF 0.0425% of the first $44,800 of wages in 2026, $46,400 in 2027) - $190.40 per working spouse per year in 2026-2028, not encoded (only one payroll rate/cap per state; TDI + FLI are encoded)."
+  ]
+}

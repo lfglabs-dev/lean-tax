@@ -1,0 +1,97 @@
+{
+  "code": "NC",
+  "name": "North Carolina",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 25500,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0.0399"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+  "by_year": {
+    "2027": {
+      "brackets_mfj": [[0, "0.0349"]]
+    },
+    "2030": {
+      "brackets_mfj": [[0, "0.0324"]]
+    }
+  },
+  "sources": [
+    {
+      "what": "NCDOR Tax Rate Schedules: 'For Taxable Years after 2025, the North Carolina individual income tax rate is 3.99% (0.0399)'",
+      "url": "https://www.ncdor.gov/taxes-forms/tax-rate-schedules",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "NCDOR standard deduction page: MFJ $25,500; no additional NC standard deduction for age 65+ or blind",
+      "url": "https://www.ncdor.gov/taxes-forms/individual-income-tax/north-carolina-standard-deduction-or-north-carolina-itemized-deductions",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "G.S. 105-153.5(a)(1) standard deduction amounts ($25,500 MFJ); Social Security deduction (b); Bailey retirement deduction",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-153.5.html",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "G.S. 105-153.7 individual income tax rate (as amended by S.L. 2026-41)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-153.7.html",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "NCDOR Social Security and Railroad Retirement Benefits: taxable SS included in federal AGI is deducted on Schedule S, Part B, line 19",
+      "url": "https://www.ncdor.gov/taxes-forms/individual-income-tax/social-security-and-railroad-retirement-benefits",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "NCDOR FAQs on S.L. 2026-31 / 2026-41: IRC conformity moved to July 5, 2025; no NC deduction for the federal senior/tips/overtime/car-loan deductions; NC standard deduction not increased",
+      "url": "https://www.ncdor.gov/faqs-regarding-recent-session-law-changes",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "EY Tax News on S.B. 257 / S.L. 2026-41 (signed Jul 7, 2026): rate 3.49% for 2027-2029, 3.24% for 2030-2032, 2.99% for 2033-2034; earlier revenue triggers replaced",
+      "url": "https://taxnews.ey.com/news/2026-1630-north-carolina-law-progressively-lowers-personal-income-tax-rate-over-several-years",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Sovos summary of S.L. 2026-41 sec. 44.1: 'Tax year 2026 is unchanged at 3.99%'",
+      "url": "https://sovos.com/regulatory-updates/trr/north-carolinas-2026-revenue-laws-scheduled-rate-reductions-gambling-winnings-withholding-sports-wagering-reporting-and-withholding-deposit-changes/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Tax Foundation 2026 state income tax table (cross-check only: 3.99% flat, $25,500 MFJ)",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "S.L. 2026-41 (SB 257) sec. 44.1 rewriting G.S. 105-153.7(a): 3.99% for 2026; 'In 2027, 2028, and 2029: 3.49%'; 'In 2030, 2031, and 2032: 3.24%'; after 2032 2.99%; old revenue triggers for 2027-2034 deleted -> by_year 2027 / 2030",
+      "url": "https://www.ncleg.gov/EnactedLegislation/SessionLaws/HTML/2025-2026/SL2026-41.html",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Rates after 2026 under S.L. 2026-41 (G.S. 105-153.7): 3.49% for 2027-2029 and 3.24% for 2030-2032 are encoded in by_year (fixed schedule replacing the earlier revenue triggers); 2.99% from 2033 is outside the horizon.",
+    "No general pension/IRA/Roth-conversion exclusion. The Bailey exclusion covers only NC state/local or federal government (incl. military) retirement benefits vested by Aug 12, 1989. $0 unless Jill's pension qualifies.",
+    "2026 D-400 instructions are due Jan 2027. The $25,500 MFJ standard deduction is the current statute amount; S437's proposed $26,000 was not enacted per the NCDOR FAQs. If it changes, the impact is about $20/yr.",
+    "NC itemized deductions (mortgage interest + real estate tax capped at $20,000 combined, plus charitable and medical) can replace the $25,500 standard deduction. Ignored: worth only 3.99% of any excess, likely $0.",
+    "NC starts from federal AGI and allows no OBBBA senior deduction and no 65+ standard-deduction add-on (modeled correctly): $0."
+  ]
+}

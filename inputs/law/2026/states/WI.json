@@ -1,0 +1,185 @@
+{
+  "code": "WI",
+  "name": "Wisconsin",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+        "min_age": 67,
+        "cap_per_person": 24000,
+        "agi_limit": null,
+        "note": "Wis. Stat. 71.05(6)(b)54m (2025 Act 15), Schedule SB line 16: up to $24,000 per person 67+ of federally taxable distributions from qualified plans or IRAs; DOR Q&A confirms Roth conversions and RMDs qualify; no income limit; claiming it forfeits all Wisconsin credits."
+      },
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+        "min_age": 65,
+        "cap_per_person": 5000,
+        "agi_limit": 29999,
+        "note": "Schedule SB line 17: up to $5,000 per person 65+ of taxable IRA distributions (Form 1040 line 4b, incl. conversions) and qualified-plan pensions not already subtracted, only if federal AGI is less than $30,000 MFJ."
+      }
+    ],
+    "ltcg_exclusion_rate": "0.3",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 25840,
+    "personal_exemption_per_person": 700,
+    "senior_exemption_per_person": 250,
+    "senior_age": 65,
+    "standard_deduction_phaseout": {"agi_threshold": 29040, "reduction_per_dollar": "0.19778"}
+  },
+  "brackets_mfj": [[0, "0.035"], [20150, "0.044"], [69260, "0.053"], [443630, "0.0765"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": true, "deductions": true, "credits": false},
+  "by_year": {
+    "2027": {
+      "income_base": {
+        "retirement_exclusions": [
+          {
+            "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+            "min_age": 67,
+            "cap_per_person": 24000,
+            "agi_limit": null,
+            "note": "Wis. Stat. 71.05(6)(b)54m (2025 Act 15), Schedule SB line 16: up to $24,000 per person 67+ of federally taxable distributions from qualified plans or IRAs; DOR Q&A confirms Roth conversions and RMDs qualify; no income limit; claiming it forfeits all Wisconsin credits."
+          },
+          {
+            "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+            "min_age": 65,
+            "cap_per_person": 5000,
+            "agi_limit": 29999,
+            "note": "Schedule SB line 17: up to $5,000 per person 65+ of taxable IRA distributions (Form 1040 line 4b, incl. conversions) and qualified-plan pensions not already subtracted, only if federal AGI is less than $30,000 MFJ."
+          }
+        ]
+      }
+    },
+    "2028": {
+      "income_base": {
+        "retirement_exclusions": [
+          {
+            "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+            "min_age": 67,
+            "cap_per_person": 24000,
+            "agi_limit": null,
+            "note": "Wis. Stat. 71.05(6)(b)54m (2025 Act 15), Schedule SB line 16: up to $24,000 per person 67+ of federally taxable distributions from qualified plans or IRAs; DOR Q&A confirms Roth conversions and RMDs qualify; no income limit; claiming it forfeits all Wisconsin credits."
+          },
+          {
+            "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+            "min_age": 65,
+            "cap_per_person": 5000,
+            "agi_limit": 29999,
+            "note": "Schedule SB line 17: up to $5,000 per person 65+ of taxable IRA distributions (Form 1040 line 4b, incl. conversions) and qualified-plan pensions not already subtracted, only if federal AGI is less than $30,000 MFJ."
+          }
+        ]
+      }
+    },
+    "2029": {
+      "income_base": {
+        "retirement_exclusions": [
+          {
+            "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+            "min_age": 67,
+            "cap_per_person": 24000,
+            "agi_limit": null,
+            "note": "Wis. Stat. 71.05(6)(b)54m (2025 Act 15), Schedule SB line 16: up to $24,000 per person 67+ of federally taxable distributions from qualified plans or IRAs; DOR Q&A confirms Roth conversions and RMDs qualify; no income limit; claiming it forfeits all Wisconsin credits."
+          },
+          {
+            "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+            "min_age": 65,
+            "cap_per_person": 5000,
+            "agi_limit": 29999,
+            "note": "Schedule SB line 17: up to $5,000 per person 65+ of taxable IRA distributions (Form 1040 line 4b, incl. conversions) and qualified-plan pensions not already subtracted, only if federal AGI is less than $30,000 MFJ."
+          }
+        ]
+      }
+    },
+    "2030": {
+      "income_base": {
+        "retirement_exclusions": [
+          {
+            "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+            "min_age": 67,
+            "cap_per_person": 24000,
+            "agi_limit": null,
+            "note": "Wis. Stat. 71.05(6)(b)54m (2025 Act 15), Schedule SB line 16: up to $24,000 per person 67+ of federally taxable distributions from qualified plans or IRAs; DOR Q&A confirms Roth conversions and RMDs qualify; no income limit; claiming it forfeits all Wisconsin credits."
+          },
+          {
+            "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+            "min_age": 65,
+            "cap_per_person": 5000,
+            "agi_limit": 29999,
+            "note": "Schedule SB line 17: up to $5,000 per person 65+ of taxable IRA distributions (Form 1040 line 4b, incl. conversions) and qualified-plan pensions not already subtracted, only if federal AGI is less than $30,000 MFJ."
+          }
+        ]
+      }
+    },
+    "2031": {
+      "income_base": {
+        "retirement_exclusions": [
+          {
+            "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+            "min_age": 67,
+            "cap_per_person": 24000,
+            "agi_limit": null,
+            "note": "Wis. Stat. 71.05(6)(b)54m (2025 Act 15), Schedule SB line 16: up to $24,000 per person 67+ of federally taxable distributions from qualified plans or IRAs; DOR Q&A confirms Roth conversions and RMDs qualify; no income limit; claiming it forfeits all Wisconsin credits."
+          },
+          {
+            "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+            "min_age": 65,
+            "cap_per_person": 5000,
+            "agi_limit": 29999,
+            "note": "Schedule SB line 17: up to $5,000 per person 65+ of taxable IRA distributions (Form 1040 line 4b, incl. conversions) and qualified-plan pensions not already subtracted, only if federal AGI is less than $30,000 MFJ."
+          }
+        ]
+      }
+    }
+  },
+  "sources": [
+    {
+      "what": "2026 Form 1-ES instructions: 2026 tax rate schedule B (MFJ) 3.5% to $20,150, 4.4% to $69,260, 5.3% to $443,630, 7.65% above; 2026 MFJ standard deduction $25,840 less 19.778% of Wisconsin income over $29,040 ($0 at $159,690); exemptions $700 each + $250 if 65+",
+      "url": "https://www.revenue.wi.gov/TaxForms2026/2026-Form1-ES-Inst.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2026 Form 1 instructions: tax computation worksheet (MFJ 5.3% less $804.69; 7.65% less $11,230.00 at $443,630+), 2026 standard deduction table, $700/$250 exemptions, married couple credit rules",
+      "url": "https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2026 Schedule SB instructions: line 4 SS not taxable; line 5 30% long-term capital gain exclusion (60% farm); line 16 retirement income subtraction 67+ up to $24,000/person ($48,000 if both 67+), credits restricted; line 17 $5,000 subtraction 65+ with AGI < $30,000 MFJ",
+      "url": "https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleSB-Inst.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "WI DOR Tax Practitioner Fall 2025 Q&A on sec. 71.05(6)(b)54m: Roth conversion income and RMDs qualify for the 67+ subtraction; no income phase-out; one spouse under 67 limits couple to $24,000 of the 67+ spouse's income; no credits may be claimed",
+      "url": "https://www.revenue.wi.gov/Pages/TaxPro/2026/TaxPractitonerFall2025QandA.aspx",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Cross-check: Tax Foundation 2026 table (WI brackets $20,150/$69,260/$443,630, standard deduction $25,840 phasing out $29,039-$159,690)",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Sliding-scale standard deduction: $25,840 less 19.778% of 'Wisconsin income' over $29,040 is encoded (zero at $159,690, both indexed). WI tests Wisconsin AGI, which excludes Social Security, 30% of LTCG and the 67+ retirement subtraction; the model tests federal AGI, so in retirement years it can reduce the deduction by 19.778% x (taxable SS + excluded gains/retirement income) too much - up to ~$400/yr overstated at $80k-$160k AGI; exact in wage years without SS.",
+    "Married couple credit: 3% of the lower-earning spouse's qualified earned income up to $16,000 (max $480) - ~$480/yr in 2026-2028 while both have wages; $0 afterwards",
+    "Credits restricted: a year in which the 67+ retirement subtraction is claimed allows no Wisconsin credits (itemized deduction, school property tax, married couple...) - affects Jack's 2030-2031 years only, ~$0-$300/yr (taxpayer can choose not to claim)",
+    "If both spouses are 67+, the $48,000 joint cap is pooled regardless of which spouse received the income (model caps per person) - $0 within 2026-2031 (Jill is 67 only in 2033)",
+    "Itemized deduction credit (5% of mortgage interest, charitable, etc. above the WI standard deduction) and school property tax / renter's credit (up to $300) - ~$250-$550/yr combined, mostly in 2026-2028 when the WI standard deduction is ~$0",
+    "Personal exemptions ($700, $250 for 65+) are not indexed while brackets and the standard deduction are - ~$0",
+    "30% exclusion applies to net long-term capital gain only (not qualified dividends); $500 capital-loss limit not modeled - modeled via ltcg_exclusion_rate, ~$0",
+    "The retirement subtraction amounts ($24,000 at 67+; $5,000 / $30,000 at 65+) are fixed in statute while the 'deductions' flag (true, for the standard deduction and its phase-out) also indexes income_base amounts; the same retirement_exclusions list is therefore repeated in by_year for 2027-2031 to hold them fixed."
+  ]
+}

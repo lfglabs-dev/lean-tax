@@ -1,0 +1,27 @@
+{
+ "scenario": "free_1_move",
+ "theorem": "Proofs.Free1Move.optimal",
+ "statement": "(legal inp P = true \u2227 terminalWealth inp P = W) \u2227 \u2200 Q, legal inp Q = true \u2192 terminalWealth inp Q \u2264 W",
+ "W": "48324904750829195702793822139/49940500000000000000000",
+ "W_usd": "967649.60",
+ "states_by_year": [
+  "FL",
+  "FL",
+  "FL",
+  "FL",
+  "FL",
+  "FL"
+ ],
+ "moves": 1,
+ "certificate": {
+  "lemmas": 1101,
+  "raw_bytes": 24885931,
+  "sha256": "ea4240ab639a885d27b6040717eac2c9df55c5ea792aeddc1e950a1e28141f80",
+  "builder_seconds": 731.02
+ },
+ "sha256": {
+  "case.json": "165939dc13e5197e8d5ba61d04d22643d5c2994979a976a3d09323f46140620c",
+  "plan.json": "40d8eb7a8eca2bff6c472e87696d655f13ee61fefcd8a7b355d7ff22e6500a07"
+ },
+ "search_wall_s": 6.758936405181885
+}

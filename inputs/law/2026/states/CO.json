@@ -1,0 +1,120 @@
+{
+  "code": "CO",
+  "name": "Colorado",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+        "min_age": 55,
+        "cap_per_person": 20000,
+        "agi_limit": null,
+        "note": "Pension/annuity subtraction, computed separately per spouse: up to $20,000 for ages 55-64 (C.R.S. 39-22-104(4)(f); DOR 'Social Security, Pensions and Annuities', Jan 2025). Qualifying income = taxable pensions (1040 line 5b) and taxable IRA distributions (line 4b) that are not premature; a Roth conversion is a taxable, non-premature traditional-IRA distribution on line 4b (DOR guidance silent on conversions specifically)."
+      },
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+        "min_age": 65,
+        "cap_per_person": 4000,
+        "agi_limit": null,
+        "note": "Incremental entry: the cap is $24,000 (not $20,000) for a spouse 65+ at year end, so a 65+ person gets this $4,000 on top of the first entry's $20,000."
+      }
+    ],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": "federal",
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65,
+    "standard_deduction_phaseout": {"agi_threshold": 300000, "reduction_per_dollar": "100"}
+  },
+  "brackets_mfj": [[0, "0.044"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "wage_payroll_tax": {"rate": "0.0044", "wage_cap_per_person": 184500},
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+  "by_year": {
+    "2027": {
+      "wage_payroll_tax": {"rate": "0.0043", "wage_cap_per_person": 192300},
+      "brackets_mfj": [
+        [0, "0.037"],
+        [25000, "0.042"],
+        [100000, "0.044"],
+        [500000, "0.074"],
+        [750000, "0.079"],
+        [1000000, "0.084"]
+      ]
+    }
+  },
+  "sources": [
+    {
+      "what": "DOR Individual Income Tax Guide (rev. Jan 2026): tax starts from federal taxable income; rate table; 2026+ overtime addback; itemized/standard deduction addback for AGI > $300,000 (deduction in excess of $2,000 joint for TY2026+)",
+      "url": "https://tax.colorado.gov/sites/default/files/documents/Individual_Income_Tax_Guide_January_2026.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "DOR 2026 DR 0104EP estimated tax form: 4.4% of Colorado taxable income for TY2026 (no TABOR temporary rate reduction for 2026)",
+      "url": "https://tax.colorado.gov/sites/default/files/documents/DR_0104EP_2026.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "DOR Income Tax Topics: Social Security, Pensions and Annuities (rev. Jan 2025): $20,000 (55-64) / $24,000 (65+) caps per spouse; IRA distributions on line 4b qualify unless premature; full Social Security subtraction at 65+, and at 55-64 only if AGI <= $95,000 joint, otherwise within the $20,000 cap",
+      "url": "https://tax.colorado.gov/sites/tax/files/documents/ITT_Social_Security_Pensions_and_Annuities_Jan_2025.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Regulation 39-22-104(4)(f): IRA distributions qualify; Roth IRA distributions excluded (not in federal income); ages measured at end of tax year",
+      "url": "https://www.law.cornell.edu/regulations/colorado/39-22-104(4-parens-f)",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2026 session: HB26-1062 (remove pension subtraction caps from 2027) postponed indefinitely — caps unchanged",
+      "url": "https://www.copera.org/pera-on-the-issues/2026-proposed-pera-related-legislation-status",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Cross-check: Tax Foundation 2026 table (4.4%, federal standard deduction as starting point)",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "C.R.S. 39-22-104(3)(p) / DOR Individual Income Tax Guide (Jan 2026): for AGI over $300,000 the federal standard deduction in excess of $2,000 (joint, TY2026+) is added back - encoded as a near-cliff phase-out of the whole federal standard deduction at $300,000 (rate 100 per $; the $2,000 that should remain is lost, ~$88/yr)",
+      "url": "https://tax.colorado.gov/sites/default/files/documents/Individual_Income_Tax_Guide_January_2026.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Colorado FAMLI premium and benefits calculator (search-index text; site blocks automated access): premium 0.88% of wages for 2026 and 0.86% for 2027, employees pay up to 50% (0.44% / 0.43%), wages up to the Social Security wage base ($184,500 / $192,300)",
+      "url": "https://famli.colorado.gov/individuals-and-families/how-famli-works/premium-and-benefits-calculator",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Amendment 87 (Initiative #195), approved Nov 2026, new C.R.S. 39-22-104(1.8): from TY2027 Colorado taxable income is taxed 3.7% to $25,000, 4.2% to $100,000, 4.4% to $500,000, 7.4% to $750,000, 7.9% to $1,000,000, 8.4% above, same brackets for every filing status, not indexed -> by_year 2027 (ballot text)",
+      "url": "https://www.multistate.us/elections/ballot-text/2026/CO/21234.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Legislative Council Blue Book analysis of the graduated income tax measure: brackets are not adjusted for inflation",
+      "url": "https://leg.colorado.gov/ballots/graduated-income-tax-2/files/blue-book",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Indexing: 'deductions' is false because the pension caps ($20,000 / $24,000) and the $300,000 add-back threshold are fixed in statute; the standard deduction is the federal one and is indexed through the federal law file regardless. High-income add-back keeps $2,000 in law but the model drops the whole deduction above $300,000 AGI: ~$88/yr overstated in those years.",
+    "Social Security at ages 55-64: fully subtractable only if AGI <= $95,000 (joint); above that Jill's taxable SS shares her $20,000 pension cap. File treats SS as fully exempt, overstating subtractions by up to ~$880/yr in 2028-2030 when AGI > $95k (exact in 2031, when Jill is 65)",
+    "Federal OBBBA senior deduction ($6,000 per person 65+, phased out above $150k MAGI, 2025-2028) lowers federal taxable income, Colorado's starting point, with no addback; 'federal' standard deduction here omits it — up to $264 per person-year (Jack in 2028)",
+    "Roth conversions treated as qualifying IRA distributions; if DOR treated them as non-qualifying the subtraction lost would be up to $20k-$24k x 4.4% = $880-$1,056 per person-year",
+    "TABOR sales-tax refunds and the Colorado EITC/family credits are not income-tax parameters — $0 for the model",
+    "Amendment 87 graduated rates are encoded from 2027 (by_year). Status: approved by voters and proclaimed (Dec 2026); Kirkmeyer & Pelton v. Polis (Denver District Court, filed Nov 19, 2026) seeks to block it, no injunction known as of Dec 2026. If it were struck down, 2027-2031 CO tax would be ~$325/yr higher than encoded at $100k-$500k of taxable income (flat 4.4% instead of the 3.7% / 4.2% bands). A TABOR temporary rate reduction (39-22-627) for 2027 has not been certified."
+  ]
+}

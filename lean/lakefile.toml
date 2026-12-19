@@ -1,0 +1,17 @@
+name = "LeanTax"
+version = "0.1.0"
+defaultTargets = ["LeanTax", "lean-tax"]
+# Every file is compiled with --trust=0 (the audit also replays every module with leanchecker).
+moreLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "LeanTax"
+
+[[lean_exe]]
+name = "lean-tax"
+root = "Main"
+
+# Generated from scenarios/ by py/leantax/publish.py; heavy, so not a default target.
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]

@@ -1,0 +1,551 @@
+"""State income tax vs PolicyEngine: MN, MO, MS, MT, ND, NE, NJ, NM.
+
+Each effect computes one piece of the exact statute (or of the oracle's departure from it) from the law and the
+case. Where several pieces interact (an exclusion that changes the base of a later percentage or floor), each
+effect evaluates its own piece at the statutory values of the others, so that the set of effects that applies to
+a case adds up to the statutory computation.
+"""
+from __future__ import annotations
+
+import math
+from fractions import Fraction as F
+from pathlib import Path
+
+from leantax.compile_case import load, q
+from leantax.fidelity import sched
+from leantax.fidelity_effects import effect
+
+PEOPLE = ("jack", "jill")
+ROOT = Path(__file__).resolve().parents[3]
+_MED = load(ROOT / "inputs/law/2026/medicare.json")
+_INFL = q(load(ROOT / "inputs/assumptions.json")["inflation"])
+
+
+# ---------------------------------------------------------------- shared helpers
+
+def _tss_pp(x) -> dict:
+    """Taxable Social Security per spouse, in proportion to each spouse's benefits (the allocation rule of the
+    MO-1040 AGI worksheet; any proportional rule gives the same totals)."""
+    t = x.o["taxable_social_security"]
+    return {p: (t * x.ss_pp[p] / x.ss if x.ss else F(0)) for p in PEOPLE}
+
+
+def _fagi_pp(x) -> dict:
+    """Federal AGI per spouse. Dividends and gains are Jack's (a bare grid number belongs to the first person,
+    oracles/INTERFACE.md); the Roth conversion is Jack's."""
+    t = _tss_pp(x)
+    out = {p: x.wages[p] - x.k401[p] - x.hsa[p] + x.pension[p] + x.ira[p] + t[p] for p in PEOPLE}
+    out["jack"] += x.conv + x.qd + x.lt
+    return out
+
+
+def _partb_tier_premium(x) -> F:
+    """Annual Medicare Part B premium per enrollee that PolicyEngine imputes for a person 65+ (premiums are not
+    an input of the case): the CMS 2026 premium of the IRMAA tier (inputs/law/2026/medicare.json) for the MAGI
+    of two years earlier (SSA POMS HI 01101.020, docs/RULES.md section 5), which a one-year case does not give and is
+    estimated as this year's MAGI deflated by two years of inflation (inputs/assumptions.json)."""
+    magi = x.o["agi"] / (1 + _INFL) ** 2
+    k = 0
+    for i, (thr, inc) in enumerate(zip(_MED["irmaa_thresholds_mfj"], _MED["threshold_inclusive"])):
+        if (magi >= thr) if inc else (magi > thr):
+            k = i + 1
+    return q(_MED["part_b_monthly_by_tier"][k]) * 12
+
+
+def _premiums_pp(x) -> dict:
+    prem = _partb_tier_premium(x)
+    return {p: (prem if x.ages[p] >= 65 else F(0)) for p in PEOPLE}
+
+
+PREMIUM_NOTE = """The premium is the Medicare Part B premium of each spouse 65+ (CMS 2026 amount, $202.90/month,
+    or the IRMAA tier for the MAGI of two years earlier, estimated as this year's MAGI deflated by two years of
+    inflation): PolicyEngine imputes it, the case does not give it. The household pays these premiums from the
+    year a spouse turns 65 (docs/RULES.md section 5: Part B by IRMAA tier plus Part D IRMAA)."""
+
+
+# ================================================================ Minnesota
+
+MN_SINGLE_2026 = [(0, "0.0535"), (33310, "0.068"), (109430, "0.0785"), (203150, "0.0985")]
+
+
+def _mn_single(x):
+    """Minn. Stat. 290.06 subd. 2c(b) single schedule, 2026 thresholds (MN DOR 'Tax Year 2026 Inflation-Adjusted
+    Amounts'), indexed like the joint schedule of the law file."""
+    k = F(x.st["brackets"][1][0]) / 48700
+    return [[F(0) if lo == 0 else F(round(lo * k)), F(r)] for lo, r in MN_SINGLE_2026]
+
+
+def _mn_ss_exact(x) -> F:
+    """Minn. Stat. 290.0132 subd. 26: the greater of the simplified subtraction (all taxable benefits, reduced by
+    10% for each $4,000 or fraction of AGI over $110,780 MFJ) and the alternate subtraction ($5,840 less 20% of
+    provisional income over $88,630), never more than the taxable benefits."""
+    tss = x.o["taxable_social_security"]
+    if tss <= 0:
+        return F(0)
+    over = x.o["agi"] - x.st["ssLimit"]
+    steps = 0 if over <= 0 else math.ceil(over / 4000)
+    simplified = tss * max(F(0), 1 - F(steps, 10))
+    prov = x.o["agi"] - tss + x.ss / 2
+    alternate = max(F(0), 5840 - F(1, 5) * max(F(0), prov - 88630))
+    return min(tss, max(simplified, alternate))
+
+
+def _mn_ss_model(x) -> F:
+    tss = x.o["taxable_social_security"]
+    return max(F(0), tss - min(tss, x.st["ssRate"] * max(F(0), x.o["agi"] - x.st["ssLimit"])))
+
+
+@effect("MN", "MN-SS-SUBTRACTION-STEPS", "simplification", text="""
+    Minn. Stat. 290.0132 subd. 26: the simplified Social Security subtraction loses 10% of the taxable benefit for
+    each $4,000 (or fraction) of AGI over $110,780 MFJ (2026), and the alternate subtraction ($5,840 less 20% of
+    provisional income over $88,630) applies when larger. MN.json unmodeled documents the linear encoding
+    (taxable SS - 0.35 x (AGI - 110,780), tuned to the household's ~$12,600 taxable benefit; error at most ~10% of
+    the benefit, ~$90/yr). For the grid's larger benefits ($17,000-$47,600 taxable) the linear form reaches 0 far
+    later than the statute ($146,780), so the error grows to ~$2,200 (outside the household's range).""")
+def _mn_ss(x):
+    d = _mn_ss_model(x) - _mn_ss_exact(x)
+    return {"ti": d} if d else None
+
+
+def _mn_earned_pp(x) -> dict:
+    """Minn. Stat. 290.0675 subd. 1(b) earned income, to the extent included in MN taxable income: wages (net of
+    401(k) deferrals), pensions/IRA distributions/conversions, and taxable Social Security left after the MN
+    subtraction (allocated by benefits)."""
+    tss = x.o["taxable_social_security"]
+    kept = (tss - _mn_ss_exact(x)) / tss if tss else F(0)
+    t = _tss_pp(x)
+    out = {p: x.wages[p] - x.k401[p] + x.pension[p] + x.ira[p] + t[p] * kept for p in PEOPLE}
+    out["jack"] += x.conv
+    return out
+
+
+def _mn_std_limit(x):
+    """(exact reduction of the standard deduction, the model's reduction, the model's recapture).
+    Minn. Stat. 290.0123 subd. 5(a): reduced by the lesser of 3% of AGI over $244,400 'but not over $337,800',
+    plus 10% of AGI over $337,800, or 80% of the standard deduction (2026 thresholds, MN DOR)."""
+    agi, std = x.o["agi"], x.st["stdAmt"]
+    t1 = x.st["stdPhaseThr"]
+    if t1 is None:
+        return F(0), F(0), F(0)
+    t2 = x.st["recaptures"][0][0] if x.st["recaptures"] else None
+    model_red = min(std, x.st["stdPhaseRate"] * max(F(0), agi - t1))
+    model_rec = sum((min(cap, rate * max(F(0), agi - thr)) for thr, (rate, cap) in x.st["recaptures"]), F(0))
+    if t2 is None:
+        return model_red, model_red, model_rec
+    exact = min(F(4, 5) * std, F(3, 100) * max(F(0), min(agi, t2) - t1) + F(1, 10) * max(F(0), agi - t2))
+    return exact, model_red, model_rec
+
+
+@effect("MN", "MN-STD-DEDUCTION-LIMITATION", "simplification", text="""
+    Minn. Stat. 290.0123 subd. 5(a): the standard deduction is reduced by the lesser of 3% of AGI over $244,400
+    'but not over' $337,800 plus 10% of AGI over $337,800, or 80%. MN.json unmodeled documents the encoding:
+    the 3% phase-out is 'exact up to $337,800' (it continues above), and the 10% is a recapture valued at the
+    9.85% top rate instead of the taxpayer's marginal rate. Only at AGI over $337,800 (never for the household).""")
+def _mn_std(x):
+    exact, red, rec = _mn_std_limit(x)
+    if exact == red and not rec:
+        return None
+    d = {"ti": exact - red, "recap": -rec}
+    return d if any(d.values()) else None
+
+
+@effect("MN", "MN-MARRIAGE-CREDIT", "simplification", text="""
+    Minn. Stat. 290.0675 (Schedule M1MA): a joint return gets a credit equal to the tax on joint taxable income
+    minus the sum of the SINGLE-schedule taxes on (a) the lesser-earning spouse's earned income less half the MFJ
+    standard deduction ($15,300 in 2026) and (b) joint taxable income minus (a); 2026 single thresholds $33,310 /
+    $109,430 / $203,150 (MN DOR 2026 inflation-adjusted amounts). Not modeled: MN.json unmodeled 'Marriage credit
+    for two-earner couples (2026-2028 wage years ...) - a few hundred dollars' (here $100-$534/yr). Computed at
+    the statutory taxable income (exact Social Security subtraction and standard deduction limitation). Earned
+    income per subd. 1 includes retirement plan income and taxable Social Security in MN taxable income; the MN
+    DOR marriage-credit page lists IRA distributions, so a Roth conversion counts. PolicyEngine omits IRA and
+    conversion income here (MN-CW-002: the statute gives ~$77 of credit; PE gives none).""")
+def _mn_marriage(x):
+    if x.ti <= 0:
+        return None
+    exact, red, _ = _mn_std_limit(x)
+    ti = max(F(0), x.ti + _mn_ss_model(x) - _mn_ss_exact(x) + exact - red)
+    e = _mn_earned_pp(x)
+    el = min(ti, max(F(0), min(e.values()) - x.st["stdAmt"] / 2))    # stdAmt = MFJ standard deduction
+    single = _mn_single(x)
+    c = sched(x.st["brackets"], ti) - sched(single, el) - sched(single, ti - el)
+    return {"credit": c} if c > F(1, 100) else None
+
+
+# ================================================================ Missouri
+
+def _mo_premium_pp(x) -> dict:
+    """RSMo 143.121.7 / Form 5695: qualified health insurance premiums; premiums withheld from Social Security
+    count only in the taxable share of the benefits (Form 5695 lines 1-5), the total is limited to federal
+    taxable income (lines 15-16) and allocated to the spouse who paid them (line 9)."""
+    prem = _premiums_pp(x)
+    share = x.o["taxable_social_security"] / x.ss if x.ss else F(0)
+    pp = {p: prem[p] * (share if x.ss_pp[p] > 0 else 1) for p in PEOPLE}
+    tot = sum(pp.values())
+    cap = min(tot, max(F(0), x.o["taxable_income"]))
+    return {p: (pp[p] * cap / tot if tot else F(0)) for p in PEOPLE}
+
+
+def _mo_agi_pp(x) -> dict:
+    """MO-1040 line 5 per spouse: federal AGI less the capital gain subtraction (RSMo 143.121.3(14), Form MO-A
+    line 18) and the health insurance premium subtraction (Form MO-A line 13)."""
+    a = _fagi_pp(x)
+    a["jack"] -= x.lt
+    pr = _mo_premium_pp(x)
+    return {p: a[p] - pr[p] for p in PEOPLE}
+
+
+def _mo_fed_rate(moagi: F) -> F:
+    for top, r in ((25000, "0.35"), (50000, "0.25"), (100000, "0.15"), (125000, "0.05")):
+        if moagi <= top:
+            return F(r)
+    return F(0)
+
+
+def _fed_credits(x) -> F:
+    """Federal nonrefundable credits the model does not compute (docs/RULES.md section 4 'Not modeled: ...
+    credits'; federal effect FED-PE-CREDITS): the Form 8880 saver's credit PolicyEngine applies to 401(k)
+    deferrals at low AGI, as PolicyEngine reports it (income tax before credits minus income tax)."""
+    before, after = x.pex.get("income_tax_before_credits"), x.pe.get("federal_income_tax")
+    if before is None or after is None or sum(x.k401.values()) == 0:
+        return F(0)
+    return max(F(0), before - after)
+
+
+def _mo_fed_ded(x) -> F:
+    """RSMo 143.171.2: a percentage of the federal income tax liability under chapter 1 of the IRC (after
+    credits), by Missouri AGI (35% up to $25,000 ... 0% above $125,000), at most $10,000 on a combined return."""
+    moagi = sum(_mo_agi_pp(x).values())
+    return min(F(10000), _mo_fed_rate(moagi) * max(F(0), x.o["federal_income_tax"] - _fed_credits(x)))
+
+
+def _mo_ti_exact(x) -> F:
+    return max(F(0), x.ti - sum(_mo_premium_pp(x).values()) - _mo_fed_ded(x))
+
+
+@effect("MO", "MO-COMBINED-RETURN-PER-SPOUSE", "model_bug", text="""
+    RSMo 143.031.2-3 (Form MO-1040 lines 5-7 and 26-30): on a combined return each spouse's Missouri taxable
+    income is the couple's taxable income times that spouse's share of Missouri AGI, the tax of each spouse is
+    computed on the rate schedule, and the combined tax is the sum. The model applies the schedule once to the
+    joint taxable income (MO.json: one bracket list, nothing in unmodeled or docs/RULES.md), losing one set of
+    the lower brackets ($1,348 at 0%, then 2% ... 4.5%): MO tax overstated by up to $180.63/yr (2026 brackets),
+    the full amount whenever both spouses' shares exceed $9,436 - every wage year (both work) and every year from
+    2031 (Jill's pension), ~$150 in 2029-2030 (Jill's share = her taxable SS only). Computed at the statutory
+    taxable income, with the exact (unrounded) statutory proportions; the form rounds them to whole percent.""")
+def _mo_split(x):
+    ti = _mo_ti_exact(x)
+    if ti <= 0:
+        return None
+    a = _mo_agi_pp(x)
+    if a["jill"] <= 0 or a["jack"] <= 0:
+        return None
+    tot = a["jack"] + a["jill"]
+    brs = x.st["brackets"]
+    split = sum(sched(brs, ti * a[p] / tot) for p in PEOPLE)
+    d = split - sched(brs, ti)
+    return {"tax": d} if d else None
+
+
+@effect("MO", "MO-FEDERAL-TAX-DEDUCTION", "simplification", text="""
+    RSMo 143.171.2 (MO-1040 lines 9-13): deduction of 35%/25%/15%/5%/0% of the federal income tax for Missouri
+    AGI up to $25,000/$50,000/$100,000/$125,000/above, at most $10,000. Not modeled: MO.json unmodeled 'Federal
+    income tax deduction (...) - $0 in wage years, ~$20-$80/yr in retirement years'. Missouri AGI here includes
+    the health insurance premium subtraction (Form MO-A line 13), which can move it into a lower bracket. The
+    federal tax is after federal credits (143.171.1), which the model does not compute either (docs/RULES.md
+    section 4): the Form 8880 saver's credit PolicyEngine applies at low AGI is taken from its federal result.""")
+def _mo_fed(x):
+    d = _mo_fed_ded(x)
+    return {"ti": -d} if d and x.ti > 0 else None
+
+
+@effect("MO", "MO-HEALTH-PREMIUM-SUBTRACTION", "model_bug", text="""
+    RSMo 143.121.7 and Form MO-A line 13 / Form 5695: 100% of qualified health insurance premiums (any policy
+    primarily providing health care coverage, incl. Medicare premiums) included in federal taxable income are
+    subtracted; premiums withheld from Social Security only in the taxable share of the benefits (85% here), the
+    total limited to federal taxable income. MO.json has no such subtraction and neither its unmodeled list nor
+    docs/RULES.md mentions it, although the model itself charges the household Medicare premiums (RULES section 5):
+    MO tax overstated by ~4.7% x premiums = ~$114/yr per spouse on Medicare at the base premium (Jack from 2028,
+    both from 2031: ~$115-$230/yr; more in IRMAA years, plus Part D IRMAA). """ + PREMIUM_NOTE)
+def _mo_premium(x):
+    d = sum(_mo_premium_pp(x).values())
+    return {"ti": -d} if d and x.ti > 0 else None
+
+
+@effect("MO", "MO-PE-NIIT-IN-FEDERAL-TAX-DEDUCTION", "oracle_quirk", text="""
+    RSMo 143.171.2 limits the federal tax deduction to the federal income tax liability 'under Chapter 1 of the
+    Internal Revenue Code' (MO-1040 line 9: Form 1040 line 22; line 10 lists the other federal taxes that count,
+    not the net investment income tax). The net investment income tax (IRC 1411) is in chapter 2A, yet
+    PolicyEngine adds it to the federal tax it multiplies by the percentage.""")
+def _mo_niit(x):
+    niit = x.o["niit"]
+    if not niit or x.ti <= 0:
+        return None
+    moagi = sum(_mo_agi_pp(x).values())
+    base = _mo_fed_ded(x)
+    fed = max(F(0), x.o["federal_income_tax"] - _fed_credits(x))
+    extra = min(F(10000), _mo_fed_rate(moagi) * (fed + niit)) - base
+    return {"ti": -extra} if extra else None
+
+
+# ================================================================ Mississippi
+
+@effect("MS", "MS-SPOUSE-COLUMNS", "simplification", text="""
+    Miss. Code 27-7-5 and Form 80-100 instructions (line 17, Tax Computation Schedule): on a combined return each
+    spouse's column is taxed separately when both are positive, so each spouse has the $10,000 zero bracket, and
+    the exemptions and deductions 'may be divided in any manner you choose'. Documented in MS.json unmodeled
+    ('overstates tax by up to $400/yr when both spouses have taxable income'): the best division shelters
+    min(taxable income - $10,000, $10,000, the smaller spouse's Mississippi income) at the 4% rate.""")
+def _ms_columns(x):
+    inc = {p: x.wages[p] - x.k401[p] - x.hsa[p] for p in PEOPLE}   # pensions, IRAs, conversions, SS: exempt
+    inc["jack"] += x.qd + x.lt
+    brs = x.st["brackets"]
+    zb, rate = F(brs[1][0]), F(brs[1][1])
+    small = min(inc.values())
+    if small <= 0:
+        return None
+    sheltered = min(max(F(0), x.ti - zb), zb, small)
+    return {"tax": -rate * sheltered} if sheltered > 0 else None
+
+
+# ================================================================ Montana
+
+MT_CG_LOW, MT_CG_HIGH = F("0.03"), F("0.041")
+# BLS CPI-U, U.S. city average, all items, not seasonally adjusted (series CUUR0000SA0): June 2024 and June 2025
+CPI_U_JUNE_2024, CPI_U_JUNE_2025 = F("314.175"), F("322.561")
+
+
+def _mt_senior_extra(x) -> F:
+    """2026 65+ subtraction indexed from the law file's $5,660 (the 2025 amount) with June CPI-U, rounded to $10,
+    minus the law file's amount, times the number of spouses 65+."""
+    n = x.n_age(65)
+    if not n:
+        return F(0)
+    base = (x.st["deduction"] - x.st["stdAmt"]) / n          # the law file's per-person amount
+    est = F(round(base * CPI_U_JUNE_2025 / CPI_U_JUNE_2024 / 10) * 10)
+    return (est - base) * n
+
+
+def _mt_ti_full_stat(x) -> F:
+    """Montana taxable income (unfloored) without the model's 27.43% gain exclusion and with the federal senior
+    deduction: federal AGI - federal standard deduction (incl. 65+ add-on) - OBBBA senior deduction - $5,660 per
+    spouse 65+ (15-30-2110 / 2026 Form 2)."""
+    return x.o["agi"] - x.st["deduction"] - x.o["senior_deduction"] - _mt_senior_extra(x)
+
+
+@effect("MT", "MT-SENIOR-DEDUCTION-FLOWTHROUGH", "simplification", text="""
+    Montana taxable income starts from federal taxable income (MCA 15-30-2101, HB 337 (2025)), so the OBBBA senior
+    deduction (IRC 151(d)(5)(C): $6,000 per spouse 65+, less 6% of MAGI over $150,000, TY2025-2028) flows through;
+    the model starts from AGI minus the federal standard deduction. Documented in MT.json unmodeled ('... flows
+    through - Jack in 2028 only: ~$340').""")
+def _mt_senior(x):
+    s = x.o["senior_deduction"]
+    return {"ti": -s} if s and x.ti > 0 else None
+
+
+@effect("MT", "MT-CAPITAL-GAIN-RATES", "simplification", text="""
+    MCA 15-30-2103 (as amended by HB 337, 2025): net long-term capital gain is taxed at 3.0% on the part that fits
+    under $95,000 of taxable income (MFJ, 2026) after ordinary income and 4.1% above, not at the ordinary rates.
+    MT.json unmodeled documents the approximation (exclusion of 27.43% of the gains, exact only when ordinary
+    income exceeds $95,000; 'Error ~$0-$300/yr'). Evaluated at the statutory taxable income (with the senior
+    deduction).""")
+def _mt_cg(x):
+    lt = x.lt
+    if lt <= 0:
+        return None
+    full = _mt_ti_full_stat(x)
+    ti = max(F(0), full)
+    model_ti = max(F(0), full - x.st["ltcgExcl"] * lt)
+    gain = min(lt, ti)
+    ordi = ti - gain
+    thr = F(x.st["brackets"][1][0])
+    low = min(gain, max(F(0), thr - ordi))
+    exact = sched(x.st["brackets"], ordi) + MT_CG_LOW * low + MT_CG_HIGH * (gain - low)
+    d = exact - sched(x.st["brackets"], model_ti)
+    return {"tax": d} if abs(d) > F(1, 100) else None
+
+
+@effect("MT", "MT-SENIOR-SUBTRACTION-2026", "param_estimate", text="""
+    Montana subtraction for taxpayers 65 and older (2026 Montana Publication 1: '$5,660 for taxpayers 65 and
+    older', the 2025 amount; the subtraction is inflation-indexed each year). MT.json uses $5,660 and says so in
+    its unmodeled list ('the statute indexes it, so the final 2026 Form 2 amount may be slightly higher -
+    ~$10/yr'). Estimate: $5,660 x June 2025 / June 2024 CPI-U (BLS CUUR0000SA0: 322.561 / 314.175), rounded to
+    $10 = $5,810, i.e. $150 more per spouse 65+ (~$7-$8.50 of tax each); PolicyEngine uses this larger amount.""")
+def _mt_senior_sub(x):
+    d = _mt_senior_extra(x)
+    return {"ti": -d} if d and x.ti > 0 else None
+
+
+# ================================================================ North Dakota
+
+ND_SINGLE_2026 = [(0, "0"), (49575, "0.0195"), (250400, "0.025")]
+ND_CREDIT_MAX_2025 = F(312)
+ND_MFJ_2025_THRESHOLD = F(80975)
+
+
+@effect("ND", "ND-QUALIFIED-DIVIDEND-EXCLUSION", "simplification", text="""
+    Form ND-1 line 13 (N.D.C.C. 57-38-01.33): 40% of qualified dividends are subtracted. Documented in ND.json
+    unmodeled ('40% qualified dividend exclusion ... about 0.78% of qualified dividends').""")
+def _nd_qd(x):
+    return {"ti": -F(2, 5) * x.qd} if x.qd and x.ti > 0 else None
+
+
+def _nd_senior(x) -> F:
+    return x.o["senior_deduction"] if not x.st["excls"] else F(0)
+
+
+@effect("ND", "ND-SENIOR-DEDUCTION", "simplification", text="""
+    ND taxable income starts from federal taxable income (Form ND-1 line 1b), which carries the OBBBA senior
+    deduction (IRC 151(d)(5)(C), TY2025-2028). ND.json encodes it only in by_year 2028 ('Jack is the only spouse
+    65+ in TY2025-2028'), so a 2026-law case with a spouse 65+ lacks it; documented in ND.json unmodeled.""")
+def _nd_sen(x):
+    s = _nd_senior(x)
+    return {"ti": -s} if s and x.ti > 0 else None
+
+
+@effect("ND", "ND-MARRIAGE-PENALTY-CREDIT", "simplification", text="""
+    N.D.C.C. 57-38-01.28 (Form ND-1 line 22): credit = joint-schedule tax on joint taxable income minus the
+    single-schedule taxes on (a) the lesser-earning spouse's qualifying income (earned income and pension/IRA
+    income in ND taxable income) less half the MFJ standard deduction ($16,100 in 2026) and (b) joint taxable
+    income minus (a); at most $300 indexed like the brackets ($312 in 2025, x 82,800/80,975 for 2026). 2026
+    single schedule from the 2026 Form ND-1ES (0% to $49,575, 1.95% to $250,400). Documented in ND.json unmodeled
+    ('Marriage penalty credit ... maximum $312 ... <= $312/yr'). Evaluated at the statutory taxable income.""")
+def _nd_mpc(x):
+    ti = max(F(0), x.ti - F(2, 5) * x.qd - _nd_senior(x))
+    if ti <= 0:
+        return None
+    k = F(x.st["brackets"][1][0]) / 82800
+    single = [[F(0) if lo == 0 else F(round(lo * k)), F(r)] for lo, r in ND_SINGLE_2026]
+    qi = {p: x.wages[p] - x.k401[p] + x.pension[p] + x.ira[p] for p in PEOPLE}
+    qi["jack"] += x.conv
+    ql = min(ti, max(F(0), min(qi.values()) - x.fed["std"] / 2))
+    c = sched(x.st["brackets"], ti) - sched(single, ql) - sched(single, ti - ql)
+    cap = ND_CREDIT_MAX_2025 * F(x.st["brackets"][1][0]) / ND_MFJ_2025_THRESHOLD
+    c = min(c, cap)
+    return {"credit": c} if c > F(1, 100) else None
+
+
+# ================================================================ Nebraska
+
+@effect("NE", "NE-FEDERAL-TAX-LIMIT", "simplification", text="""
+    Form 1040N line 35 and the Federal Tax Liability Worksheet (2025 Nebraska booklet; Neb. Rev. Stat. 77-2715):
+    when the net Nebraska adjustments to federal AGI (increasing minus decreasing) are under $5,000 - always here,
+    the Social Security subtraction is a decreasing adjustment - Nebraska tax after nonrefundable credits may not
+    exceed the federal tax before credits. Documented in NE.json unmodeled ('NE tax is limited to the federal
+    income tax ... Matters only in a year with near-zero federal tax: about $0').""")
+def _ne_limit(x):
+    fed = x.o["federal_income_tax"]
+    ours = x.o["state_income_tax"]
+    return {"tax": fed - ours} if ours > fed else None
+
+
+# ================================================================ New Jersey
+
+def _nj_line27(x) -> F:
+    """NJ-1040 line 27 (total income): federal AGI without Social Security, HSA contributions not deducted."""
+    return x.o["agi"] - x.o["taxable_social_security"] + sum(x.hsa.values())
+
+
+def _nj_pension_income(x, qualifying_only: bool) -> F:
+    tot = F(0)
+    for p in PEOPLE:
+        if qualifying_only and x.ages[p] < 62:
+            continue
+        tot += x.pension[p] + x.ira[p] + (x.conv if p == "jack" else 0)
+    return tot
+
+
+def _nj_28a(x, income: F) -> F:
+    """NJ-1040 line 28a: the lesser of line A (line-20a income of the spouses 62+) and line B (MFJ chart:
+    $100,000 if line 27 <= $100,000, 50% of line 20a to $125,000, 25% of line 20a to $150,000), 0 above."""
+    if income > 150000 or max(x.ages.values()) < 62:
+        return F(0)
+    a = _nj_pension_income(x, True)
+    l20a = _nj_pension_income(x, False)
+    b = F(100000) if income <= 100000 else (l20a / 2 if income <= 125000 else l20a / 4)
+    return min(a, b)
+
+
+def _nj_model_excl(x) -> F:
+    return x.o["agi"] + sum(x.hsa.values()) - x.o["taxable_social_security"] - x.o["state_base_floored"]
+
+
+def _nj_28b(x) -> F:
+    """Worksheet D (other retirement income exclusion): line 27 <= $150,000 and earned income <= $3,000: the
+    maximum exclusion ($100,000 / 50% / 25% of line 27) not used on line 28a, against the remaining income of
+    the spouses 62+."""
+    i27 = _nj_line27(x)
+    if i27 > 150000 or max(x.ages.values()) < 62:
+        return F(0)
+    if sum(x.wages[p] - x.k401[p] for p in PEOPLE) > 3000:
+        return F(0)
+    mx = F(100000) if i27 <= 100000 else (i27 / 2 if i27 <= 125000 else i27 / 4)
+    a28 = _nj_28a(x, i27)
+    unclaimed = max(F(0), mx - a28)
+    if all(x.ages[p] >= 62 for p in PEOPLE):
+        room = i27 - a28
+    else:   # only Jack is 62+: his dividends and gains (his pension income is on line 28a)
+        room = x.qd + x.lt
+    return max(F(0), min(unclaimed, room))
+
+
+@effect("NJ", "NJ-PENSION-EXCLUSION-CAP-ORDER", "model_bug", text="""
+    NJ-1040 line 28a (2026 instructions; N.J.S.A. 54A:6-10/-15): the exclusion is the lesser of line A (line-20a
+    pension/IRA/conversion income of the spouses 62+) and line B, where line B is $100,000 only for income up to
+    $100,000 and 50% / 25% OF LINE 20a (no $100,000 cap) for $100,001-$125,000 / $125,001-$150,000. NJ.json
+    encodes cap_per_person 100,000 (joint) with agi_tiers, so the model takes 50% / 25% of min(line 20a, 100,000)
+    and loses 50% / 25% of line 20a above $100,000. Not in NJ.json unmodeled or docs/RULES.md (the note even
+    describes the chart as '100% up to $100,000 ...'). For the household (2029-2030: IRA $40k + conversion $80k
+    = $120k on line 20a, NJ income ~$138k) the exclusion is $25,000 instead of $30,000: NJ tax overstated by
+    ~$276/yr. Delta = statutory line 28a minus the model's exclusion, both tested on federal AGI.""")
+def _nj_cap_order(x):
+    d = _nj_28a(x, x.o["agi"]) - _nj_model_excl(x)
+    return {"ti": -d} if d else None
+
+
+@effect("NJ", "NJ-PENSION-EXCLUSION-INCOME-TEST", "simplification", text="""
+    NJ-1040 line 28a: the income test uses line 27 (NJ total income: no Social Security, HSA contributions not
+    deducted), not federal AGI. Documented in NJ.json unmodeled ('The cliff test uses NJ total income (line 27),
+    not federal AGI ... up to about $1,000-$5,000/yr in years with NJ income near $100k'). Delta = statutory
+    line 28a tested on line 27 minus the same tested on federal AGI.""")
+def _nj_income_test(x):
+    d = _nj_28a(x, _nj_line27(x)) - _nj_28a(x, x.o["agi"])
+    return {"ti": -d} if d else None
+
+
+@effect("NJ", "NJ-OTHER-RETIREMENT-EXCLUSION", "simplification", text="""
+    NJ-1040 line 28b and Worksheet D (N.J.S.A. 54A:6-15): with line 27 <= $150,000 and earned income <= $3,000,
+    the unused part of the maximum pension exclusion ($100,000, or 50% / 25% of line 27) shelters other income of
+    the spouses 62+ (dividends, gains). Documented in NJ.json unmodeled ('Other retirement income exclusion ...
+    Relevant only 2029+ (no wages). Up to about $1,500-$4,000/yr').""")
+def _nj_28b_eff(x):
+    d = _nj_28b(x)
+    return {"ti": -d} if d and x.ti > 0 else None
+
+
+@effect("NJ", "NJ-MEDICAL-EXPENSES", "model_bug", text="""
+    N.J.S.A. 54A:3-3 and NJ-1040 line 31 / Worksheet F (2026 instructions): unreimbursed medical expenses above 2%
+    of NJ gross income (line 29) are deductible, explicitly including 'amounts paid as premiums under Part B of
+    Title XVIII of the Social Security Act'. NJ.json has no such deduction and neither its unmodeled list nor
+    docs/RULES.md mentions it, although the model charges the household Medicare premiums (RULES section 5). For
+    the household it matters once both spouses are on Medicare (2031: ~$4,900 of Part B premiums against 2% of
+    ~$160,000): NJ tax overstated by ~$100/yr, more in IRMAA years. Line 29 here = line 27 less the statutory
+    lines 28a and 28b. """ + PREMIUM_NOTE)
+def _nj_medical(x):
+    prem = sum(_premiums_pp(x).values())
+    if not prem or x.ti <= 0:
+        return None
+    i27 = _nj_line27(x)
+    a28 = _nj_28a(x, i27)
+    line29 = max(F(0), i27 - a28 - _nj_28b(x))
+    d = max(F(0), prem - F(2, 100) * line29)
+    return {"ti": -d} if d else None
+
+
+# ================================================================ New Mexico
+
+@effect("NM", "NM-CAPITAL-GAINS-DEDUCTION", "simplification", text="""
+    NMSA 7-2-34 as amended by HB 252 (2024) sec. 8 (PIT-ADJ line 16): deduction of 100% of net capital gain up to
+    $2,500. Documented in NM.json unmodeled ('Net capital gains deduction ... about $120/yr (2,500 x 4.9%) in any
+    year with >= $2,500 of LTCG').""")
+def _nm_cg(x):
+    d = min(F(2500), x.lt)
+    return {"ti": -d} if d > 0 and x.ti > 0 else None

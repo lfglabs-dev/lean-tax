@@ -1,0 +1,90 @@
+{
+  "code": "SC",
+  "name": "South Carolina",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+        "min_age": 0,
+        "cap_per_person": 3000,
+        "agi_limit": null,
+        "note": "S.C. Code 12-6-1170(A): retirement deduction for the original owner of a qualified plan (IRC 401/403/408/457, government plans). 'Retirement income' is otherwise-taxable income not subject to a premature-distribution penalty, so taxable IRA distributions and Roth conversions qualify. Up to $3,000 under 65; at 65+ up to $10,000, but at 65+ it is absorbed into the $15,000 age-65 deduction, which is reduced by the retirement deduction (see senior_exemption_per_person = 12,000 and unmodeled)."
+      }
+    ],
+    "ltcg_exclusion_rate": "0.44",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 30000,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 12000,
+    "senior_age": 65,
+    "standard_deduction_phaseout": {"agi_threshold": 80000, "reduction_per_dollar": "0.272727272727"}
+  },
+  "brackets_mfj": [[0, "0.0199"], [30000, "0.0521"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": true, "deductions": false, "credits": false},
+  "sources": [
+    {
+      "what": "H.4216 (Act 110 of 2026, signed March 30, 2026), as amended Feb 24, 2026: S.C. Code 12-6-510(C) TY2026+ rates 1.99% on $0-$30,000 and 5.21% minus $966 at $30,000+, brackets indexed under 12-6-520, revenue-triggered cuts from TY2027; 12-6-50(21) federal standard/itemized deductions not adopted; 12-6-1140(15) SCIAD $30,000 MFJ reduced by (federal AGI - $80,000)/$110,000, reduction rounded down to $10",
+      "url": "https://www.scstatehouse.gov/sess126_2025-2026/prever/4216_20260224.htm",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "SC Revenue and Fiscal Affairs Office fiscal impact statement for H.4216 as signed: 1.99% to $30,000 / 5.21% over; SCIAD MFJ $30,000 phased out over federal AGI $80,000-$190,000; all other state deductions, exemptions and credits retained",
+      "url": "https://www.scstatehouse.gov/sess126_2025-2026/fiscalimpactstatements/H4216%202026-03-30%20signed.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "SCDOR 2026 SC1040 Individual Income Tax Instructions (Nov 2026, developer draft): starting point federal AGI; SCIAD worksheet; Schedule ADJ line d (Social Security subtracted), lines h (retirement deduction $3,000 / $10,000, IRC 401/403/408/457), i ($15,000 age-65 deduction reduced by retirement deduction), m (44% net capital gain deduction); two-wage-earner credit 0.7% of lesser earned income up to $50,000",
+      "url": "https://dor.sc.gov/sites/dor/files/SoftwareDeveloperForms/SC1040Inst.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "SCDOR 2026 SC1040 form (Rev. 6/22/26): line 1 federal AGI, line 4 SCIAD",
+      "url": "https://dor.sc.gov/sites/dor/files/SoftwareDeveloperForms/SC1040.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "SCDOR news, Information about H.4216 (rates, SCIAD amounts, effective TY2026)",
+      "url": "https://dor.sc.gov/news/information-about-h-4216",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "SC Revenue Ruling #22-11 (retirement and age-65 deductions; 'retirement income' includes IRC 408 IRAs; original-owner rule)",
+      "url": "https://dor.sc.gov/resources-site/lawandpolicy/Advisory%20Opinions/RR22-11.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "SCDOR Tax Incentives for Economic Development 2025, Chapter 3 (individual deductions: 44% capital gains, retirement, age-65, Social Security exclusion, two-wage-earner credit max $350)",
+      "url": "https://dor.sc.gov/resources-site/lawandpolicy/Documents/SCTIED-2025/Chapter%203-Individual%20Income%20Taxes.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Tax Foundation, State Individual Income Tax Rates and Brackets 2026 (cross-check only; shows pre-H.4216 law: 0/3/6% and federal standard deduction, superseded)",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "SCIAD ($30,000 MFJ, 12-6-1140(15)) is now encoded as the standard deduction with a linear phase-out of 30,000/110,000 per $ of federal AGI over $80,000 (zero at $190,000); the law rounds the reduction down to $10 (< $1/yr). Federal standard/itemized deductions are not allowed (H.4216).",
+    "Age-65 deduction is $15,000 per person 65+, reduced by that person's retirement deduction ($10,000 cap at 65+). Encoded as the $3,000 retirement deduction (all ages) plus a $12,000 senior exemption, so a 65+ person gets exactly $15,000 if they have $3,000+ of qualifying retirement income. Otherwise it understates the deduction by up to $3,000 (at most about $156/yr).",
+    "Roth conversions in the retirement deduction: they qualify under the statutory definition (taxable IRC 408 income not subject to the early-distribution penalty), but no SCDOR ruling says so explicitly. Impact if wrong: at most about $156/yr per person.",
+    "Two-wage-earner credit: 0.7% of the lower-earning spouse's SC earned income up to $50,000. Impact: up to $350/yr in 2026-2028 if both spouses have wages.",
+    "Rate trigger: from TY2027 the 5.21% rate falls each year the BEA projects at least 5% income-tax revenue growth (set by Feb 15), cutting about $200M or 25% of surplus per year. Future cuts also shrink the SCIAD credit value. Impact: unknown, likely -$100 to -$600/yr per cut.",
+    "SC tax tables (used below $100,000 of taxable income) are not modeled. Impact: under $15/yr.",
+    "Brackets are indexed under 12-6-520. The SCIAD and the retirement and age-65 deduction amounts are fixed in statute (not indexed)."
+  ]
+}

@@ -1,0 +1,39 @@
+== build lean-tax
+PASS 2028 Jill receives $0 on $85,000 wages and $13,440.90 without wages
+PASS 2029 benefits resume
+PASS unindexed earnings test at 24480, withholding 0
+PASS unindexed earnings test at 24482, withholding 1
+PASS 2026 IRMAA thresholds in thousands (218, 274, 342, 410, 750)
+PASS 2027 IRMAA thresholds in thousands (224, 282, 352, 422, 750)
+PASS 2028 IRMAA thresholds in thousands (230, 290, 362, 434, 771)
+PASS 2029 IRMAA thresholds in thousands (236, 298, 372, 446, 792)
+PASS 2030 IRMAA thresholds in thousands (244, 306, 382, 458, Fraction(1629, 2))
+PASS 2031 IRMAA thresholds in thousands (250, 314, 392, 470, 837)
+PASS 2028 $1 Medicare withdrawal from Jack HSA, legal=True
+PASS 2028 $1 Medicare withdrawal from Jill HSA, legal=False
+== our model on 5668 grid cases
+== diffs, explanations, cliffs
+wrote /home/user/lean-tax-public/evidence/fidelity: 1584 mismatches > $1, 48 unexplained
+quantity                 oracle  compared  mismatch_gt_1  max_abs_diff  worst_case             model_bug  unexplained  oracle_quirk  param_estimate  simplification
+agi                      tc      5668      0              0.0                                  0          0            0             0               0
+agi                      pe      5668      0              0.0                                  0          0            0             0               0
+taxable_social_security  tc      5668      0              0.0                                  0          0            0             0               0
+taxable_social_security  pe      5668      0              0.0                                  0          0            0             0               0
+taxable_income           tc      5668      0              0.0                                  0          0            0             0               0
+taxable_income           pe      5668      0              0.0                                  0          0            0             0               0
+federal_income_tax       tc      5668      17             11385.0       WA-P-WACG-1289999-ret  14         0            0             0               3
+federal_income_tax       pe      5668      110            11385.01      WA-P-WACG-1290001-ret  14         0            0             0               96
+niit                     tc      5668      0              0.0                                  0          0            0             0               0
+niit                     pe      5668      0              0.0                                  0          0            0             0               0
+payroll_tax_employee     tc      5668      0              0.0                                  0          0            0             0               0
+payroll_tax_employee     pe      5668      0              0.0                                  0          0            0             0               0
+additional_medicare_tax  tc      5668      0              0.0                                  0          0            0             0               0
+additional_medicare_tax  pe      5668      0              0.0                                  0          0            0             0               0
+state_income_tax         pe      5668      1457           3153.56       NE-CG-001              413        48           181           48              767
+== mutant test
+niit|pe                                    0         539            0            539   <-- FLAGGED
+niit|tc                                    0         539            0            539   <-- FLAGGED
+state_income_tax|pe                     1457        1457           48             54   <-- FLAGGED
+MUTANT DETECTED
+state_income_tax|pe                     1457        1689           48            280   <-- FLAGGED
+MUTANT DETECTED

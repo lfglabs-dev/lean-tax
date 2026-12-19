@@ -1,0 +1,88 @@
+{
+  "code": "CA",
+  "name": "California",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": true,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 11800,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+  "brackets_mfj": [
+    [0, "0.01"],
+    [22912, "0.02"],
+    [54314, "0.04"],
+    [85722, "0.06"],
+    [118996, "0.08"],
+    [150394, "0.093"],
+    [768218, "0.103"],
+    [921854, "0.113"],
+    [1000000, "0.123"],
+    [1536426, "0.133"]
+  ],
+  "credits": {
+    "personal_credit_per_person": 158,
+    "senior_credit_per_person": 158,
+    "senior_age": 65,
+    "phaseout": {"agi_threshold": 504411, "reduction_per_dollar": "0.0048"}
+  },
+  "separate_ltcg_tax": null,
+  "wage_payroll_tax": {"rate": "0.013", "wage_cap_per_person": null},
+  "indexing": {"brackets": true, "deductions": true, "credits": true},
+  "by_year": {
+    "2027": {
+      "wage_payroll_tax": {"rate": "0.014"}
+    }
+  },
+  "sources": [
+    {
+      "what": "FTB Tax News Oct 2026, '2026 Indexing' (CCPI 3.4%): 2026 Schedule Y (MFJ) brackets, standard deduction $11,800 MFJ, personal and senior exemption credits $316 per joint return each ($158 per person)",
+      "url": "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 Form 540 booklet: Behavioral Health Services Tax 1% of taxable income over $1,000,000 (R&TC 17043, any filing status) — folded into brackets at $1,000,000; exemption-credit AGI limitation $504,411 MFJ, $6 per credit per $2,500 (2026 threshold not yet published)",
+      "url": "https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 Schedule CA (540) instructions: California does not conform to the HSA deduction (line 13 addback, employer HSA contributions added to wages, HSA earnings taxable annually); Social Security subtracted",
+      "url": "https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "FTB Tax News Oct 2026: SB 1435 (2026) conformity changes — none affect this household's items",
+      "url": "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "EDD: 2026 SDI withholding rate 1.3% on all wages (no wage cap)",
+      "url": "https://edd.ca.gov/en/payroll_taxes/rates_and_withholding",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Cross-check: Tax Foundation 2026 table (shows 2025-indexed brackets; superseded by FTB 2026 indexing)",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "EDD Rates and Withholding: SDI withholding 1.3% of all wages for 2026 (no taxable wage limit since SB 951) and 1.4% for 2027 (both figures read from the search-index text of the EDD page, which blocks automated access) -> wage_payroll_tax, by_year 2027",
+      "url": "https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "HSA earnings (interest, dividends, gains inside the HSA) are taxable each year in California — roughly $50-$150/yr depending on HSA balance and returns",
+    "Exemption-credit phase-out: 2026 threshold not yet published (FTB: late December 2026), file uses the 2025 MFJ threshold $504,411 and the two-credit rate (2 x $6 per $2,500); the real rate is $6 per $2,500 per credit (4 credits once both are 65+) and rounds up per $2,500 — $0 below ~$500k AGI"
+  ]
+}

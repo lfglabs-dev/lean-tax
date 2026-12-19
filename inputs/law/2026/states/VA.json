@@ -1,0 +1,90 @@
+{
+  "code": "VA",
+  "name": "Virginia",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions", "investment_income"],
+        "min_age": 65,
+        "cap_per_person": 12000,
+        "joint_cap": false,
+        "cap_phaseout": {"agi_threshold": 75000, "reduction_per_dollar": "1"},
+        "agi_limit": null,
+        "note": "Age deduction, Va. Code 58.1-322.03(5)(b): $12,000 per person 65+ (born after 1/1/1939) against any income (pension, IRA, conversions, dividends, gains; wages too, not expressible), reduced $1 for $1 of adjusted federal AGI over $75,000 MFJ (cap_phaseout). The statute reduces the couple's total; with one spouse 65+ (Jack, 2028-2030) the per-person encoding is exact, with both 65+ (2031) it reduces each spouse's $12,000 by $1 per $1 (twice too fast). AFAGI excludes taxable SS; tested here on federal AGI (see unmodeled)."
+      }
+    ],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 17500,
+    "personal_exemption_per_person": 930,
+    "senior_exemption_per_person": 800,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0.02"], [3000, "0.03"], [5000, "0.05"], [17000, "0.0575"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+  "by_year": {
+    "2027": {
+      "deductions": {
+        "standard_deduction_mfj": 18400
+      }
+    },
+    "2028": {
+      "deductions": {
+        "standard_deduction_mfj": 18600
+      }
+    },
+    "2030": {
+      "deductions": {
+        "standard_deduction_mfj": 6000
+      }
+    }
+  },
+  "sources": [
+    {
+      "what": "Va. Code 58.1-320: 2% to $3,000, 3% to $5,000, 5% to $17,000, 5.75% above (same thresholds for joint returns, unchanged since 1990, not indexed)",
+      "url": "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-320/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Va. Code 58.1-322.03 (as amended 2026): standard deduction $17,500 MFJ for TY2025-2026, $18,400 TY2027, $18,600 TY2028-2029, $6,000 from TY2030; $930 personal exemption; extra $800 exemption per aged (65+) or blind taxpayer; $12,000 age deduction with $75,000 MFJ AFAGI phase-out",
+      "url": "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-322.03/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Va. Code 58.1-322.02: subtraction of Social Security (Title II) benefits included in federal AGI",
+      "url": "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-322.02/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Virginia Tax 2026 Legislative Summary: standard deduction increase applies from TY2027 (2026 stays $8,750/$17,500); no rate changes; EITC extended",
+      "url": "https://www.tax.virginia.gov/sites/default/files/inline-files/2026-legislative-summary.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Cross-check: Tax Foundation 2026 table (VA brackets 2/3/5/5.75%, standard deduction $17,500 MFJ)",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Age deduction phase-out is tested on adjusted federal AGI (federal AGI minus taxable Social Security); the model tests federal AGI, so from 2028 it starts the $1-for-$1 reduction ~$11-$14k of AGI too early (Jill's taxable SS) - up to ~$700/yr overstated in years with AFAGI $75k-$87k; with both 65+ (2031) the per-person encoding also reduces the couple's $24,000 twice as fast (up to ~$345 in 2031).",
+    "Standard deduction schedule (58.1-322.03 as amended 2026: $18,400 TY2027, $18,600 TY2028-2029, $6,000 from TY2030 unless extended) is encoded in by_year; a future extension of the temporary amounts would cut 2030-2031 VA tax by ~$700/yr.",
+    "Spouse tax adjustment credit (up to $259/yr) when both spouses have Virginia taxable income - ~$259/yr in 2026-2028 (both have wages), later only if Jill has her own IRA/pension income",
+    "No exclusion for private pensions, IRA distributions or Roth conversions (fully taxable); military retirement subtraction and other targeted subtractions not applicable - $0"
+  ]
+}

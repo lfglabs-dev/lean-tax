@@ -1,0 +1,67 @@
+{
+  "code": "MT",
+  "name": "Montana",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "taxable_as_federal",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0.2743",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": "federal",
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 5660,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0.047"], [95000, "0.0565"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": true, "deductions": true, "credits": false},
+  "by_year": {
+    "2027": {
+      "brackets_mfj": [[0, "0.047"], [130000, "0.054"]],
+      "income_base": {
+        "ltcg_exclusion_rate": "0.2407"
+      }
+    }
+  },
+  "sources": [
+    {
+      "what": "MT DOR HB 337 summary: tax year 2026 MFJ ordinary income 4.7% on $0-$95,000 and 5.65% above (2027: 4.7% to $130,000, 5.4% above); long-term capital gain rates remain 3.0% / 4.1% with brackets matched to the new ranges",
+      "url": "https://revenue.mt.gov/news/recent-news/HB-337",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2026 Montana Publication 1: Montana taxable income starts from federal taxable income (less QBI deduction), federal standard deduction used; subtractions list (incl. $5,660 per taxpayer 65+; no Social Security or pension subtraction); net long-term capital gain taxed at 3% within the first bracket ($95,000 MFJ of Montana ordinary income) and 4.1% above; qualified dividends are ordinary income",
+      "url": "https://revenuefiles.mt.gov/files/Forms/Publication-1/Publication-1-2026.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Legislative Fiscal Division, Updated HR 1 impacts to Montana revenue: federal provisions flowing through federal taxable income (incl. the 2025-2028 senior deduction) reduce Montana revenue",
+      "url": "https://archive.legmt.gov/content/Committees/Interim/2025-2026/RIC/Meetings/July_11_2025/2.12.Updated-HR1-Impacts-to-Montana-Revenue.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "MCA 15-30-2103 as amended by HB 337 (Ch. 227, L. 2025): MFJ 4.7% on the first $130,000, 5.4% above; net long-term capital gain 3.0% / 4.1% at the same $130,000 boundary; brackets indexed from 2028 -> by_year 2027",
+      "url": "https://leg.mt.gov/bills/mca/title_0150/chapter_0300/part_0210/section_0030/0150-0300-0210-0030.html",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Net long-term capital gain is taxed at 3.0% (portion fitting under $95,000 MFJ of taxable income after ordinary income) and 4.1% above, not at ordinary rates; approximated by excluding 27.43% of gains (1 - 4.1/5.65, exact when ordinary income > $95,000). Qualified dividends are ordinary income (not excluded). Error ~$0-$300/yr (gains taxed at 3% are over-taxed ~0.4 point)",
+    "HB 337 (2025) 2027 schedule encoded in by_year 2027: 4.7% to $130,000 MFJ, 5.4% above (indexed from 2028); the long-term-gain approximation becomes an exclusion of 1 - 4.1/5.4 = 24.07%.",
+    "Montana starts from federal taxable income, so the OBBBA senior deduction ($6,000 per person 65+, 2025-2028, reduced 6% of MAGI over $150,000) flows through - Jack in 2028 only: ~$340",
+    "65+ subtraction: 2026 Publication 1 states $5,660 (the 2025 figure); the statute indexes it, so the final 2026 Form 2 amount may be slightly higher - ~$10/yr",
+    "Elderly homeowner/renter credit and other credits are income-limited or n/a - $0"
+  ]
+}

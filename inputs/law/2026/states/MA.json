@@ -1,0 +1,72 @@
+{
+  "code": "MA",
+  "name": "Massachusetts",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 0,
+    "personal_exemption_per_person": 4400,
+    "senior_exemption_per_person": 700,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0.05"], [1107750, "0.09"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "wage_payroll_tax": {"rate": "0.0046", "wage_cap_per_person": 184500},
+  "indexing": {"brackets": true, "deductions": false, "credits": false},
+  "sources": [
+    {
+      "what": "Mass DOR tax rates: Part B and long-term capital gain (Part C) income 5.0%; 4% surtax on taxable income above $1,107,750 for tax year 2026 ($1,083,150 for 2025); threshold is the same for joint and single returns",
+      "url": "https://www.mass.gov/info-details/massachusetts-tax-rates",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Mass DOR 4% surtax page and draft 2026 Schedule 4% Surtax (threshold $1,107,750)",
+      "url": "https://www.mass.gov/doc/draft-2026-schedule-4-surtax/download",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 Form 1 instructions: personal exemption $8,800 MFJ, +$700 per spouse 65+; Social Security not taxed; wages = federal wages (401(k) deferrals excluded); HSA deduction allowed (Schedule Y line 8, current-IRC conformity); IRA/Keogh contributions not deductible, so IRA distributions and Roth conversions are taxable only after previously MA-taxed contributions are recovered (401(k) rollover money is not basis); private pensions taxable, contributory public pensions exempt; FICA deduction up to $2,000 per person",
+      "url": "https://www.mass.gov/doc/2025-form-1-instructions/download",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "M.G.L. c. 62 s. 3(B)(b): personal exemptions ($4,400 each, $700 additional for age 65), not indexed",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section3",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Bloomberg Tax: draft 2026 withholding methods raise the surtax threshold to $1,107,750",
+      "url": "https://news.bloombergtax.com/payroll/massachusetts-releases-draft-2026-withholding-methods",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Mass. Department of Family and Medical Leave contribution rates (employers with 25+ covered workers): total 0.88%; employees can be charged all of the 0.18% family contribution and 40% of the 0.70% medical contribution = 0.46% of wages up to the Social Security wage base; 2027 employee maximum still 0.46%",
+      "url": "https://www.mass.gov/info-details/paid-family-and-medical-leave-employer-contribution-rates-and-calculator",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "IRA basis: MA never allowed IRA contribution deductions, so withdrawals/conversions are MA-tax-free until contributions previously taxed by MA are recovered (Schedule X line 2 worksheet); 401(k)-rollover money is not basis. Unknown basis - one-time saving of basis x 5% if Jack/Jill made deductible IRA contributions",
+    "Deduction for Social Security/Medicare (FICA) withheld, up to $2,000 per working spouse (Form 1 line 11) - ~$100-$200/yr in 2026-2028",
+    "Contributory pensions from Massachusetts/other-state-reciprocal and U.S. government systems are exempt; private pensions taxable - if Jill's pension is governmental, model overstates tax by pension x 5% (~$250-$500/yr)",
+    "Short-term gains (8.5%) and collectibles (12%) - all gains are long-term in the model; $0",
+    "Senior circuit breaker credit (65+, total income <= ~$112k MFJ 2025, property-value test, refundable up to ~$2,800) - only in low-income 65+ years, likely $0 here",
+    "4% surtax threshold is inflation-indexed (modeled as a 9% bracket) - $0 at this household's income",
+    "PFML employee share 0.46% is the maximum an employer with 25+ workers may withhold (a DOR draft TIR may lower the family-leave withholding share to 40% from 2026, i.e. 0.352%) - +/- ~$200/yr in 2026-2028."
+  ]
+}

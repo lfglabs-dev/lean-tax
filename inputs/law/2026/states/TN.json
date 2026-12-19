@@ -1,0 +1,44 @@
+{
+  "code": "TN",
+  "name": "Tennessee",
+  "year": 2026,
+  "has_income_tax": false,
+
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+
+  "deductions": {
+    "standard_deduction_mfj": 0,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+
+  "brackets_mfj": [[0, "0"]],
+
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+
+  "separate_ltcg_tax": null,
+
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+
+  "sources": [
+    {"what": "Tennessee Department of Revenue, Hall Income Tax section: 'Repealed for Tax Years Beginning January 1, 2021' (the Hall tax applied only to interest and dividends; Tennessee has no tax on wages)", "url": "https://revenue.support.tn.gov/hc/en-us/sections/200489699-Hall-Income-Tax", "accessed": "2026-12-17"},
+    {"what": "Tennessee Department of Revenue important notice on the Hall income tax repeal", "url": "https://www.tn.gov/revenue/tax-resources/legal-resources/important-notices/hall-income-tax.html", "accessed": "2026-12-17"},
+    {"what": "Tax Foundation, State Individual Income Tax Rates and Brackets 2026 (cross-check only): Tennessee has no individual income tax", "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/", "accessed": "2026-12-17"}
+  ],
+
+  "unmodeled": []
+}

@@ -1,0 +1,161 @@
+{
+  "code": "HI",
+  "name": "Hawaii",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension"],
+        "min_age": 0,
+        "cap_per_person": null,
+        "agi_limit": null,
+        "note": "HRS 235-7(a)(3), HAR 18-235-7-03, N-11 line 13: distributions from an employer-funded pension plan paid by reason of retirement are exempt at any age with no cap. Assumes Jill's pension is employer-funded and noncontributory. IRA withdrawals, 401(k) money and Roth conversions are taxable (self-funded / deferred compensation, TIR 96-5)."
+      }
+    ],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 16000,
+    "personal_exemption_per_person": 1144,
+    "senior_exemption_per_person": 1144,
+    "senior_age": 65
+  },
+  "brackets_mfj": [
+    [0, "0.014"],
+    [19200, "0.032"],
+    [28800, "0.055"],
+    [38400, "0.064"],
+    [48000, "0.068"],
+    [72000, "0.072"],
+    [96000, "0.076"],
+    [250000, "0.079"],
+    [350000, "0.0825"],
+    [450000, "0.09"],
+    [550000, "0.10"],
+    [650000, "0.11"]
+  ],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "wage_payroll_tax": {"rate": "0.005", "wage_cap_per_person": 78010.92},
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+  "by_year": {
+    "2027": {
+      "wage_payroll_tax": {"rate": "0.005", "wage_cap_per_person": 81337.36},
+      "brackets_mfj": [
+        [0, "0.014"],
+        [28800, "0.025"],
+        [38400, "0.05"],
+        [48000, "0.064"],
+        [72000, "0.068"],
+        [96000, "0.072"],
+        [250000, "0.076"],
+        [350000, "0.0825"],
+        [450000, "0.09"],
+        [550000, "0.10"],
+        [650000, "0.11"],
+        [1000000, "0.13"]
+      ]
+    },
+    "2028": {
+      "deductions": {
+        "standard_deduction_mfj": 18000
+      }
+    },
+    "2029": {
+      "brackets_mfj": [
+        [0, "0.014"],
+        [38400, "0.025"],
+        [48000, "0.05"],
+        [72000, "0.064"],
+        [96000, "0.068"],
+        [250000, "0.072"],
+        [350000, "0.0825"],
+        [450000, "0.09"],
+        [550000, "0.10"],
+        [650000, "0.11"],
+        [1000000, "0.13"]
+      ]
+    },
+    "2030": {
+      "deductions": {
+        "standard_deduction_mfj": 20000
+      }
+    },
+    "2031": {
+      "deductions": {
+        "standard_deduction_mfj": 24000
+      }
+    }
+  },
+  "sources": [
+    {
+      "what": "Dept. of Taxation Announcement 2024-03 (Act 46, SLH 2024): TY2026 standard deduction MFJ $16,000; TY2026 brackets same as TY2025 (MFJ schedule 1.4%-11%)",
+      "url": "https://files.hawaii.gov/tax/news/announce/ann24-03.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Act 46, SLH 2024 (HB 2404) session law text",
+      "url": "https://data.capitol.hawaii.gov/sessions/sessionlaws/Years/SLH2024/SLH2024_Act46.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "DOTAX Tax Review Commission legislative update (May 26, 2026): 'Actual 2025-2026 tax schedule - Act 46'; Act 24, SLH 2026 (SB 3125) changes brackets only from TY2027 and keeps Act 46 standard deductions",
+      "url": "https://files.hawaii.gov/tax/stats/trc/docs2025/2026-05-Karacaovali_Presentation_TRC_Legislative_Update.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 Form N-11 instructions (latest published): $1,144 per exemption plus extra $1,144 if 65+; no 65+ standard deduction add-on; Social Security not taxed; employer-funded pension exclusion, taxable 401(k)/IRA and rollover/Roth-conversion rules; 7.25% alternative tax on net capital gain",
+      "url": "https://files.hawaii.gov/tax/forms/2025/n11ins.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Tax Information Release 96-5: taxation of pensions, 401(k) deferrals, rollover IRAs",
+      "url": "https://files.hawaii.gov/tax/legal/tir/1990_09/tir96-5.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Hawaii DLIR TDI: employee contribution 0.5% of weekly wages, max $7.50/week in 2026 (weekly wage base $1,500.21 -> annual cap 52 x $1,500.21 = $78,010.92) and $7.82/week in 2027 (base $1,564.18 -> $81,337.36)",
+      "url": "https://labor.hawaii.gov/dcd/files/2025/12/2026-Maximum-Weekly-Wage-Base.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Hawaii DLIR 2027 maximum weekly wage base $1,564.18, maximum employee contribution $7.82/week",
+      "url": "https://labor.hawaii.gov/dcd/files/2026/12/2027-Maximum-Weekly-Wage-Base-Weekly-Benefit-Amount.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Act 24, SLH 2026 (SB 3125 CD2) sec. 2 amending HRS 235-51(a), tax years after Dec 31, 2026: MFJ schedule 2027-2028 1.4% to $28,800, 2.5% to $38,400, 5% to $48,000, 6.4% to $72,000, 6.8% to $96,000, 7.2% to $250,000, 7.6% to $350,000, 8.25% / 9% / 10% / 11% at $350k / $450k / $550k / $650k, 13% over $1M; 2029+: 1.4% to $38,400, 2.5% to $48,000, 5% to $72,000, 6.4% to $96,000, 6.8% to $250,000, 7.2% to $350,000, then as above -> by_year 2027 and 2029",
+      "url": "https://data.capitol.hawaii.gov/sessions/session2026/bills/SB3125_CD2_.HTM",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "DOTAX Announcement 2026-06 (Act 24): second bracket 3.2% -> 2.5%, third 5.5% -> 5%, new 13% top bracket over $1 million (joint)",
+      "url": "https://files.hawaii.gov/tax/news/announce/ann26-06.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "HRS 235-2.4 (Act 46, SLH 2024; unchanged by Act 24): MFJ standard deduction $16,000 for 2026-2027, $18,000 for 2028-2029, $20,000 for 2030, $24,000 for 2031+ (no revenue triggers) -> by_year",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0235/HRS_0235-0002_0004.htm",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Alternative tax on net capital gain (HRS 235-51(f)): LTCG taxed at most 7.25% when taxable income > $48,000 MFJ (qualified dividends not included). Saves 0.35% of LTCG in the 7.6% bracket (TI $96k-$250k in 2026), 0.65% in the 7.9% bracket; from 2027 the 7.25% cap only bites above $250k (2027-28) / $350k (2029+) of taxable income — ~$100-$350/yr at $50k of gains",
+    "Pension exclusion assumes Jill's pension is employer-funded and noncontributory; any employee-contributed share is taxable (Schedule J) — up to ~7.6% of the pension (~$750 on a $10k pension) if fully contributory",
+    "IRA money traceable to an employer-funded plan distributed at retirement and rolled over is exempt (N-11 'Nontaxable Rollover IRAs'), including when converted to Roth; the model taxes all IRA withdrawals and conversions — $0 if the IRA holds 401(k) deferrals/matches, as assumed",
+    "2026 Form N-11 not yet published; amounts from Act 46 / Announcement 2024-03 (statutory, not indexed) — $0 expected",
+    "Refundable food/excise tax credit and low-income renter credit are income-limited — $0 at this income",
+    "Scheduled changes (Act 24 SLH 2026 brackets for 2027-2028 and 2029+, Act 46 SLH 2024 standard deduction $18,000 / $20,000 / $24,000 for 2028 / 2030 / 2031) are encoded in by_year (statutory amounts, not indexed)."
+  ]
+}

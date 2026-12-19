@@ -1,0 +1,102 @@
+{
+  "code": "OR",
+  "name": "Oregon",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": {"rate": "1", "cap": 8750}
+  },
+  "deductions": {
+    "standard_deduction_mfj": 5820,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 1000,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0.0475"], [9100, "0.0675"], [22800, "0.0875"], [250000, "0.099"]],
+  "credits": {
+    "personal_credit_per_person": 263,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": {"agi_threshold": 200000, "reduction_per_dollar": "1"}
+  },
+  "recapture": [{"agi_threshold": 245000, "rate": "0.017325", "cap": 866.25}],
+  "separate_ltcg_tax": null,
+  "wage_payroll_tax": {"rate": "0.007", "wage_cap_per_person": null},
+  "indexing": {"brackets": true, "deductions": true, "credits": true},
+  "by_year": {
+    "2027": {
+      "recapture": [{"agi_threshold": 245000, "rate": "0.017325", "cap": 866.25}]
+    },
+    "2028": {
+      "recapture": [{"agi_threshold": 245000, "rate": "0.017325", "cap": 866.25}]
+    },
+    "2029": {
+      "recapture": [{"agi_threshold": 245000, "rate": "0.017325", "cap": 866.25}]
+    },
+    "2030": {
+      "recapture": [{"agi_threshold": 245000, "rate": "0.017325", "cap": 866.25}]
+    },
+    "2031": {
+      "recapture": [{"agi_threshold": 245000, "rate": "0.017325", "cap": 866.25}]
+    }
+  },
+  "sources": [
+    {
+      "what": "Oregon Withholding Tax Formulas effective Jan 1, 2026 (150-206-436, Rev. 12-31-25): 2026 married brackets 4.75% to $9,100, 6.75% to $22,800, 8.75% to $250,000, 9.9% above; standard deduction $5,820 (married); exemption credit $263 per allowance; federal tax subtraction up to $8,750, phased out for married filers at $7,000 / $5,250 / $3,500 / $1,750 in $10,000 steps from $250,000, $0 at $290,000+",
+      "url": "https://www.oregon.gov/dor/forms/FormsPubs/withholding-tax-formulas_206-436_2026.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Oregon Withholding Tax Tables 2026 (150-206-430): reflect the indexed federal tax subtraction and other indexed items",
+      "url": "https://www.oregon.gov/dor/forms/FormsPubs/withholding-tax-tables_206-430_2026.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 Form OR-40 instructions (150-101-040-1, Rev. 01-29-26), the latest published return instructions: line 10 federal tax liability subtraction (federal income tax after nonrefundable credits, Table 4 AGI phase-out), line 11 Social Security subtraction, additional standard deduction $1,000 per spouse age 65+ for joint filers, exemption credit worksheet (no credit if federal AGI > $200,000 for joint filers)",
+      "url": "https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Oregon DOR 2026 summary of legislation (SB 1507: federal conformity updated, disconnects vehicle-loan-interest deduction, QSBS exclusion, bonus depreciation; Oregon EITC raised)",
+      "url": "https://www.oregon.gov/dor/pages/2026-summary-of-legislation.aspx",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Tax Foundation, State Individual Income Tax Rates and Brackets 2026 (cross-check only): OR MFJ 4.75%/6.75% > $9,100/8.75% > $22,800/9.9% > $250,000; std ded $5,820; exemption credit not allowed above $200,000 AGI MFJ",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Oregon 2026 combined payroll tax instructions: Paid Leave Oregon contribution 1% of wages up to $184,500, employee share 60% (0.6%)",
+      "url": "https://www.oregon.gov/dor/forms/FormsPubs/combined-payroll_211-155-2_2026.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Oregon DOR statewide transit tax: 0.1% (0.001) of wages, no cap -> wage_payroll_tax 0.6% + 0.1% = 0.7%, uncapped (exact while each spouse earns under $184,500)",
+      "url": "https://www.oregon.gov/dor/programs/businesses/pages/statewide-transit-tax.aspx",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Federal tax subtraction phase-out (2026 withholding formulas; 2025 OR-40 Table 4 has the same AGI bands at the $8,500 cap, so the bands are not indexed): MFJ $8,750 below $250,000, $7,000 / $5,250 / $3,500 / $1,750 in $10,000 bands, $0 from $290,000. Encoded as a recapture of the lost subtraction valued at 9.9%: linear through the middle of each band, 0.175 x 9.9% = 1.7325% of AGI over $245,000, capped at $8,750 x 9.9% = $866.25",
+      "url": "https://www.oregon.gov/dor/forms/FormsPubs/withholding-tax-formulas_206-436_2026.pdf",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Federal tax subtraction phase-out ($250,000-$290,000 MFJ, $1,750 per $10,000 band): encoded as a recapture (lost subtraction x 9.9%), linear through the band middles from $245,000; max error ~$90 (half a band; 8.75% instead of 9.9% for the first band). The AGI bands are not indexed, so the recapture is repeated in by_year 2027-2031 to keep its threshold fixed (the 'brackets' flag would otherwise index it); this also holds the $866.25 cap fixed although the $8,750 subtraction is indexed (~$25-$130/yr low by 2031, only at AGI > $295k).",
+    "The federal tax subtracted is Form 1040 income tax after nonrefundable credits, plus certain Schedule 2 income taxes, minus refundable credits other than EITC; NIIT and Additional Medicare Tax are not included. The model's federal tax is assumed to match. Impact: $0 while federal income tax exceeds the $8,750 cap.",
+    "The $263 exemption credit is a cliff: no credit at all when federal AGI exceeds $200,000. It is encoded as a phase-out of $1 per dollar from $200,000, so it reaches $0 at $200,526. Impact: up to $526 only for AGI between $200,000 and $200,526.",
+    "2026 brackets, standard deduction, exemption credit and subtraction cap come from DOR's 2026 withholding formulas; the 2026 OR-40 instructions are not yet published. The $1,000 per-spouse age-65 add-on is the 2025 value (a fixed amount, not indexed). Impact: likely $0.",
+    "Local income taxes not modeled. Metro Supportive Housing Services tax is 1% of Oregon taxable income over $200,000 (MFJ). Multnomah County Preschool for All is 1.5% over $200,000 plus 1.5% more over $400,000 (MFJ). Impact: $0 to several thousand $/yr depending on residence and income.",
+    "Kicker credit: no surplus credit applies on the TY2026 return. A credit on 2027 returns would depend on the 2025-27 surplus. Impact: unknown, $0 here.",
+    "Retirement income credit (age 62+, household-income limit reduced by Social Security received) and the federal pension subtraction (pre-Oct-1991 service) are not modeled. Impact: about $0 for this household.",
+    "The top bracket threshold ($250,000) and the $200,000 exemption-credit AGI limit are not indexed; the other brackets, the standard deduction, the exemption credit and the federal tax subtraction cap are indexed. Impact: a small drift after 2026.",
+    "Workers' Benefit Fund assessment (0.9 cents per hour worked, employee half) - ~$19/yr per working spouse, not encoded."
+  ]
+}

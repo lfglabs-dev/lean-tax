@@ -1,0 +1,107 @@
+{
+  "code": "CT",
+  "name": "Connecticut",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+        "min_age": 0,
+        "cap_per_person": null,
+        "agi_limit": null,
+        "note": "Pension/annuity (incl. 401(k), 403(b), 457(b)) and 100% of taxable non-Roth IRA distributions (1040 line 4b, which includes Roth conversions) are subtracted, no age test (2026 CT-1040 instructions, line 48b and Pension and Annuity Worksheet; CGS 12-701(a)(20)(B)(xxix)). Share allowed by MFJ federal AGI: 100% below $100,000, then 85% / 70% / 55% / 40% / 25% / 10% in $5,000 bands from $100,000, 5% for $130,000-$139,999, 2.5% for $140,000-$149,999, 0 from $150,000 (agi_tiers).",
+        "agi_tiers": [
+          [99999.99, "0.15"],
+          [104999.99, "0.15"],
+          [109999.99, "0.15"],
+          [114999.99, "0.15"],
+          [119999.99, "0.15"],
+          [124999.99, "0.15"],
+          [129999.99, "0.05"],
+          [139999.99, "0.025"],
+          [149999.99, "0.025"]
+        ]
+      }
+    ],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 24000,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65,
+    "standard_deduction_phaseout": {"agi_threshold": 47500, "reduction_per_dollar": "1"}
+  },
+  "brackets_mfj": [
+    [0, "0.02"],
+    [20000, "0.045"],
+    [100000, "0.055"],
+    [200000, "0.06"],
+    [400000, "0.065"],
+    [500000, "0.069"],
+    [1000000, "0.0699"]
+  ],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "recapture": [
+    {"agi_threshold": 98000, "rate": "0.01", "cap": 500},
+    {"agi_threshold": 205000, "rate": "0.005", "cap": 500},
+    {"agi_threshold": 395000, "rate": "0.018", "cap": 5400}
+  ],
+  "separate_ltcg_tax": null,
+  "wage_payroll_tax": {"rate": "0.005", "wage_cap_per_person": 184500},
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+  "sources": [
+    {
+      "what": "2026 Form CT-1040 instructions (rev. 12/26): Table B MFJ rates, Table A exemption, Table C 2% phase-out add-back, Table D recapture, Table E personal credits, line 41 Social Security adjustment, line 48b pension/IRA subtraction and phase-out table, property tax credit",
+      "url": "https://portal.ct.gov/-/media/drs/forms/2026/income/2026-ct-1040-instructions_1226.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2026 Form CT-1040 (Schedule 1 modifications; no HSA or 401(k) addback)",
+      "url": "https://portal.ct.gov/-/media/drs/forms/2026/income/ct-1040_1226.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "OLR report 2025-R-0152: IRA subtraction 75% in 2025, 100% from 2026; AGI phase-out ranges",
+      "url": "https://prdext2.cga.ct.gov/2025/rpt/pdf/2025-R-0152.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Cross-check: Tax Foundation 2026 table (same MFJ brackets; recapture/phase-out footnotes)",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "CT Paid Leave Authority: employee contribution 0.5% of income up to the Social Security contribution limit ($184,500 in 2026); rate kept at 0.5% for 2027",
+      "url": "https://www.ctpaidleave.org/how-ct-paid-leave-works/contributions?language=en_US",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2026 CT-1040 instructions: pension/IRA phase-out table (MFJ federal AGI bands $100,000-$104,999 .85, ... $125,000-$129,999 .10, $130,000-$139,999 .05, $140,000-$149,999 .025, $150,000+ 0); Table A exemption $24,000 reduced $1,000 per $1,000 or fraction of CT AGI over $48,000; Table C 2% phase-out add-back $50 per $5,000 or fraction of CT AGI over $100,500, max $500; Table D recapture $50 per $10,000 or fraction over $210,000 (max $500 for $300k-$400k), then $180 per $10,000 over $400,000 up to $5,900 for $690k-$1M. Step schedules are encoded as linear ramps through the middle of each step (exemption phase-out from $47,500; Table C from $98,000 at 1%; Table D from $205,000 at 0.5% and from $395,000 at 1.8%), max error half a step ($500 of exemption, $25 / $25 / $90 of tax)",
+      "url": "https://portal.ct.gov/-/media/drs/forms/2026/income/2026-ct-1040-instructions_1226.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "CGS 12-700 / 12-701 (Table C/D 'or fraction thereof' wording and caps; 12-701(a)(20)(B)(xxix) pension/IRA phase-out; 100% of IRA distributions from 2026)",
+      "url": "https://www.cga.ct.gov/current/pub/chap_229.htm",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Table A exemption, Table C add-back and Table D recapture are tested on CT AGI, which excludes the pension/IRA and part of the Social Security subtraction; the model tests federal AGI. In retirement years with subtractions the model therefore phases the $24,000 exemption out too early (up to ~$1,080/yr understated relief when CT AGI < $71k but federal AGI is higher) and applies Table C too early (up to $500 overstated at federal AGI $100k-$150k). Exact when there are no CT subtractions (wage years, AGI >= $150k without SS). Table D above $1M AGI ($100 per $10,000, max $900 more) not encoded - $0 here.",
+    "Social Security: fully exempt only if federal AGI < $100,000 (MFJ); otherwise CT taxes the lesser of federally taxable SS and 25% x min(benefits, provisional income over base). File treats SS as exempt — understates tax by roughly $300-$600/yr when AGI >= $100k (Jill's SS from 2028)",
+    "Personal tax credit (Table E) 1%-75% of tax for CT AGI <= $100,500 (10% for $52k-$96k) — roughly $100-$300/yr in the $52k-$96k range, more at lower CT AGI",
+    "Property tax credit for a CT residence/vehicles: up to $300, reduced 15% per $10,000 of CT AGI over $70,500, zero above $130,500 — up to $300/yr"
+  ]
+}

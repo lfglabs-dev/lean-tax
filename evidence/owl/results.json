@@ -1,0 +1,4837 @@
+{
+ "item": "non-triviality vs Owl (final audit)",
+ "scenario": "free_1_move",
+ "case": "scenarios/free_1_move/case.json",
+ "owl": {
+  "package": "owlplanner",
+  "version": "2026.11.24",
+  "commit": "3220bc1587c6bbb38e29f2e5f3710326230debaf",
+  "license": "GPL-3.0, run out of process on a Boat VM (oracles/owl/owl_run.py)",
+  "python": "3.13.14",
+  "solver": "HiGHS (Owl 'default'; no MOSEK licence)",
+  "run_date": "2026-12-17"
+ },
+ "references": {
+  "W_star_free_1_move": {
+   "usd": 967649.6,
+   "path": [
+    "FL",
+    "FL",
+    "FL",
+    "FL",
+    "FL",
+    "FL"
+   ],
+   "source": "scenarios/free_1_move/search/summary.json",
+   "plan": "scenarios/free_1_move/plan.json",
+   "reeval_legal": true,
+   "reeval_terminal_wealth_usd": 967649.6
+  },
+  "stay_ca_optimum": {
+   "usd": 896566.45,
+   "path": [
+    "CA",
+    "CA",
+    "CA",
+    "CA",
+    "CA",
+    "CA"
+   ],
+   "source": "scenarios/stay_ca/search/summary.json (legal in free_1_move too, same TW)",
+   "plan": "scenarios/stay_ca/plan.json",
+   "reeval_legal": true,
+   "reeval_terminal_wealth_usd": 896566.45
+  },
+  "greedy_rule": {
+   "usd": 853683.66,
+   "path": [
+    "FL",
+    "FL",
+    "FL",
+    "FL",
+    "FL",
+    "FL"
+   ],
+   "plan": "scenarios/free_1_move/baselines/greedy_rule.json",
+   "reeval_legal": true,
+   "reeval_terminal_wealth_usd": 853683.66
+  },
+  "greedy_myopic": {
+   "usd": 838955.4,
+   "path": [
+    "CA",
+    "CA",
+    "CA",
+    "CA",
+    "CA",
+    "CA"
+   ],
+   "plan": "scenarios/free_1_move/baselines/greedy_myopic.json",
+   "reeval_legal": true,
+   "reeval_terminal_wealth_usd": 838955.4
+  }
+ },
+ "results": [
+  {
+   "id": "owl_ca6__CA",
+   "owl_variant": "ca6",
+   "what": "Owl solved for CA (its own location); evaluated in CA",
+   "path": [
+    "CA",
+    "CA",
+    "CA",
+    "CA",
+    "CA",
+    "CA"
+   ],
+   "owl_solve_wall_s": 0.064,
+   "owl_solve_wall_s_repeats": [
+    0.107,
+    0.082,
+    0.055,
+    0.058,
+    0.064
+   ],
+   "owl_status": "solved",
+   "owl_breakpoints": "branch-and-bound (IRMAA)",
+   "owl_bequest_todays_usd": 688119.59,
+   "owl_end2031_tw_formula_usd": 903788.94,
+   "raw": {
+    "plan": "evidence/owl/plans/owl_ca6__CA.raw.json",
+    "eval": "evidence/owl/evals/owl_ca6__CA.raw.eval.json",
+    "legal": false,
+    "failed_requirements": [
+     {
+      "value_usd": "-258.81",
+      "node": 55
+     },
+     {
+      "value_usd": "-258.81",
+      "node": 80
+     },
+     {
+      "value_usd": "-310.94",
+      "node": 116
+     },
+     {
+      "value_usd": "-267.61",
+      "node": 142
+     },
+     {
+      "value_usd": "-310.94",
+      "node": 143
+     },
+     {
+      "value_usd": "-0.02",
+      "node": 184
+     },
+     {
+      "value_usd": "-2573.06",
+      "node": 185
+     },
+     {
+      "value_usd": "-276.70",
+      "node": 213
+     },
+     {
+      "value_usd": "-321.51",
+      "node": 214
+     },
+     {
+      "value_usd": "-2645.10",
+      "node": 263
+     },
+     {
+      "value_usd": "0.00",
+      "node": 284
+     },
+     {
+      "value_usd": "-286.11",
+      "node": 292
+     },
+     {
+      "value_usd": "-332.44",
+      "node": 293
+     },
+     {
+      "value_usd": "-2719.17",
+      "node": 343
+     },
+     {
+      "value_usd": "0.00",
+      "node": 365
+     },
+     {
+      "value_usd": "-295.84",
+      "node": 373
+     },
+     {
+      "value_usd": "-343.74",
+      "node": 374
+     },
+     {
+      "value_usd": "-0.05",
+      "node": 424
+     }
+    ],
+    "terminal_wealth": "447049671914104950661437370760367557309/500000000000000000000000000000000",
+    "terminal_wealth_usd": 894099.34,
+    "gap_to_W_star_usd": 73550.25,
+    "gap_to_W_star_pct": 7.601,
+    "minus_stay_ca_optimum_usd": -2467.11,
+    "minus_greedy_rule_usd": 40415.68,
+    "minus_greedy_myopic_usd": 55143.94,
+    "repairs": [],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "CA",
+      "agi": "178655.21",
+      "fed_income_tax": "21464.81",
+      "niit": "0.00",
+      "state_tax": "10920.65",
+      "medicare": "0.00",
+      "deposit": "-258.81",
+      "spending_floor": "100000.00"
+     },
+     {
+      "year": 2027,
+      "state": "CA",
+      "agi": "171936.65",
+      "fed_income_tax": "19489.90",
+      "niit": "0.00",
+      "state_tax": "10230.91",
+      "medicare": "0.00",
+      "deposit": "-310.94",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "CA",
+      "agi": "183730.30",
+      "fed_income_tax": "20326.79",
+      "niit": "0.00",
+      "state_tax": "10605.12",
+      "medicare": "2573.04",
+      "deposit": "19302.28",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "CA",
+      "agi": "180727.92",
+      "fed_income_tax": "19977.51",
+      "niit": "0.00",
+      "state_tax": "6334.72",
+      "medicare": "2645.16",
+      "deposit": "4839.14",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "CA",
+      "agi": "151646.03",
+      "fed_income_tax": "13214.78",
+      "niit": "0.00",
+      "state_tax": "3846.12",
+      "medicare": "2719.20",
+      "deposit": "11564.93",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "CA",
+      "agi": "156036.54",
+      "fed_income_tax": "13122.05",
+      "niit": "0.00",
+      "state_tax": "3534.54",
+      "medicare": "5590.56",
+      "deposit": "13297.89",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "repaired": {
+    "plan": "evidence/owl/plans/owl_ca6__CA.repaired.json",
+    "eval": "evidence/owl/evals/owl_ca6__CA.repaired.eval.json",
+    "legal": true,
+    "failed_requirements": [],
+    "terminal_wealth": "44702858665582739579324149102329/50000000000000000000000000",
+    "terminal_wealth_usd": 894057.17,
+    "gap_to_W_star_usd": 73592.42,
+    "gap_to_W_star_pct": 7.605,
+    "minus_stay_ca_optimum_usd": -2509.28,
+    "minus_greedy_rule_usd": 40373.51,
+    "minus_greedy_myopic_usd": 55101.77,
+    "repairs": [
+     {
+      "year": 2026,
+      "repair": "R3",
+      "what": "wrothJill += shortfall",
+      "delta_usd": 258.81
+     },
+     {
+      "year": 2027,
+      "repair": "R3",
+      "what": "wrothJill += shortfall",
+      "delta_usd": 307.61
+     },
+     {
+      "year": 2028,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2573.06,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2028,
+      "repair": "R1",
+      "what": "HSA withdrawal lowered to our premium",
+      "owl_hsa": 2573.06,
+      "our_premium": 2573.04
+     },
+     {
+      "year": 2029,
+      "repair": "R2",
+      "what": "wrothJill capped at balance",
+      "delta_usd": -638.74
+     },
+     {
+      "year": 2029,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2645.1,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2030,
+      "repair": "R2",
+      "what": "wiraJill capped at balance",
+      "delta_usd": -0.0
+     },
+     {
+      "year": 2030,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2719.17,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2031,
+      "repair": "R1",
+      "what": "HSA withdrawal lowered to our premium",
+      "owl_hsa": 5590.61,
+      "our_premium": 5590.56
+     }
+    ],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "CA",
+      "agi": "178655.21",
+      "fed_income_tax": "21464.81",
+      "niit": "0.00",
+      "state_tax": "10920.65",
+      "medicare": "0.00",
+      "deposit": "0.00",
+      "spending_floor": "100000.00"
+     },
+     {
+      "year": 2027,
+      "state": "CA",
+      "agi": "171941.05",
+      "fed_income_tax": "19490.56",
+      "niit": "0.00",
+      "state_tax": "10231.32",
+      "medicare": "0.00",
+      "deposit": "0.00",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "CA",
+      "agi": "183740.14",
+      "fed_income_tax": "20328.39",
+      "niit": "0.00",
+      "state_tax": "10606.03",
+      "medicare": "2573.04",
+      "deposit": "19309.58",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "CA",
+      "agi": "180738.21",
+      "fed_income_tax": "19979.06",
+      "niit": "0.00",
+      "state_tax": "6335.54",
+      "medicare": "2645.16",
+      "deposit": "4208.32",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "CA",
+      "agi": "151645.95",
+      "fed_income_tax": "13214.77",
+      "niit": "0.00",
+      "state_tax": "3846.11",
+      "medicare": "2719.20",
+      "deposit": "11564.86",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "CA",
+      "agi": "156036.45",
+      "fed_income_tax": "13122.03",
+      "niit": "0.00",
+      "state_tax": "3534.53",
+      "medicare": "5590.56",
+      "deposit": "13297.78",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "owl_per_year": [
+    {
+     "year": 2026,
+     "state": "CA",
+     "conv_jack": 19093.31,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 100000.0,
+     "magi": 180180.11,
+     "fed_tax": 21879.19,
+     "niit": 0.0,
+     "state_tax": 8297.59,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2027,
+     "state": "CA",
+     "conv_jack": 12291.53,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 102800.0,
+     "magi": 173587.42,
+     "fed_tax": 19929.17,
+     "niit": 0.0,
+     "state_tax": 7447.61,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2028,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      2573.06
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 18698.7,
+     "spending": 105678.4,
+     "magi": 186027.07,
+     "fed_tax": 20911.85,
+     "niit": 0.0,
+     "state_tax": 8199.32,
+     "medicare": 2573.06,
+     "ss": 0.0
+    },
+    {
+     "year": 2029,
+     "state": "CA",
+     "conv_jack": 76765.95,
+     "w_ira": [
+      0.0,
+      91997.82
+     ],
+     "w_roth": [
+      0.0,
+      47231.1
+     ],
+     "w_hsa": [
+      0.0,
+      2645.1
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 108637.4,
+     "magi": 181792.57,
+     "fed_tax": 20285.09,
+     "niit": 0.0,
+     "state_tax": 6458.42,
+     "medicare": 2645.1,
+     "ss": 13817.22
+    },
+    {
+     "year": 2030,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      53404.91,
+      85728.23
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      2719.17
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 7731.4,
+     "spending": 111679.24,
+     "magi": 154070.06,
+     "fed_tax": 13626.2,
+     "niit": 0.0,
+     "state_tax": 3926.44,
+     "medicare": 2719.17,
+     "ss": 15495.38
+    },
+    {
+     "year": 2031,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      114843.99,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      5590.61
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 8768.96,
+     "spending": 114806.26,
+     "magi": 158684.4,
+     "fed_tax": 13648.05,
+     "niit": 0.0,
+     "state_tax": 3884.76,
+     "medicare": 5590.61,
+     "ss": 15929.25
+    }
+   ]
+  },
+  {
+   "id": "owl_ca6__FL",
+   "owl_variant": "ca6",
+   "what": "Owl's CA decisions, but living in FL from 2026 (our optimum's location)",
+   "path": [
+    "FL",
+    "FL",
+    "FL",
+    "FL",
+    "FL",
+    "FL"
+   ],
+   "owl_solve_wall_s": 0.064,
+   "owl_solve_wall_s_repeats": [
+    0.107,
+    0.082,
+    0.055,
+    0.058,
+    0.064
+   ],
+   "owl_status": "solved",
+   "owl_breakpoints": "branch-and-bound (IRMAA)",
+   "owl_bequest_todays_usd": 688119.59,
+   "owl_end2031_tw_formula_usd": null,
+   "raw": {
+    "plan": "evidence/owl/plans/owl_ca6__FL.raw.json",
+    "eval": "evidence/owl/evals/owl_ca6__FL.raw.eval.json",
+    "legal": false,
+    "failed_requirements": [
+     {
+      "value_usd": "-9338.15",
+      "node": 55
+     },
+     {
+      "value_usd": "-9338.15",
+      "node": 80
+     },
+     {
+      "value_usd": "-9655.65",
+      "node": 142
+     },
+     {
+      "value_usd": "-0.02",
+      "node": 184
+     },
+     {
+      "value_usd": "-2573.06",
+      "node": 185
+     },
+     {
+      "value_usd": "-9983.94",
+      "node": 213
+     },
+     {
+      "value_usd": "-2645.10",
+      "node": 263
+     },
+     {
+      "value_usd": "0.00",
+      "node": 284
+     },
+     {
+      "value_usd": "-10323.40",
+      "node": 292
+     },
+     {
+      "value_usd": "-2719.17",
+      "node": 343
+     },
+     {
+      "value_usd": "0.00",
+      "node": 365
+     },
+     {
+      "value_usd": "-10674.39",
+      "node": 373
+     },
+     {
+      "value_usd": "-0.05",
+      "node": 424
+     }
+    ],
+    "terminal_wealth": "230427996976788514696504311527687/250000000000000000000000000",
+    "terminal_wealth_usd": 921711.99,
+    "gap_to_W_star_usd": 45937.61,
+    "gap_to_W_star_pct": 4.747,
+    "minus_stay_ca_optimum_usd": 25145.54,
+    "minus_greedy_rule_usd": 68028.33,
+    "minus_greedy_myopic_usd": 82756.58,
+    "repairs": [],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "FL",
+      "agi": "178655.21",
+      "fed_income_tax": "21464.81",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "-9338.15",
+      "spending_floor": "120000.00"
+     },
+     {
+      "year": 2027,
+      "state": "FL",
+      "agi": "171782.30",
+      "fed_income_tax": "19466.75",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "9788.78",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "FL",
+      "agi": "183742.40",
+      "fed_income_tax": "20328.76",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2573.04",
+      "deposit": "29917.52",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "FL",
+      "agi": "180920.89",
+      "fed_income_tax": "20006.46",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2645.16",
+      "deposit": "11337.88",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "FL",
+      "agi": "151956.04",
+      "fed_income_tax": "13261.28",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2719.20",
+      "deposit": "15674.55",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "FL",
+      "agi": "156426.95",
+      "fed_income_tax": "13180.61",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "5590.56",
+      "deposit": "17164.28",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "repaired": {
+    "plan": "evidence/owl/plans/owl_ca6__FL.repaired.json",
+    "eval": "evidence/owl/evals/owl_ca6__FL.repaired.eval.json",
+    "legal": true,
+    "failed_requirements": [],
+    "terminal_wealth": "921619887757428900215509127241/1000000000000000000000000",
+    "terminal_wealth_usd": 921619.89,
+    "gap_to_W_star_usd": 46029.71,
+    "gap_to_W_star_pct": 4.757,
+    "minus_stay_ca_optimum_usd": 25053.44,
+    "minus_greedy_rule_usd": 67936.23,
+    "minus_greedy_myopic_usd": 82664.48,
+    "repairs": [
+     {
+      "year": 2026,
+      "repair": "R3",
+      "what": "wrothJill += shortfall",
+      "delta_usd": 9338.15
+     },
+     {
+      "year": 2028,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2573.06,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2028,
+      "repair": "R1",
+      "what": "HSA withdrawal lowered to our premium",
+      "owl_hsa": 2573.06,
+      "our_premium": 2573.04
+     },
+     {
+      "year": 2029,
+      "repair": "R2",
+      "what": "wrothJill capped at balance",
+      "delta_usd": -10810.08
+     },
+     {
+      "year": 2029,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2645.1,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2030,
+      "repair": "R2",
+      "what": "wiraJill capped at balance",
+      "delta_usd": -0.0
+     },
+     {
+      "year": 2030,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2719.17,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2031,
+      "repair": "R1",
+      "what": "HSA withdrawal lowered to our premium",
+      "owl_hsa": 5590.61,
+      "our_premium": 5590.56
+     }
+    ],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "FL",
+      "agi": "178655.21",
+      "fed_income_tax": "21464.81",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "0.00",
+      "spending_floor": "120000.00"
+     },
+     {
+      "year": 2027,
+      "state": "FL",
+      "agi": "171941.05",
+      "fed_income_tax": "19490.56",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "9923.72",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "FL",
+      "agi": "183908.84",
+      "fed_income_tax": "20355.92",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2573.04",
+      "deposit": "30056.78",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "FL",
+      "agi": "181095.36",
+      "fed_income_tax": "20032.63",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2645.16",
+      "deposit": "676.09",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "FL",
+      "agi": "151955.18",
+      "fed_income_tax": "13261.15",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2719.20",
+      "deposit": "15673.82",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "FL",
+      "agi": "156426.06",
+      "fed_income_tax": "13180.47",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "5590.56",
+      "deposit": "17163.47",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "owl_per_year": [
+    {
+     "year": 2026,
+     "state": "CA",
+     "conv_jack": 19093.31,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 100000.0,
+     "magi": 180180.11,
+     "fed_tax": 21879.19,
+     "niit": 0.0,
+     "state_tax": 8297.59,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2027,
+     "state": "CA",
+     "conv_jack": 12291.53,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 102800.0,
+     "magi": 173587.42,
+     "fed_tax": 19929.17,
+     "niit": 0.0,
+     "state_tax": 7447.61,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2028,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      2573.06
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 18698.7,
+     "spending": 105678.4,
+     "magi": 186027.07,
+     "fed_tax": 20911.85,
+     "niit": 0.0,
+     "state_tax": 8199.32,
+     "medicare": 2573.06,
+     "ss": 0.0
+    },
+    {
+     "year": 2029,
+     "state": "CA",
+     "conv_jack": 76765.95,
+     "w_ira": [
+      0.0,
+      91997.82
+     ],
+     "w_roth": [
+      0.0,
+      47231.1
+     ],
+     "w_hsa": [
+      0.0,
+      2645.1
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 108637.4,
+     "magi": 181792.57,
+     "fed_tax": 20285.09,
+     "niit": 0.0,
+     "state_tax": 6458.42,
+     "medicare": 2645.1,
+     "ss": 13817.22
+    },
+    {
+     "year": 2030,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      53404.91,
+      85728.23
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      2719.17
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 7731.4,
+     "spending": 111679.24,
+     "magi": 154070.06,
+     "fed_tax": 13626.2,
+     "niit": 0.0,
+     "state_tax": 3926.44,
+     "medicare": 2719.17,
+     "ss": 15495.38
+    },
+    {
+     "year": 2031,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      114843.99,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      5590.61
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 8768.96,
+     "spending": 114806.26,
+     "magi": 158684.4,
+     "fed_tax": 13648.05,
+     "niit": 0.0,
+     "state_tax": 3884.76,
+     "medicare": 5590.61,
+     "ss": 15929.25
+    }
+   ]
+  },
+  {
+   "id": "owl_fl6__FL",
+   "owl_variant": "fl6",
+   "what": "Owl re-solved as FL resident from 2026 with the $20k move cost",
+   "path": [
+    "FL",
+    "FL",
+    "FL",
+    "FL",
+    "FL",
+    "FL"
+   ],
+   "owl_solve_wall_s": 0.08,
+   "owl_solve_wall_s_repeats": [
+    0.079,
+    0.081,
+    0.066,
+    0.091,
+    0.08
+   ],
+   "owl_status": "solved",
+   "owl_breakpoints": "branch-and-bound (IRMAA)",
+   "owl_bequest_todays_usd": 738956.96,
+   "owl_end2031_tw_formula_usd": 963787.63,
+   "raw": {
+    "plan": "evidence/owl/plans/owl_fl6__FL.raw.json",
+    "eval": "evidence/owl/evals/owl_fl6__FL.raw.eval.json",
+    "legal": false,
+    "failed_requirements": [
+     {
+      "value_usd": "-0.02",
+      "node": 184
+     },
+     {
+      "value_usd": "-2573.06",
+      "node": 185
+     },
+     {
+      "value_usd": "-2645.10",
+      "node": 263
+     },
+     {
+      "value_usd": "0.00",
+      "node": 284
+     },
+     {
+      "value_usd": "-2719.17",
+      "node": 343
+     },
+     {
+      "value_usd": "-931.73",
+      "node": 364
+     },
+     {
+      "value_usd": "-0.01",
+      "node": 365
+     },
+     {
+      "value_usd": "-0.05",
+      "node": 424
+     }
+    ],
+    "terminal_wealth": "18667401029658069361603196676472851/19531250000000000000000000000",
+    "terminal_wealth_usd": 955770.93,
+    "gap_to_W_star_usd": 11878.67,
+    "gap_to_W_star_pct": 1.228,
+    "minus_stay_ca_optimum_usd": 59204.48,
+    "minus_greedy_rule_usd": 102087.27,
+    "minus_greedy_myopic_usd": 116815.53,
+    "repairs": [],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "FL",
+      "agi": "228854.01",
+      "fed_income_tax": "32508.55",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "2364.26",
+      "spending_floor": "120000.00"
+     },
+     {
+      "year": 2027,
+      "state": "FL",
+      "agi": "235223.35",
+      "fed_income_tax": "33409.86",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "2510.26",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "FL",
+      "agi": "241400.20",
+      "fed_income_tax": "33768.82",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2573.04",
+      "deposit": "16559.43",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "FL",
+      "agi": "249413.04",
+      "fed_income_tax": "35084.70",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2645.16",
+      "deposit": "4739.73",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "FL",
+      "agi": "252529.00",
+      "fed_income_tax": "35205.90",
+      "niit": "96.10",
+      "state_tax": "0.00",
+      "medicare": "2719.20",
+      "deposit": "94206.79",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "FL",
+      "agi": "281246.42",
+      "fed_income_tax": "40434.52",
+      "niit": "194.18",
+      "state_tax": "0.00",
+      "medicare": "5590.56",
+      "deposit": "114535.67",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "repaired": {
+    "plan": "evidence/owl/plans/owl_fl6__FL.repaired.json",
+    "eval": "evidence/owl/evals/owl_fl6__FL.repaired.eval.json",
+    "legal": true,
+    "failed_requirements": [],
+    "terminal_wealth": "18665884544843714174798824176472851/19531250000000000000000000000",
+    "terminal_wealth_usd": 955693.29,
+    "gap_to_W_star_usd": 11956.31,
+    "gap_to_W_star_pct": 1.236,
+    "minus_stay_ca_optimum_usd": 59126.84,
+    "minus_greedy_rule_usd": 102009.63,
+    "minus_greedy_myopic_usd": 116737.88,
+    "repairs": [
+     {
+      "year": 2028,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2573.06,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2028,
+      "repair": "R1",
+      "what": "HSA withdrawal lowered to our premium",
+      "owl_hsa": 2573.06,
+      "our_premium": 2573.04
+     },
+     {
+      "year": 2029,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2645.1,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2030,
+      "repair": "R2",
+      "what": "wiraJill capped at balance",
+      "delta_usd": -0.01
+     },
+     {
+      "year": 2030,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2719.17,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2031,
+      "repair": "R2",
+      "what": "Jack IRA outflow capped at balance",
+      "delta_usd": -931.73
+     },
+     {
+      "year": 2031,
+      "repair": "R1",
+      "what": "HSA withdrawal lowered to our premium",
+      "owl_hsa": 5590.61,
+      "our_premium": 5590.56
+     }
+    ],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "FL",
+      "agi": "228854.01",
+      "fed_income_tax": "32508.55",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "2364.26",
+      "spending_floor": "120000.00"
+     },
+     {
+      "year": 2027,
+      "state": "FL",
+      "agi": "235223.35",
+      "fed_income_tax": "33409.86",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "2510.26",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "FL",
+      "agi": "241400.20",
+      "fed_income_tax": "33768.82",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2573.04",
+      "deposit": "16559.41",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "FL",
+      "agi": "249413.04",
+      "fed_income_tax": "35084.70",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2645.16",
+      "deposit": "4739.73",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "FL",
+      "agi": "252528.99",
+      "fed_income_tax": "35205.90",
+      "niit": "96.10",
+      "state_tax": "0.00",
+      "medicare": "2719.20",
+      "deposit": "94206.78",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "FL",
+      "agi": "280314.69",
+      "fed_income_tax": "40229.54",
+      "niit": "194.18",
+      "state_tax": "0.00",
+      "medicare": "5590.56",
+      "deposit": "113808.87",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "owl_per_year": [
+    {
+     "year": 2026,
+     "state": "FL",
+     "conv_jack": 69292.11,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      22746.15
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 100000.0,
+     "magi": 230378.91,
+     "fed_tax": 32922.92,
+     "niit": 0.0,
+     "state_tax": 0.0,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2027,
+     "state": "FL",
+     "conv_jack": 75533.64,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      6465.65
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 102800.0,
+     "magi": 236829.53,
+     "fed_tax": 33842.43,
+     "niit": 0.0,
+     "state_tax": 0.0,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2028,
+     "state": "FL",
+     "conv_jack": 57575.83,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      2573.06
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 13501.08,
+     "spending": 105678.4,
+     "magi": 243460.73,
+     "fed_tax": 34308.79,
+     "niit": 0.0,
+     "state_tax": 0.0,
+     "medicare": 2573.06,
+     "ss": 0.0
+    },
+    {
+     "year": 2029,
+     "state": "FL",
+     "conv_jack": 100000.0,
+     "w_ira": [
+      0.0,
+      137398.25
+     ],
+     "w_roth": [
+      0.0,
+      10453.09
+     ],
+     "w_hsa": [
+      0.0,
+      2645.1
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 108637.4,
+     "magi": 250277.64,
+     "fed_tax": 35355.38,
+     "niit": 10.55,
+     "state_tax": 0.0,
+     "medicare": 2645.1,
+     "ss": 13817.22
+    },
+    {
+     "year": 2030,
+     "state": "FL",
+     "conv_jack": 0.0,
+     "w_ira": [
+      201907.66,
+      38057.78
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      2719.17
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 89633.18,
+     "spending": 111679.24,
+     "magi": 256985.37,
+     "fed_tax": 36217.72,
+     "niit": 265.45,
+     "state_tax": 0.0,
+     "medicare": 2719.17,
+     "ss": 15495.38
+    },
+    {
+     "year": 2031,
+     "state": "FL",
+     "conv_jack": 0.0,
+     "w_ira": [
+      238596.57,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      5590.61
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 107794.96,
+     "spending": 114806.26,
+     "magi": 287334.48,
+     "fed_tax": 41833.86,
+     "niit": 425.53,
+     "state_tax": 0.0,
+     "medicare": 5590.61,
+     "ss": 15929.25
+    }
+   ]
+  },
+  {
+   "id": "owl_fl6_bnb__FL",
+   "owl_variant": "fl6_bnb",
+   "what": "as owl_fl6__FL, Owl's exact MILP breakpoints",
+   "path": [
+    "FL",
+    "FL",
+    "FL",
+    "FL",
+    "FL",
+    "FL"
+   ],
+   "owl_solve_wall_s": 2.888,
+   "owl_solve_wall_s_repeats": [
+    2.998,
+    2.958,
+    3.194,
+    3.288,
+    2.888
+   ],
+   "owl_status": "solved",
+   "owl_breakpoints": "branch-and-bound (SS, IRMAA, LTCG, NIIT, senior bonus)",
+   "owl_bequest_todays_usd": 739110.29,
+   "owl_end2031_tw_formula_usd": 963968.59,
+   "raw": {
+    "plan": "evidence/owl/plans/owl_fl6_bnb__FL.raw.json",
+    "eval": "evidence/owl/evals/owl_fl6_bnb__FL.raw.eval.json",
+    "legal": false,
+    "failed_requirements": [
+     {
+      "value_usd": "-0.02",
+      "node": 184
+     },
+     {
+      "value_usd": "-2573.06",
+      "node": 185
+     },
+     {
+      "value_usd": "-2645.10",
+      "node": 263
+     },
+     {
+      "value_usd": "0.00",
+      "node": 284
+     },
+     {
+      "value_usd": "-2719.17",
+      "node": 343
+     },
+     {
+      "value_usd": "-931.73",
+      "node": 364
+     },
+     {
+      "value_usd": "0.00",
+      "node": 365
+     },
+     {
+      "value_usd": "-0.05",
+      "node": 424
+     }
+    ],
+    "terminal_wealth": "1493558200188551484459915449538069/1562500000000000000000000000",
+    "terminal_wealth_usd": 955877.25,
+    "gap_to_W_star_usd": 11772.35,
+    "gap_to_W_star_pct": 1.217,
+    "minus_stay_ca_optimum_usd": 59310.8,
+    "minus_greedy_rule_usd": 102193.59,
+    "minus_greedy_myopic_usd": 116921.84,
+    "repairs": [],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "FL",
+      "agi": "228854.01",
+      "fed_income_tax": "32508.55",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "2364.26",
+      "spending_floor": "120000.00"
+     },
+     {
+      "year": 2027,
+      "state": "FL",
+      "agi": "235223.35",
+      "fed_income_tax": "33409.86",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "2510.26",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "FL",
+      "agi": "241400.20",
+      "fed_income_tax": "33768.82",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2573.04",
+      "deposit": "16559.43",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "FL",
+      "agi": "249135.39",
+      "fed_income_tax": "35023.61",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2645.16",
+      "deposit": "4729.18",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "FL",
+      "agi": "245681.51",
+      "fed_income_tax": "33699.47",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2719.20",
+      "deposit": "88961.84",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "FL",
+      "agi": "288667.13",
+      "fed_income_tax": "42079.26",
+      "niit": "190.78",
+      "state_tax": "0.00",
+      "medicare": "5590.56",
+      "deposit": "120315.04",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "repaired": {
+    "plan": "evidence/owl/plans/owl_fl6_bnb__FL.repaired.json",
+    "eval": "evidence/owl/evals/owl_fl6_bnb__FL.repaired.eval.json",
+    "legal": true,
+    "failed_requirements": [],
+    "terminal_wealth": "1493446147413738248045103149538069/1562500000000000000000000000",
+    "terminal_wealth_usd": 955805.53,
+    "gap_to_W_star_usd": 11844.06,
+    "gap_to_W_star_pct": 1.224,
+    "minus_stay_ca_optimum_usd": 59239.08,
+    "minus_greedy_rule_usd": 102121.87,
+    "minus_greedy_myopic_usd": 116850.13,
+    "repairs": [
+     {
+      "year": 2028,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2573.06,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2028,
+      "repair": "R1",
+      "what": "HSA withdrawal lowered to our premium",
+      "owl_hsa": 2573.06,
+      "our_premium": 2573.04
+     },
+     {
+      "year": 2029,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2645.1,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2030,
+      "repair": "R2",
+      "what": "wiraJill capped at balance",
+      "delta_usd": -0.0
+     },
+     {
+      "year": 2030,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2719.17,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2031,
+      "repair": "R2",
+      "what": "Jack IRA outflow capped at balance",
+      "delta_usd": -931.73
+     },
+     {
+      "year": 2031,
+      "repair": "R1",
+      "what": "HSA withdrawal lowered to our premium",
+      "owl_hsa": 5590.61,
+      "our_premium": 5590.56
+     }
+    ],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "FL",
+      "agi": "228854.01",
+      "fed_income_tax": "32508.55",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "2364.26",
+      "spending_floor": "120000.00"
+     },
+     {
+      "year": 2027,
+      "state": "FL",
+      "agi": "235223.35",
+      "fed_income_tax": "33409.86",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "2510.26",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "FL",
+      "agi": "241400.20",
+      "fed_income_tax": "33768.82",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2573.04",
+      "deposit": "16559.41",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "FL",
+      "agi": "249135.39",
+      "fed_income_tax": "35023.61",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2645.16",
+      "deposit": "4729.18",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "FL",
+      "agi": "245681.51",
+      "fed_income_tax": "33699.47",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2719.20",
+      "deposit": "88961.83",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "FL",
+      "agi": "287735.40",
+      "fed_income_tax": "41868.35",
+      "niit": "190.78",
+      "state_tax": "0.00",
+      "medicare": "5590.56",
+      "deposit": "119594.17",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "owl_per_year": [
+    {
+     "year": 2026,
+     "state": "FL",
+     "conv_jack": 69292.11,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      22746.15
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 100000.0,
+     "magi": 230378.91,
+     "fed_tax": 32922.92,
+     "niit": 0.0,
+     "state_tax": 0.0,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2027,
+     "state": "FL",
+     "conv_jack": 75533.64,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      6465.65
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 102800.0,
+     "magi": 236829.52,
+     "fed_tax": 33842.43,
+     "niit": 0.0,
+     "state_tax": 0.0,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2028,
+     "state": "FL",
+     "conv_jack": 57575.83,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      2573.06
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 13501.08,
+     "spending": 105678.4,
+     "magi": 243460.75,
+     "fed_tax": 34308.79,
+     "niit": 0.0,
+     "state_tax": 0.0,
+     "medicare": 2573.06,
+     "ss": 0.0
+    },
+    {
+     "year": 2029,
+     "state": "FL",
+     "conv_jack": 100000.0,
+     "w_ira": [
+      0.0,
+      137120.6
+     ],
+     "w_roth": [
+      0.0,
+      10659.11
+     ],
+     "w_hsa": [
+      0.0,
+      2645.1
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 108637.4,
+     "magi": 250000.0,
+     "fed_tax": 35294.3,
+     "niit": 0.0,
+     "state_tax": 0.0,
+     "medicare": 2645.1,
+     "ss": 13817.22
+    },
+    {
+     "year": 2030,
+     "state": "FL",
+     "conv_jack": 0.0,
+     "w_ira": [
+      194768.82,
+      38349.31
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      2719.17
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 84584.8,
+     "spending": 111679.24,
+     "magi": 250000.0,
+     "fed_tax": 34684.25,
+     "niit": 0.0,
+     "state_tax": 0.0,
+     "medicare": 2719.17,
+     "ss": 15495.38
+    },
+    {
+     "year": 2031,
+     "state": "FL",
+     "conv_jack": 0.0,
+     "w_ira": [
+      246106.63,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      5590.61
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 113499.9,
+     "spending": 114806.26,
+     "magi": 294855.47,
+     "fed_tax": 43638.56,
+     "niit": 425.94,
+     "state_tax": 0.0,
+     "medicare": 5590.61,
+     "ss": 15929.25
+    }
+   ]
+  },
+  {
+   "id": "owl_ca6_bnb__CA",
+   "owl_variant": "ca6_bnb",
+   "what": "as owl_ca6__CA, Owl's exact MILP breakpoints",
+   "path": [
+    "CA",
+    "CA",
+    "CA",
+    "CA",
+    "CA",
+    "CA"
+   ],
+   "owl_solve_wall_s": 1.024,
+   "owl_solve_wall_s_repeats": [
+    1.016,
+    1.059,
+    0.964,
+    1.045,
+    1.024
+   ],
+   "owl_status": "solved",
+   "owl_breakpoints": "branch-and-bound (SS, IRMAA, LTCG, NIIT, senior bonus)",
+   "owl_bequest_todays_usd": 688119.59,
+   "owl_end2031_tw_formula_usd": 903788.94,
+   "raw": {
+    "plan": "evidence/owl/plans/owl_ca6_bnb__CA.raw.json",
+    "eval": "evidence/owl/evals/owl_ca6_bnb__CA.raw.eval.json",
+    "legal": false,
+    "failed_requirements": [
+     {
+      "value_usd": "-258.81",
+      "node": 55
+     },
+     {
+      "value_usd": "-258.81",
+      "node": 80
+     },
+     {
+      "value_usd": "-310.94",
+      "node": 116
+     },
+     {
+      "value_usd": "-267.61",
+      "node": 142
+     },
+     {
+      "value_usd": "-310.94",
+      "node": 143
+     },
+     {
+      "value_usd": "-0.02",
+      "node": 184
+     },
+     {
+      "value_usd": "-2573.06",
+      "node": 185
+     },
+     {
+      "value_usd": "-276.70",
+      "node": 213
+     },
+     {
+      "value_usd": "-321.51",
+      "node": 214
+     },
+     {
+      "value_usd": "-2645.10",
+      "node": 263
+     },
+     {
+      "value_usd": "0.00",
+      "node": 284
+     },
+     {
+      "value_usd": "-286.11",
+      "node": 292
+     },
+     {
+      "value_usd": "-332.44",
+      "node": 293
+     },
+     {
+      "value_usd": "-2719.17",
+      "node": 343
+     },
+     {
+      "value_usd": "0.00",
+      "node": 365
+     },
+     {
+      "value_usd": "-295.84",
+      "node": 373
+     },
+     {
+      "value_usd": "-343.74",
+      "node": 374
+     },
+     {
+      "value_usd": "-0.05",
+      "node": 424
+     }
+    ],
+    "terminal_wealth": "447049671914104950661437370760367557309/500000000000000000000000000000000",
+    "terminal_wealth_usd": 894099.34,
+    "gap_to_W_star_usd": 73550.25,
+    "gap_to_W_star_pct": 7.601,
+    "minus_stay_ca_optimum_usd": -2467.11,
+    "minus_greedy_rule_usd": 40415.68,
+    "minus_greedy_myopic_usd": 55143.94,
+    "repairs": [],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "CA",
+      "agi": "178655.21",
+      "fed_income_tax": "21464.81",
+      "niit": "0.00",
+      "state_tax": "10920.65",
+      "medicare": "0.00",
+      "deposit": "-258.81",
+      "spending_floor": "100000.00"
+     },
+     {
+      "year": 2027,
+      "state": "CA",
+      "agi": "171936.65",
+      "fed_income_tax": "19489.90",
+      "niit": "0.00",
+      "state_tax": "10230.91",
+      "medicare": "0.00",
+      "deposit": "-310.94",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "CA",
+      "agi": "183730.30",
+      "fed_income_tax": "20326.79",
+      "niit": "0.00",
+      "state_tax": "10605.12",
+      "medicare": "2573.04",
+      "deposit": "19302.28",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "CA",
+      "agi": "180727.92",
+      "fed_income_tax": "19977.51",
+      "niit": "0.00",
+      "state_tax": "6334.72",
+      "medicare": "2645.16",
+      "deposit": "4839.14",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "CA",
+      "agi": "151646.03",
+      "fed_income_tax": "13214.78",
+      "niit": "0.00",
+      "state_tax": "3846.12",
+      "medicare": "2719.20",
+      "deposit": "11564.93",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "CA",
+      "agi": "156036.54",
+      "fed_income_tax": "13122.05",
+      "niit": "0.00",
+      "state_tax": "3534.54",
+      "medicare": "5590.56",
+      "deposit": "13297.89",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "repaired": {
+    "plan": "evidence/owl/plans/owl_ca6_bnb__CA.repaired.json",
+    "eval": "evidence/owl/evals/owl_ca6_bnb__CA.repaired.eval.json",
+    "legal": true,
+    "failed_requirements": [],
+    "terminal_wealth": "44702858665582739579324149102329/50000000000000000000000000",
+    "terminal_wealth_usd": 894057.17,
+    "gap_to_W_star_usd": 73592.42,
+    "gap_to_W_star_pct": 7.605,
+    "minus_stay_ca_optimum_usd": -2509.28,
+    "minus_greedy_rule_usd": 40373.51,
+    "minus_greedy_myopic_usd": 55101.77,
+    "repairs": [
+     {
+      "year": 2026,
+      "repair": "R3",
+      "what": "wrothJill += shortfall",
+      "delta_usd": 258.81
+     },
+     {
+      "year": 2027,
+      "repair": "R3",
+      "what": "wrothJill += shortfall",
+      "delta_usd": 307.61
+     },
+     {
+      "year": 2028,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2573.06,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2028,
+      "repair": "R1",
+      "what": "HSA withdrawal lowered to our premium",
+      "owl_hsa": 2573.06,
+      "our_premium": 2573.04
+     },
+     {
+      "year": 2029,
+      "repair": "R2",
+      "what": "wrothJill capped at balance",
+      "delta_usd": -638.74
+     },
+     {
+      "year": 2029,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2645.1,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2030,
+      "repair": "R2",
+      "what": "wiraJill capped at balance",
+      "delta_usd": -0.0
+     },
+     {
+      "year": 2030,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2719.17,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2031,
+      "repair": "R1",
+      "what": "HSA withdrawal lowered to our premium",
+      "owl_hsa": 5590.61,
+      "our_premium": 5590.56
+     }
+    ],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "CA",
+      "agi": "178655.21",
+      "fed_income_tax": "21464.81",
+      "niit": "0.00",
+      "state_tax": "10920.65",
+      "medicare": "0.00",
+      "deposit": "0.00",
+      "spending_floor": "100000.00"
+     },
+     {
+      "year": 2027,
+      "state": "CA",
+      "agi": "171941.05",
+      "fed_income_tax": "19490.56",
+      "niit": "0.00",
+      "state_tax": "10231.32",
+      "medicare": "0.00",
+      "deposit": "0.00",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "CA",
+      "agi": "183740.14",
+      "fed_income_tax": "20328.39",
+      "niit": "0.00",
+      "state_tax": "10606.03",
+      "medicare": "2573.04",
+      "deposit": "19309.58",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "CA",
+      "agi": "180738.21",
+      "fed_income_tax": "19979.06",
+      "niit": "0.00",
+      "state_tax": "6335.54",
+      "medicare": "2645.16",
+      "deposit": "4208.32",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "CA",
+      "agi": "151645.95",
+      "fed_income_tax": "13214.77",
+      "niit": "0.00",
+      "state_tax": "3846.11",
+      "medicare": "2719.20",
+      "deposit": "11564.86",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "CA",
+      "agi": "156036.45",
+      "fed_income_tax": "13122.03",
+      "niit": "0.00",
+      "state_tax": "3534.53",
+      "medicare": "5590.56",
+      "deposit": "13297.78",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "owl_per_year": [
+    {
+     "year": 2026,
+     "state": "CA",
+     "conv_jack": 19093.31,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 100000.0,
+     "magi": 180180.11,
+     "fed_tax": 21879.19,
+     "niit": 0.0,
+     "state_tax": 8297.59,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2027,
+     "state": "CA",
+     "conv_jack": 12291.53,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 102800.0,
+     "magi": 173587.42,
+     "fed_tax": 19929.17,
+     "niit": 0.0,
+     "state_tax": 7447.61,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2028,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      2573.06
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 18698.7,
+     "spending": 105678.4,
+     "magi": 186027.07,
+     "fed_tax": 20911.85,
+     "niit": 0.0,
+     "state_tax": 8199.32,
+     "medicare": 2573.06,
+     "ss": 0.0
+    },
+    {
+     "year": 2029,
+     "state": "CA",
+     "conv_jack": 76765.95,
+     "w_ira": [
+      0.0,
+      91997.82
+     ],
+     "w_roth": [
+      0.0,
+      47231.1
+     ],
+     "w_hsa": [
+      0.0,
+      2645.1
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 108637.4,
+     "magi": 181792.58,
+     "fed_tax": 20285.09,
+     "niit": 0.0,
+     "state_tax": 6458.42,
+     "medicare": 2645.1,
+     "ss": 13817.22
+    },
+    {
+     "year": 2030,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      53404.91,
+      85728.23
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      2719.17
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 7731.4,
+     "spending": 111679.24,
+     "magi": 154070.07,
+     "fed_tax": 13626.2,
+     "niit": 0.0,
+     "state_tax": 3926.44,
+     "medicare": 2719.17,
+     "ss": 15495.38
+    },
+    {
+     "year": 2031,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      114843.99,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      5590.61
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 8768.96,
+     "spending": 114806.26,
+     "magi": 158684.4,
+     "fed_tax": 13648.05,
+     "niit": 0.0,
+     "state_tax": 3884.76,
+     "medicare": 5590.61,
+     "ss": 15929.25
+    }
+   ]
+  },
+  {
+   "id": "owl_ca_life__CA",
+   "owl_variant": "ca_life",
+   "what": "Owl lifetime plan (to 2058), first six years, in CA",
+   "path": [
+    "CA",
+    "CA",
+    "CA",
+    "CA",
+    "CA",
+    "CA"
+   ],
+   "owl_solve_wall_s": 1.146,
+   "owl_solve_wall_s_repeats": [
+    1.208,
+    1.136,
+    1.112,
+    1.192,
+    1.146
+   ],
+   "owl_status": "solved",
+   "owl_breakpoints": "branch-and-bound (IRMAA)",
+   "owl_bequest_todays_usd": 196920.62,
+   "owl_end2031_tw_formula_usd": null,
+   "raw": {
+    "plan": "evidence/owl/plans/owl_ca_life__CA.raw.json",
+    "eval": "evidence/owl/evals/owl_ca_life__CA.raw.eval.json",
+    "legal": false,
+    "failed_requirements": [
+     {
+      "value_usd": "-2645.10",
+      "node": 263
+     },
+     {
+      "value_usd": "0.00",
+      "node": 286
+     },
+     {
+      "value_usd": "-2719.17",
+      "node": 343
+     },
+     {
+      "value_usd": "-0.01",
+      "node": 367
+     },
+     {
+      "value_usd": "-0.05",
+      "node": 424
+     }
+    ],
+    "terminal_wealth": "1800817269093206391980276881628375066407285325661559348625303/2059844461518517807130623828125000000000000000000000000",
+    "terminal_wealth_usd": 874249.15,
+    "gap_to_W_star_usd": 93400.45,
+    "gap_to_W_star_pct": 9.652,
+    "minus_stay_ca_optimum_usd": -22317.3,
+    "minus_greedy_rule_usd": 20565.49,
+    "minus_greedy_myopic_usd": 35293.75,
+    "repairs": [],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "CA",
+      "agi": "159561.90",
+      "fed_income_tax": "17264.29",
+      "niit": "0.00",
+      "state_tax": "9144.97",
+      "medicare": "0.00",
+      "deposit": "5717.40",
+      "spending_floor": "100000.00"
+     },
+     {
+      "year": 2027,
+      "state": "CA",
+      "agi": "159746.72",
+      "fed_income_tax": "16801.01",
+      "niit": "0.00",
+      "state_tax": "9097.25",
+      "medicare": "0.00",
+      "deposit": "3613.22",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "CA",
+      "agi": "183902.06",
+      "fed_income_tax": "20354.82",
+      "niit": "0.00",
+      "state_tax": "10621.09",
+      "medicare": "2573.04",
+      "deposit": "16856.98",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "CA",
+      "agi": "118791.62",
+      "fed_income_tax": "4304.03",
+      "niit": "0.00",
+      "state_tax": "2022.09",
+      "medicare": "2645.16",
+      "deposit": "2913.32",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "CA",
+      "agi": "116821.57",
+      "fed_income_tax": "8698.05",
+      "niit": "0.00",
+      "state_tax": "1781.88",
+      "medicare": "2719.20",
+      "deposit": "2201.38",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "CA",
+      "agi": "120063.31",
+      "fed_income_tax": "8710.45",
+      "niit": "0.00",
+      "state_tax": "1484.90",
+      "medicare": "5590.56",
+      "deposit": "2484.15",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "repaired": {
+    "plan": "evidence/owl/plans/owl_ca_life__CA.repaired.json",
+    "eval": "evidence/owl/evals/owl_ca_life__CA.repaired.eval.json",
+    "legal": true,
+    "failed_requirements": [],
+    "terminal_wealth": "1800775482176524533811664775850555948320441575661559348625303/2059844461518517807130623828125000000000000000000000000",
+    "terminal_wealth_usd": 874228.86,
+    "gap_to_W_star_usd": 93420.73,
+    "gap_to_W_star_pct": 9.654,
+    "minus_stay_ca_optimum_usd": -22337.59,
+    "minus_greedy_rule_usd": 20545.2,
+    "minus_greedy_myopic_usd": 35273.46,
+    "repairs": [
+     {
+      "year": 2029,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2645.1,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2030,
+      "repair": "R2",
+      "what": "wrothJill capped at balance",
+      "delta_usd": -0.01
+     },
+     {
+      "year": 2030,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2719.17,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2031,
+      "repair": "R1",
+      "what": "HSA withdrawal lowered to our premium",
+      "owl_hsa": 5590.61,
+      "our_premium": 5590.56
+     }
+    ],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "CA",
+      "agi": "159561.90",
+      "fed_income_tax": "17264.29",
+      "niit": "0.00",
+      "state_tax": "9144.97",
+      "medicare": "0.00",
+      "deposit": "5717.40",
+      "spending_floor": "100000.00"
+     },
+     {
+      "year": 2027,
+      "state": "CA",
+      "agi": "159746.72",
+      "fed_income_tax": "16801.01",
+      "niit": "0.00",
+      "state_tax": "9097.25",
+      "medicare": "0.00",
+      "deposit": "3613.22",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "CA",
+      "agi": "183902.06",
+      "fed_income_tax": "20354.82",
+      "niit": "0.00",
+      "state_tax": "10621.09",
+      "medicare": "2573.04",
+      "deposit": "16856.98",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "CA",
+      "agi": "118791.62",
+      "fed_income_tax": "4304.03",
+      "niit": "0.00",
+      "state_tax": "2022.09",
+      "medicare": "2645.16",
+      "deposit": "2913.32",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "CA",
+      "agi": "116821.57",
+      "fed_income_tax": "8698.05",
+      "niit": "0.00",
+      "state_tax": "1781.88",
+      "medicare": "2719.20",
+      "deposit": "2201.37",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "CA",
+      "agi": "120063.31",
+      "fed_income_tax": "8710.45",
+      "niit": "0.00",
+      "state_tax": "1484.90",
+      "medicare": "5590.56",
+      "deposit": "2484.10",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "owl_per_year": [
+    {
+     "year": 2026,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 5929.32,
+     "spending": 100000.0,
+     "magi": 161248.97,
+     "fed_tax": 17710.46,
+     "niit": 0.0,
+     "state_tax": 6536.99,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2027,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 3768.2,
+     "spending": 102800.0,
+     "magi": 161569.37,
+     "fed_tax": 17278.65,
+     "niit": 0.0,
+     "state_tax": 6329.93,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2028,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 16060.58,
+     "spending": 105678.4,
+     "magi": 186242.35,
+     "fed_tax": 20956.9,
+     "niit": 0.0,
+     "state_tax": 8219.34,
+     "medicare": 2573.06,
+     "ss": 0.0
+    },
+    {
+     "year": 2029,
+     "state": "CA",
+     "conv_jack": 62515.42,
+     "w_ira": [
+      0.0,
+      5722.48
+     ],
+     "w_roth": [
+      0.0,
+      29250.2
+     ],
+     "w_hsa": [
+      0.0,
+      2645.1
+     ],
+     "w_taxable": [
+      0.0,
+      83630.01
+     ],
+     "deposit_total": 0.0,
+     "spending": 108637.4,
+     "magi": 113846.4,
+     "fed_tax": 4395.36,
+     "niit": 0.0,
+     "state_tax": 1721.92,
+     "medicare": 2645.1,
+     "ss": 13817.22
+    },
+    {
+     "year": 2030,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      0.0,
+      105671.06
+     ],
+     "w_roth": [
+      0.0,
+      18879.95
+     ],
+     "w_hsa": [
+      0.0,
+      2719.17
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 111679.24,
+     "magi": 118131.69,
+     "fed_tax": 8931.78,
+     "niit": 0.0,
+     "state_tax": 1770.14,
+     "medicare": 2719.17,
+     "ss": 15495.38
+    },
+    {
+     "year": 2031,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      6260.32,
+      74178.58
+     ],
+     "w_roth": [
+      18698.25,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      5590.61
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 114806.26,
+     "magi": 121439.37,
+     "fed_tax": 8950.87,
+     "niit": 0.0,
+     "state_tax": 1644.05,
+     "medicare": 5590.61,
+     "ss": 15929.25
+    }
+   ]
+  },
+  {
+   "id": "owl_ca_life__FL",
+   "owl_variant": "ca_life",
+   "what": "Owl lifetime plan (to 2058), first six years, in FL",
+   "path": [
+    "FL",
+    "FL",
+    "FL",
+    "FL",
+    "FL",
+    "FL"
+   ],
+   "owl_solve_wall_s": 1.146,
+   "owl_solve_wall_s_repeats": [
+    1.208,
+    1.136,
+    1.112,
+    1.192,
+    1.146
+   ],
+   "owl_status": "solved",
+   "owl_breakpoints": "branch-and-bound (IRMAA)",
+   "owl_bequest_todays_usd": 196920.62,
+   "owl_end2031_tw_formula_usd": null,
+   "raw": {
+    "plan": "evidence/owl/plans/owl_ca_life__FL.raw.json",
+    "eval": "evidence/owl/evals/owl_ca_life__FL.raw.eval.json",
+    "legal": false,
+    "failed_requirements": [
+     {
+      "value_usd": "-5137.62",
+      "node": 55
+     },
+     {
+      "value_usd": "-5137.62",
+      "node": 80
+     },
+     {
+      "value_usd": "-5312.30",
+      "node": 142
+     },
+     {
+      "value_usd": "-5492.92",
+      "node": 213
+     },
+     {
+      "value_usd": "-2645.10",
+      "node": 263
+     },
+     {
+      "value_usd": "0.00",
+      "node": 286
+     },
+     {
+      "value_usd": "-5679.68",
+      "node": 292
+     },
+     {
+      "value_usd": "-2719.17",
+      "node": 343
+     },
+     {
+      "value_usd": "-0.01",
+      "node": 367
+     },
+     {
+      "value_usd": "-5872.79",
+      "node": 373
+     },
+     {
+      "value_usd": "-0.05",
+      "node": 424
+     }
+    ],
+    "terminal_wealth": "444697452577506612931664181/500000000000000000000",
+    "terminal_wealth_usd": 889394.91,
+    "gap_to_W_star_usd": 78254.69,
+    "gap_to_W_star_pct": 8.087,
+    "minus_stay_ca_optimum_usd": -7171.54,
+    "minus_greedy_rule_usd": 35711.24,
+    "minus_greedy_myopic_usd": 50439.5,
+    "repairs": [],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "FL",
+      "agi": "159561.90",
+      "fed_income_tax": "17264.29",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "-5137.62",
+      "spending_floor": "120000.00"
+     },
+     {
+      "year": 2027,
+      "state": "FL",
+      "agi": "159562.18",
+      "fed_income_tax": "16773.33",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "12553.61",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "FL",
+      "agi": "183863.24",
+      "fed_income_tax": "20348.48",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2573.04",
+      "deposit": "27445.58",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "FL",
+      "agi": "116253.18",
+      "fed_income_tax": "4304.03",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2645.16",
+      "deposit": "5075.29",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "FL",
+      "agi": "117002.96",
+      "fed_income_tax": "8698.05",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2719.20",
+      "deposit": "4164.65",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "FL",
+      "agi": "120284.25",
+      "fed_income_tax": "8710.45",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "5590.56",
+      "deposit": "4189.99",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "repaired": {
+    "plan": "evidence/owl/plans/owl_ca_life__FL.repaired.json",
+    "eval": "evidence/owl/evals/owl_ca_life__FL.repaired.eval.json",
+    "legal": true,
+    "failed_requirements": [],
+    "terminal_wealth": "108551770306616147707828633/122070312500000000000",
+    "terminal_wealth_usd": 889256.1,
+    "gap_to_W_star_usd": 78393.5,
+    "gap_to_W_star_pct": 8.101,
+    "minus_stay_ca_optimum_usd": -7310.35,
+    "minus_greedy_rule_usd": 35572.44,
+    "minus_greedy_myopic_usd": 50300.7,
+    "repairs": [
+     {
+      "year": 2026,
+      "repair": "R3",
+      "what": "wrothJill += shortfall",
+      "delta_usd": 5137.62
+     },
+     {
+      "year": 2029,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2645.1,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2030,
+      "repair": "R2",
+      "what": "wrothJill capped at balance",
+      "delta_usd": -6244.82
+     },
+     {
+      "year": 2030,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2719.17,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2030,
+      "repair": "R3",
+      "what": "wrothJack += shortfall",
+      "delta_usd": 1979.29
+     },
+     {
+      "year": 2031,
+      "repair": "R1",
+      "what": "HSA withdrawal lowered to our premium",
+      "owl_hsa": 5590.61,
+      "our_premium": 5590.56
+     }
+    ],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "FL",
+      "agi": "159561.90",
+      "fed_income_tax": "17264.29",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "0.00",
+      "spending_floor": "120000.00"
+     },
+     {
+      "year": 2027,
+      "state": "FL",
+      "agi": "159649.52",
+      "fed_income_tax": "16786.43",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "12627.85",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "FL",
+      "agi": "183954.81",
+      "fed_income_tax": "20363.43",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2573.04",
+      "deposit": "27522.21",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "FL",
+      "agi": "116322.66",
+      "fed_income_tax": "4304.03",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2645.16",
+      "deposit": "5171.26",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "FL",
+      "agi": "117103.84",
+      "fed_income_tax": "8698.05",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2719.20",
+      "deposit": "0.00",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "FL",
+      "agi": "120317.77",
+      "fed_income_tax": "8710.45",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "5590.56",
+      "deposit": "4223.46",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "owl_per_year": [
+    {
+     "year": 2026,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 5929.32,
+     "spending": 100000.0,
+     "magi": 161248.97,
+     "fed_tax": 17710.46,
+     "niit": 0.0,
+     "state_tax": 6536.99,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2027,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 3768.2,
+     "spending": 102800.0,
+     "magi": 161569.37,
+     "fed_tax": 17278.65,
+     "niit": 0.0,
+     "state_tax": 6329.93,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2028,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 16060.58,
+     "spending": 105678.4,
+     "magi": 186242.35,
+     "fed_tax": 20956.9,
+     "niit": 0.0,
+     "state_tax": 8219.34,
+     "medicare": 2573.06,
+     "ss": 0.0
+    },
+    {
+     "year": 2029,
+     "state": "CA",
+     "conv_jack": 62515.42,
+     "w_ira": [
+      0.0,
+      5722.48
+     ],
+     "w_roth": [
+      0.0,
+      29250.2
+     ],
+     "w_hsa": [
+      0.0,
+      2645.1
+     ],
+     "w_taxable": [
+      0.0,
+      83630.01
+     ],
+     "deposit_total": 0.0,
+     "spending": 108637.4,
+     "magi": 113846.4,
+     "fed_tax": 4395.36,
+     "niit": 0.0,
+     "state_tax": 1721.92,
+     "medicare": 2645.1,
+     "ss": 13817.22
+    },
+    {
+     "year": 2030,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      0.0,
+      105671.06
+     ],
+     "w_roth": [
+      0.0,
+      18879.95
+     ],
+     "w_hsa": [
+      0.0,
+      2719.17
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 111679.24,
+     "magi": 118131.69,
+     "fed_tax": 8931.78,
+     "niit": 0.0,
+     "state_tax": 1770.14,
+     "medicare": 2719.17,
+     "ss": 15495.38
+    },
+    {
+     "year": 2031,
+     "state": "CA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      6260.32,
+      74178.58
+     ],
+     "w_roth": [
+      18698.25,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      5590.61
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 114806.26,
+     "magi": 121439.37,
+     "fed_tax": 8950.87,
+     "niit": 0.0,
+     "state_tax": 1644.05,
+     "medicare": 5590.61,
+     "ss": 15929.25
+    }
+   ]
+  },
+  {
+   "id": "owl_fl6_pin__FL",
+   "owl_variant": "fl6_pin",
+   "what": "diagnostic: as owl_fl6__FL with Jack's 2030-31 conversions pinned at the $100k cap (Owl's own override)",
+   "path": [
+    "FL",
+    "FL",
+    "FL",
+    "FL",
+    "FL",
+    "FL"
+   ],
+   "owl_solve_wall_s": 0.088,
+   "owl_solve_wall_s_repeats": [
+    0.167,
+    0.106,
+    0.095,
+    0.09,
+    0.088
+   ],
+   "owl_status": "solved",
+   "owl_breakpoints": "branch-and-bound (IRMAA)",
+   "owl_bequest_todays_usd": 740882.49,
+   "owl_end2031_tw_formula_usd": 966060.15,
+   "raw": {
+    "plan": "evidence/owl/plans/owl_fl6_pin__FL.raw.json",
+    "eval": "evidence/owl/evals/owl_fl6_pin__FL.raw.eval.json",
+    "legal": false,
+    "failed_requirements": [
+     {
+      "value_usd": "-0.02",
+      "node": 184
+     },
+     {
+      "value_usd": "-2573.06",
+      "node": 185
+     },
+     {
+      "value_usd": "-2645.10",
+      "node": 263
+     },
+     {
+      "value_usd": "0.00",
+      "node": 284
+     },
+     {
+      "value_usd": "-2719.17",
+      "node": 343
+     },
+     {
+      "value_usd": "-931.73",
+      "node": 364
+     },
+     {
+      "value_usd": "0.00",
+      "node": 365
+     },
+     {
+      "value_usd": "-0.05",
+      "node": 424
+     }
+    ],
+    "terminal_wealth": "18881367402229519262103196676472851/19531250000000000000000000000",
+    "terminal_wealth_usd": 966726.01,
+    "gap_to_W_star_usd": 923.59,
+    "gap_to_W_star_pct": 0.095,
+    "minus_stay_ca_optimum_usd": 70159.56,
+    "minus_greedy_rule_usd": 113042.35,
+    "minus_greedy_myopic_usd": 127770.61,
+    "repairs": [],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "FL",
+      "agi": "228854.01",
+      "fed_income_tax": "32508.55",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "2364.26",
+      "spending_floor": "120000.00"
+     },
+     {
+      "year": 2027,
+      "state": "FL",
+      "agi": "235223.35",
+      "fed_income_tax": "33409.86",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "2510.26",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "FL",
+      "agi": "241400.20",
+      "fed_income_tax": "33768.82",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2573.04",
+      "deposit": "16559.43",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "FL",
+      "agi": "247963.76",
+      "fed_income_tax": "34765.85",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2645.16",
+      "deposit": "4729.17",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "FL",
+      "agi": "265126.02",
+      "fed_income_tax": "37977.26",
+      "niit": "128.91",
+      "state_tax": "0.00",
+      "medicare": "2719.20",
+      "deposit": "3999.64",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "FL",
+      "agi": "268061.34",
+      "fed_income_tax": "37641.16",
+      "niit": "135.90",
+      "state_tax": "0.00",
+      "medicare": "5590.56",
+      "deposit": "4202.22",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "repaired": {
+    "plan": "evidence/owl/plans/owl_fl6_pin__FL.repaired.json",
+    "eval": "evidence/owl/evals/owl_fl6_pin__FL.repaired.eval.json",
+    "legal": true,
+    "failed_requirements": [],
+    "terminal_wealth": "18879850913746291419048824176472851/19531250000000000000000000000",
+    "terminal_wealth_usd": 966648.37,
+    "gap_to_W_star_usd": 1001.23,
+    "gap_to_W_star_pct": 0.103,
+    "minus_stay_ca_optimum_usd": 70081.92,
+    "minus_greedy_rule_usd": 112964.7,
+    "minus_greedy_myopic_usd": 127692.96,
+    "repairs": [
+     {
+      "year": 2028,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2573.06,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2028,
+      "repair": "R1",
+      "what": "HSA withdrawal lowered to our premium",
+      "owl_hsa": 2573.06,
+      "our_premium": 2573.04
+     },
+     {
+      "year": 2029,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2645.1,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2030,
+      "repair": "R2",
+      "what": "wiraJill capped at balance",
+      "delta_usd": -0.0
+     },
+     {
+      "year": 2030,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2719.17,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2031,
+      "repair": "R2",
+      "what": "Jack IRA outflow capped at balance",
+      "delta_usd": -931.73
+     },
+     {
+      "year": 2031,
+      "repair": "R1",
+      "what": "HSA withdrawal lowered to our premium",
+      "owl_hsa": 5590.61,
+      "our_premium": 5590.56
+     }
+    ],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "FL",
+      "agi": "228854.01",
+      "fed_income_tax": "32508.55",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "2364.26",
+      "spending_floor": "120000.00"
+     },
+     {
+      "year": 2027,
+      "state": "FL",
+      "agi": "235223.35",
+      "fed_income_tax": "33409.86",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "0.00",
+      "deposit": "2510.26",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "FL",
+      "agi": "241400.20",
+      "fed_income_tax": "33768.82",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2573.04",
+      "deposit": "16559.41",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "FL",
+      "agi": "247963.76",
+      "fed_income_tax": "34765.85",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2645.16",
+      "deposit": "4729.17",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "FL",
+      "agi": "265126.02",
+      "fed_income_tax": "37977.26",
+      "niit": "128.91",
+      "state_tax": "0.00",
+      "medicare": "2719.20",
+      "deposit": "3999.64",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "FL",
+      "agi": "267129.60",
+      "fed_income_tax": "37436.17",
+      "niit": "135.90",
+      "state_tax": "0.00",
+      "medicare": "5590.56",
+      "deposit": "3475.42",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "owl_per_year": [
+    {
+     "year": 2026,
+     "state": "FL",
+     "conv_jack": 69292.11,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      22746.15
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 100000.0,
+     "magi": 230378.91,
+     "fed_tax": 32922.92,
+     "niit": 0.0,
+     "state_tax": 0.0,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2027,
+     "state": "FL",
+     "conv_jack": 75533.64,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      6465.65
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 102800.0,
+     "magi": 236829.53,
+     "fed_tax": 33842.43,
+     "niit": 0.0,
+     "state_tax": 0.0,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2028,
+     "state": "FL",
+     "conv_jack": 57575.83,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      2573.06
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 13501.08,
+     "spending": 105678.4,
+     "magi": 243460.73,
+     "fed_tax": 34308.79,
+     "niit": 0.0,
+     "state_tax": 0.0,
+     "medicare": 2573.06,
+     "ss": 0.0
+    },
+    {
+     "year": 2029,
+     "state": "FL",
+     "conv_jack": 100000.0,
+     "w_ira": [
+      0.0,
+      135948.97
+     ],
+     "w_roth": [
+      0.0,
+      11572.97
+     ],
+     "w_hsa": [
+      0.0,
+      2645.1
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 108637.4,
+     "magi": 248828.37,
+     "fed_tax": 35036.54,
+     "niit": 0.0,
+     "state_tax": 0.0,
+     "medicare": 2645.1,
+     "ss": 13817.22
+    },
+    {
+     "year": 2030,
+     "state": "FL",
+     "conv_jack": 100000.0,
+     "w_ira": [
+      112983.12,
+      39579.52
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      2719.17
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 111679.24,
+     "magi": 267131.11,
+     "fed_tax": 38508.45,
+     "niit": 205.1,
+     "state_tax": 0.0,
+     "medicare": 2719.17,
+     "ss": 15495.38
+    },
+    {
+     "year": 2031,
+     "state": "FL",
+     "conv_jack": 100000.0,
+     "w_ira": [
+      126945.19,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      5590.61
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 114806.26,
+     "magi": 270158.52,
+     "fed_tax": 38187.36,
+     "niit": 215.59,
+     "state_tax": 0.0,
+     "medicare": 5590.61,
+     "ss": 15929.25
+    }
+   ]
+  },
+  {
+   "id": "owl_sweep_AK__AK",
+   "owl_variant": "sweep/sw_AK",
+   "what": "Owl location sweep, tie-pick AK (Owl: same objective as FL; ours: 0.5% AK payroll tax on wages)",
+   "path": [
+    "AK",
+    "AK",
+    "AK",
+    "AK",
+    "AK",
+    "AK"
+   ],
+   "owl_solve_wall_s": 0.086,
+   "owl_solve_wall_s_repeats": [
+    0.086
+   ],
+   "owl_status": "solved",
+   "owl_breakpoints": "branch-and-bound (IRMAA)",
+   "owl_bequest_todays_usd": 738956.96,
+   "owl_end2031_tw_formula_usd": 963787.63,
+   "raw": {
+    "plan": "evidence/owl/plans/owl_sweep_AK__AK.raw.json",
+    "eval": "evidence/owl/evals/owl_sweep_AK__AK.raw.eval.json",
+    "legal": false,
+    "failed_requirements": [
+     {
+      "value_usd": "-0.02",
+      "node": 184
+     },
+     {
+      "value_usd": "-2573.06",
+      "node": 185
+     },
+     {
+      "value_usd": "-2645.10",
+      "node": 263
+     },
+     {
+      "value_usd": "0.00",
+      "node": 284
+     },
+     {
+      "value_usd": "-2719.17",
+      "node": 343
+     },
+     {
+      "value_usd": "-931.73",
+      "node": 364
+     },
+     {
+      "value_usd": "-0.01",
+      "node": 365
+     },
+     {
+      "value_usd": "-0.05",
+      "node": 424
+     }
+    ],
+    "terminal_wealth": "18629050911817449486192398331045351/19531250000000000000000000000",
+    "terminal_wealth_usd": 953807.41,
+    "gap_to_W_star_usd": 13842.19,
+    "gap_to_W_star_pct": 1.43,
+    "minus_stay_ca_optimum_usd": 57240.96,
+    "minus_greedy_rule_usd": 100123.74,
+    "minus_greedy_myopic_usd": 114852.0,
+    "repairs": [],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "AK",
+      "agi": "228854.01",
+      "fed_income_tax": "32508.55",
+      "niit": "0.00",
+      "state_tax": "542.00",
+      "medicare": "0.00",
+      "deposit": "1822.26",
+      "spending_floor": "120000.00"
+     },
+     {
+      "year": 2027,
+      "state": "AK",
+      "agi": "235214.14",
+      "fed_income_tax": "33408.48",
+      "niit": "0.00",
+      "state_tax": "542.00",
+      "medicare": "0.00",
+      "deposit": "1960.43",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "AK",
+      "agi": "241381.33",
+      "fed_income_tax": "33765.74",
+      "niit": "0.00",
+      "state_tax": "542.00",
+      "medicare": "2573.04",
+      "deposit": "16001.64",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "AK",
+      "agi": "249384.04",
+      "fed_income_tax": "35080.35",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2645.16",
+      "deposit": "4715.08",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "AK",
+      "agi": "252498.60",
+      "fed_income_tax": "35201.34",
+      "niit": "94.95",
+      "state_tax": "0.00",
+      "medicare": "2719.20",
+      "deposit": "94182.10",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "AK",
+      "agi": "281214.57",
+      "fed_income_tax": "40429.74",
+      "niit": "192.97",
+      "state_tax": "0.00",
+      "medicare": "5590.56",
+      "deposit": "114509.80",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "repaired": {
+    "plan": "evidence/owl/plans/owl_sweep_AK__AK.repaired.json",
+    "eval": "evidence/owl/evals/owl_sweep_AK__AK.repaired.eval.json",
+    "legal": true,
+    "failed_requirements": [],
+    "terminal_wealth": "18627534427003094299388025831045351/19531250000000000000000000000",
+    "terminal_wealth_usd": 953729.76,
+    "gap_to_W_star_usd": 13919.84,
+    "gap_to_W_star_pct": 1.439,
+    "minus_stay_ca_optimum_usd": 57163.31,
+    "minus_greedy_rule_usd": 100046.1,
+    "minus_greedy_myopic_usd": 114774.36,
+    "repairs": [
+     {
+      "year": 2028,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2573.06,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2028,
+      "repair": "R1",
+      "what": "HSA withdrawal lowered to our premium",
+      "owl_hsa": 2573.06,
+      "our_premium": 2573.04
+     },
+     {
+      "year": 2029,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2645.1,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2030,
+      "repair": "R2",
+      "what": "wiraJill capped at balance",
+      "delta_usd": -0.01
+     },
+     {
+      "year": 2030,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2719.17,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2031,
+      "repair": "R2",
+      "what": "Jack IRA outflow capped at balance",
+      "delta_usd": -931.73
+     },
+     {
+      "year": 2031,
+      "repair": "R1",
+      "what": "HSA withdrawal lowered to our premium",
+      "owl_hsa": 5590.61,
+      "our_premium": 5590.56
+     }
+    ],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "AK",
+      "agi": "228854.01",
+      "fed_income_tax": "32508.55",
+      "niit": "0.00",
+      "state_tax": "542.00",
+      "medicare": "0.00",
+      "deposit": "1822.26",
+      "spending_floor": "120000.00"
+     },
+     {
+      "year": 2027,
+      "state": "AK",
+      "agi": "235214.14",
+      "fed_income_tax": "33408.48",
+      "niit": "0.00",
+      "state_tax": "542.00",
+      "medicare": "0.00",
+      "deposit": "1960.43",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "AK",
+      "agi": "241381.33",
+      "fed_income_tax": "33765.74",
+      "niit": "0.00",
+      "state_tax": "542.00",
+      "medicare": "2573.04",
+      "deposit": "16001.62",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "AK",
+      "agi": "249384.04",
+      "fed_income_tax": "35080.35",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2645.16",
+      "deposit": "4715.08",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "AK",
+      "agi": "252498.59",
+      "fed_income_tax": "35201.34",
+      "niit": "94.95",
+      "state_tax": "0.00",
+      "medicare": "2719.20",
+      "deposit": "94182.10",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "AK",
+      "agi": "280282.84",
+      "fed_income_tax": "40224.76",
+      "niit": "192.97",
+      "state_tax": "0.00",
+      "medicare": "5590.56",
+      "deposit": "113783.00",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "owl_per_year": [
+    {
+     "year": 2026,
+     "state": "AK",
+     "conv_jack": 69292.11,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      22746.15
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 100000.0,
+     "magi": 230378.91,
+     "fed_tax": 32922.92,
+     "niit": 0.0,
+     "state_tax": 0.0,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2027,
+     "state": "AK",
+     "conv_jack": 75533.64,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      6465.65
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 102800.0,
+     "magi": 236829.53,
+     "fed_tax": 33842.43,
+     "niit": 0.0,
+     "state_tax": 0.0,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2028,
+     "state": "AK",
+     "conv_jack": 57575.83,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      2573.06
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 13501.08,
+     "spending": 105678.4,
+     "magi": 243460.73,
+     "fed_tax": 34308.79,
+     "niit": 0.0,
+     "state_tax": 0.0,
+     "medicare": 2573.06,
+     "ss": 0.0
+    },
+    {
+     "year": 2029,
+     "state": "AK",
+     "conv_jack": 100000.0,
+     "w_ira": [
+      0.0,
+      137398.25
+     ],
+     "w_roth": [
+      0.0,
+      10453.09
+     ],
+     "w_hsa": [
+      0.0,
+      2645.1
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 108637.4,
+     "magi": 250277.64,
+     "fed_tax": 35355.38,
+     "niit": 10.55,
+     "state_tax": 0.0,
+     "medicare": 2645.1,
+     "ss": 13817.22
+    },
+    {
+     "year": 2030,
+     "state": "AK",
+     "conv_jack": 0.0,
+     "w_ira": [
+      201907.66,
+      38057.78
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      2719.17
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 89633.18,
+     "spending": 111679.24,
+     "magi": 256985.37,
+     "fed_tax": 36217.72,
+     "niit": 265.45,
+     "state_tax": 0.0,
+     "medicare": 2719.17,
+     "ss": 15495.38
+    },
+    {
+     "year": 2031,
+     "state": "AK",
+     "conv_jack": 0.0,
+     "w_ira": [
+      238596.57,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      5590.61
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 107794.96,
+     "spending": 114806.26,
+     "magi": 287334.48,
+     "fed_tax": 41833.86,
+     "niit": 425.53,
+     "state_tax": 0.0,
+     "medicare": 5590.61,
+     "ss": 15929.25
+    }
+   ]
+  },
+  {
+   "id": "owl_sweep_WA__WA",
+   "owl_variant": "sweep/sw_WA",
+   "what": "Owl location sweep, tie-pick WA (Owl: same objective as FL; ours: WA capital-gains tax rules)",
+   "path": [
+    "WA",
+    "WA",
+    "WA",
+    "WA",
+    "WA",
+    "WA"
+   ],
+   "owl_solve_wall_s": 0.089,
+   "owl_solve_wall_s_repeats": [
+    0.089
+   ],
+   "owl_status": "solved",
+   "owl_breakpoints": "branch-and-bound (IRMAA)",
+   "owl_bequest_todays_usd": 738956.96,
+   "owl_end2031_tw_formula_usd": 963787.63,
+   "raw": {
+    "plan": "evidence/owl/plans/owl_sweep_WA__WA.raw.json",
+    "eval": "evidence/owl/evals/owl_sweep_WA__WA.raw.eval.json",
+    "legal": false,
+    "failed_requirements": [
+     {
+      "value_usd": "-132.63",
+      "node": 55
+     },
+     {
+      "value_usd": "-132.63",
+      "node": 80
+     },
+     {
+      "value_usd": "-96.94",
+      "node": 116
+     },
+     {
+      "value_usd": "-137.14",
+      "node": 142
+     },
+     {
+      "value_usd": "-96.94",
+      "node": 143
+     },
+     {
+      "value_usd": "-0.02",
+      "node": 184
+     },
+     {
+      "value_usd": "-2573.06",
+      "node": 185
+     },
+     {
+      "value_usd": "-141.80",
+      "node": 213
+     },
+     {
+      "value_usd": "-100.23",
+      "node": 214
+     },
+     {
+      "value_usd": "-2645.10",
+      "node": 263
+     },
+     {
+      "value_usd": "0.00",
+      "node": 284
+     },
+     {
+      "value_usd": "-146.62",
+      "node": 292
+     },
+     {
+      "value_usd": "-103.64",
+      "node": 293
+     },
+     {
+      "value_usd": "-2719.17",
+      "node": 343
+     },
+     {
+      "value_usd": "-931.73",
+      "node": 364
+     },
+     {
+      "value_usd": "-0.01",
+      "node": 365
+     },
+     {
+      "value_usd": "-151.61",
+      "node": 373
+     },
+     {
+      "value_usd": "-107.16",
+      "node": 374
+     },
+     {
+      "value_usd": "-0.05",
+      "node": 424
+     }
+    ],
+    "terminal_wealth": "18485705588141220606455279817612741/19531250000000000000000000000",
+    "terminal_wealth_usd": 946468.13,
+    "gap_to_W_star_usd": 21181.47,
+    "gap_to_W_star_pct": 2.189,
+    "minus_stay_ca_optimum_usd": 49901.68,
+    "minus_greedy_rule_usd": 92784.46,
+    "minus_greedy_myopic_usd": 107512.72,
+    "repairs": [],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "WA",
+      "agi": "228854.01",
+      "fed_income_tax": "32508.55",
+      "niit": "0.00",
+      "state_tax": "2496.89",
+      "medicare": "0.00",
+      "deposit": "-132.63",
+      "spending_floor": "120000.00"
+     },
+     {
+      "year": 2027,
+      "state": "WA",
+      "agi": "235180.91",
+      "fed_income_tax": "33403.49",
+      "niit": "0.00",
+      "state_tax": "2571.12",
+      "medicare": "0.00",
+      "deposit": "-96.94",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "WA",
+      "agi": "241311.99",
+      "fed_income_tax": "33754.42",
+      "niit": "0.00",
+      "state_tax": "2642.54",
+      "medicare": "2573.04",
+      "deposit": "13843.07",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "WA",
+      "agi": "249275.65",
+      "fed_income_tax": "35064.09",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2645.16",
+      "deposit": "4622.95",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "WA",
+      "agi": "252384.95",
+      "fed_income_tax": "35184.30",
+      "niit": "90.63",
+      "state_tax": "0.00",
+      "medicare": "2719.20",
+      "deposit": "94089.82",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "WA",
+      "agi": "281095.49",
+      "fed_income_tax": "40411.88",
+      "niit": "188.44",
+      "state_tax": "0.00",
+      "medicare": "5590.56",
+      "deposit": "114413.11",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "repaired": {
+    "plan": "evidence/owl/plans/owl_sweep_WA__WA.repaired.json",
+    "eval": "evidence/owl/evals/owl_sweep_WA__WA.repaired.eval.json",
+    "legal": true,
+    "failed_requirements": [],
+    "terminal_wealth": "3696773081020894927243943601681/3906250000000000000000000",
+    "terminal_wealth_usd": 946373.91,
+    "gap_to_W_star_usd": 21275.69,
+    "gap_to_W_star_pct": 2.199,
+    "minus_stay_ca_optimum_usd": 49807.46,
+    "minus_greedy_rule_usd": 92690.25,
+    "minus_greedy_myopic_usd": 107418.5,
+    "repairs": [
+     {
+      "year": 2026,
+      "repair": "R3",
+      "what": "wrothJill += shortfall",
+      "delta_usd": 132.63
+     },
+     {
+      "year": 2027,
+      "repair": "R3",
+      "what": "wrothJill += shortfall",
+      "delta_usd": 95.02
+     },
+     {
+      "year": 2028,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2573.06,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2028,
+      "repair": "R1",
+      "what": "HSA withdrawal lowered to our premium",
+      "owl_hsa": 2573.06,
+      "our_premium": 2573.04
+     },
+     {
+      "year": 2029,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2645.1,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2030,
+      "repair": "R2",
+      "what": "wiraJill capped at balance",
+      "delta_usd": -0.01
+     },
+     {
+      "year": 2030,
+      "repair": "R1",
+      "what": "Jill under age 65",
+      "shifted_to_spouse_usd": 2719.17,
+      "delta_usd": 0.0
+     },
+     {
+      "year": 2031,
+      "repair": "R2",
+      "what": "Jack IRA outflow capped at balance",
+      "delta_usd": -931.73
+     },
+     {
+      "year": 2031,
+      "repair": "R1",
+      "what": "HSA withdrawal lowered to our premium",
+      "owl_hsa": 5590.61,
+      "our_premium": 5590.56
+     }
+    ],
+    "per_year": [
+     {
+      "year": 2026,
+      "state": "WA",
+      "agi": "228854.01",
+      "fed_income_tax": "32508.55",
+      "niit": "0.00",
+      "state_tax": "2496.89",
+      "medicare": "0.00",
+      "deposit": "0.00",
+      "spending_floor": "120000.00"
+     },
+     {
+      "year": 2027,
+      "state": "WA",
+      "agi": "235183.16",
+      "fed_income_tax": "33403.83",
+      "niit": "0.00",
+      "state_tax": "2571.12",
+      "medicare": "0.00",
+      "deposit": "0.00",
+      "spending_floor": "102800.00"
+     },
+     {
+      "year": 2028,
+      "state": "WA",
+      "agi": "241315.97",
+      "fed_income_tax": "33755.07",
+      "niit": "0.00",
+      "state_tax": "2642.54",
+      "medicare": "2573.04",
+      "deposit": "13846.38",
+      "spending_floor": "105678.40"
+     },
+     {
+      "year": 2029,
+      "state": "WA",
+      "agi": "249279.82",
+      "fed_income_tax": "35064.71",
+      "niit": "0.00",
+      "state_tax": "0.00",
+      "medicare": "2645.16",
+      "deposit": "4626.49",
+      "spending_floor": "108637.40"
+     },
+     {
+      "year": 2030,
+      "state": "WA",
+      "agi": "252389.32",
+      "fed_income_tax": "35184.95",
+      "niit": "90.79",
+      "state_tax": "0.00",
+      "medicare": "2719.20",
+      "deposit": "94093.37",
+      "spending_floor": "111679.24"
+     },
+     {
+      "year": 2031,
+      "state": "WA",
+      "agi": "280168.34",
+      "fed_income_tax": "40207.58",
+      "niit": "188.62",
+      "state_tax": "0.00",
+      "medicare": "5590.56",
+      "deposit": "113690.04",
+      "spending_floor": "114806.26"
+     }
+    ]
+   },
+   "owl_per_year": [
+    {
+     "year": 2026,
+     "state": "WA",
+     "conv_jack": 69292.11,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      22746.15
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 100000.0,
+     "magi": 230378.91,
+     "fed_tax": 32922.92,
+     "niit": 0.0,
+     "state_tax": 0.0,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2027,
+     "state": "WA",
+     "conv_jack": 75533.64,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      6465.65
+     ],
+     "w_hsa": [
+      0.0,
+      0.0
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 102800.0,
+     "magi": 236829.53,
+     "fed_tax": 33842.43,
+     "niit": 0.0,
+     "state_tax": 0.0,
+     "medicare": 0.0,
+     "ss": 0.0
+    },
+    {
+     "year": 2028,
+     "state": "WA",
+     "conv_jack": 57575.83,
+     "w_ira": [
+      0.0,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      2573.06
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 13501.08,
+     "spending": 105678.4,
+     "magi": 243460.73,
+     "fed_tax": 34308.79,
+     "niit": 0.0,
+     "state_tax": 0.0,
+     "medicare": 2573.06,
+     "ss": 0.0
+    },
+    {
+     "year": 2029,
+     "state": "WA",
+     "conv_jack": 100000.0,
+     "w_ira": [
+      0.0,
+      137398.25
+     ],
+     "w_roth": [
+      0.0,
+      10453.09
+     ],
+     "w_hsa": [
+      0.0,
+      2645.1
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 0.0,
+     "spending": 108637.4,
+     "magi": 250277.64,
+     "fed_tax": 35355.38,
+     "niit": 10.55,
+     "state_tax": 0.0,
+     "medicare": 2645.1,
+     "ss": 13817.22
+    },
+    {
+     "year": 2030,
+     "state": "WA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      201907.66,
+      38057.78
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      2719.17
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 89633.18,
+     "spending": 111679.24,
+     "magi": 256985.37,
+     "fed_tax": 36217.72,
+     "niit": 265.45,
+     "state_tax": 0.0,
+     "medicare": 2719.17,
+     "ss": 15495.38
+    },
+    {
+     "year": 2031,
+     "state": "WA",
+     "conv_jack": 0.0,
+     "w_ira": [
+      238596.57,
+      0.0
+     ],
+     "w_roth": [
+      0.0,
+      0.0
+     ],
+     "w_hsa": [
+      0.0,
+      5590.61
+     ],
+     "w_taxable": [
+      0.0,
+      0.0
+     ],
+     "deposit_total": 107794.96,
+     "spending": 114806.26,
+     "magi": 287334.48,
+     "fed_tax": 41833.86,
+     "niit": 425.53,
+     "state_tax": 0.0,
+     "medicare": 5590.61,
+     "ss": 15929.25
+    }
+   ]
+  }
+ ],
+ "owl_location_sweep": {
+  "what": "free_1_move as an Owl user would run it: every one-move option solved by Owl (51 starting states on Jan 1 2026, and CA -> X on Jan 1 of 2027..2031), best by Owl's own objective",
+  "candidates": 301,
+  "solved": 301,
+  "wall_s_total": 47.73,
+  "solve_wall_s_sum": 21.03,
+  "owl_best_bequest_todays_usd": 738956.96,
+  "owl_best_ties": [
+   "sw_AK",
+   "sw_FL",
+   "sw_NH",
+   "sw_NV",
+   "sw_SD",
+   "sw_TN",
+   "sw_TX",
+   "sw_WA",
+   "sw_WY"
+  ],
+  "best_by_move_year": {
+   "start_2026": {
+    "owl_bequest_todays_usd": 738956.96,
+    "options": [
+     "sw_AK",
+     "sw_FL",
+     "sw_NH",
+     "sw_NV",
+     "sw_SD",
+     "sw_TN",
+     "sw_TX",
+     "sw_WA",
+     "sw_WY"
+    ]
+   },
+   "move_2027": {
+    "owl_bequest_todays_usd": 729773.39,
+    "options": [
+     "sw_CA_AK2027",
+     "sw_CA_FL2027",
+     "sw_CA_NH2027",
+     "sw_CA_NV2027",
+     "sw_CA_SD2027",
+     "sw_CA_TN2027",
+     "sw_CA_TX2027",
+     "sw_CA_WA2027",
+     "sw_CA_WY2027"
+    ]
+   },
+   "move_2028": {
+    "owl_bequest_todays_usd": 721292.73,
+    "options": [
+     "sw_CA_AK2028",
+     "sw_CA_FL2028",
+     "sw_CA_NH2028",
+     "sw_CA_NV2028",
+     "sw_CA_SD2028",
+     "sw_CA_TN2028",
+     "sw_CA_TX2028",
+     "sw_CA_WA2028",
+     "sw_CA_WY2028"
+    ]
+   },
+   "move_2029": {
+    "owl_bequest_todays_usd": 711945.13,
+    "options": [
+     "sw_CA_IA2029",
+     "sw_CA_MS2029"
+    ]
+   },
+   "move_2030": {
+    "owl_bequest_todays_usd": 705848.49,
+    "options": [
+     "sw_CA_IA2030",
+     "sw_CA_MS2030",
+     "sw_CA_AK2030",
+     "sw_CA_FL2030",
+     "sw_CA_NH2030",
+     "sw_CA_NV2030",
+     "sw_CA_SD2030",
+     "sw_CA_TN2030",
+     "sw_CA_TX2030",
+     "sw_CA_WA2030",
+     "sw_CA_WY2030"
+    ]
+   },
+   "move_2031": {
+    "owl_bequest_todays_usd": 689850.56,
+    "options": [
+     "sw_CA_AK2031",
+     "sw_CA_FL2031",
+     "sw_CA_IA2031",
+     "sw_CA_MS2031",
+     "sw_CA_NH2031",
+     "sw_CA_NV2031",
+     "sw_CA_SD2031",
+     "sw_CA_TN2031",
+     "sw_CA_TX2031",
+     "sw_CA_WA2031",
+     "sw_CA_WY2031"
+    ]
+   }
+  },
+  "stay_CA_bequest_todays_usd": 688119.59,
+  "sw_FL_decisions_equal_fl6": true,
+  "our_TW_of_owl_pick": {
+   "FL (= owl_fl6__FL)": 955693.29,
+   "AK": 953729.76,
+   "WA": 946373.91
+  }
+ },
+ "diagnostics": [
+  {
+   "id": "owl_fl6__FL.repaired.swap2030_31",
+   "base": "owl_fl6__FL",
+   "what": "our-model diagnostic: Owl's plan with 2030-31 IRA withdrawals turned into Roth conversions up to the cap and the year's deposit (what Owl's last-two-years rule forbids); taxes unchanged",
+   "plan": "evidence/owl/plans/owl_fl6__FL.repaired.swap2030_31.json",
+   "legal": true,
+   "terminal_wealth_usd": 966442.07,
+   "gain_vs_base_usd": 10748.78,
+   "gap_to_W_star_usd": 1207.53,
+   "swaps": [
+    {
+     "year": 2030,
+     "moved_from_wiraJack_to_conv_usd": 94206.78
+    },
+    {
+     "year": 2031,
+     "moved_from_wiraJack_to_conv_usd": 100000.0
+    }
+   ]
+  },
+  {
+   "id": "owl_ca6__CA.repaired.swap2030_31",
+   "base": "owl_ca6__CA",
+   "what": "our-model diagnostic: Owl's plan with 2030-31 IRA withdrawals turned into Roth conversions up to the cap and the year's deposit (what Owl's last-two-years rule forbids); taxes unchanged",
+   "plan": "evidence/owl/plans/owl_ca6__CA.repaired.swap2030_31.json",
+   "legal": true,
+   "terminal_wealth_usd": 895426.08,
+   "gain_vs_base_usd": 1368.9,
+   "gap_to_W_star_usd": 72223.52,
+   "swaps": [
+    {
+     "year": 2030,
+     "moved_from_wiraJack_to_conv_usd": 11564.86
+    },
+    {
+     "year": 2031,
+     "moved_from_wiraJack_to_conv_usd": 13142.46
+    }
+   ]
+  }
+ ]
+}

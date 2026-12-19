@@ -1,0 +1,53 @@
+{
+  "code": "KS",
+  "name": "Kansas",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 8240,
+    "personal_exemption_per_person": 9160,
+    "senior_exemption_per_person": 700,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0.052"], [46000, "0.0558"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+  "sources": [
+    {
+      "what": "KDOR 2026 Individual Income Tax booklet (IP26): MFJ standard deduction $8,240 ($8,940/$9,640 with one/two spouses 65+, i.e. +$700 each); MFJ exemption allowance $18,320; 2026 tax computation 5.2% to $46,000 MFJ, 5.58% above; Schedule S line A10 subtracts all Social Security in federal AGI; line A14 exempts only listed public pensions (KPERS, federal civil service, military, railroad, etc.)",
+      "url": "https://www.ksrevenue.gov/pdf/ip26.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "KDOR Notice 25-06: SB 269 contingent rate cut not triggered — no rate reduction for TY2026",
+      "url": "https://ksrevenue.gov/taxnotices/notice25-06.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "KDOR Notice 26-11: SB 269 (K.S.A. 79-32,110c) cut not triggered for TY2027 either",
+      "url": "https://www.ksrevenue.gov/taxnotices/notice26-11.pdf",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Retirement income exemption covers only KPERS, federal civil service/military, railroad and other listed public plans (K.S.A. 79-32,117(c)); private pensions, IRA withdrawals and Roth conversions are fully taxable — $0 assuming Jill's pension is private (if public: ~5.58% of the pension)",
+    "Age-65 standard deduction add-on ($700 per spouse on a joint return) is expressed as senior_exemption_per_person — exact",
+    "SB 269 revenue-triggered rate cuts toward 4% (K.S.A. 79-32,110c) did not trigger for 2026 or 2027 — $0",
+    "Food sales tax credit and homestead refunds are limited to low incomes — $0"
+  ]
+}

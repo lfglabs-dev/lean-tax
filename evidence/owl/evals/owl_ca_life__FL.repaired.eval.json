@@ -1,0 +1,349 @@
+{
+ "years": [
+  {
+   "year": 2026,
+   "state_tax_paid": "0.00",
+   "state_tax_owed": "0.00",
+   "state_tax_ok": true,
+   "state": "FL",
+   "spending_ok": true,
+   "spending_floor": "120000.00",
+   "spending": "120000.00"
+  },
+  {
+   "year": 2027,
+   "state_tax_paid": "0.00",
+   "state_tax_owed": "0.00",
+   "state_tax_ok": true,
+   "state": "FL",
+   "spending_ok": true,
+   "spending_floor": "102800.00",
+   "spending": "102800.00"
+  },
+  {
+   "year": 2028,
+   "state_tax_paid": "0.00",
+   "state_tax_owed": "0.00",
+   "state_tax_ok": true,
+   "state": "FL",
+   "spending_ok": true,
+   "spending_floor": "105678.40",
+   "spending": "105678.40"
+  },
+  {
+   "year": 2029,
+   "state_tax_paid": "0.00",
+   "state_tax_owed": "0.00",
+   "state_tax_ok": true,
+   "state": "FL",
+   "spending_ok": true,
+   "spending_floor": "108637.40",
+   "spending": "108637.40"
+  },
+  {
+   "year": 2030,
+   "state_tax_paid": "0.00",
+   "state_tax_owed": "0.00",
+   "state_tax_ok": true,
+   "state": "FL",
+   "spending_ok": true,
+   "spending_floor": "111679.24",
+   "spending": "111679.24"
+  },
+  {
+   "year": 2031,
+   "state_tax_paid": "0.00",
+   "state_tax_owed": "0.00",
+   "state_tax_ok": true,
+   "state": "FL",
+   "spending_ok": true,
+   "spending_floor": "114806.26",
+   "spending": "114806.26"
+  }
+ ],
+ "terminal_wealth_usd": "889256.10",
+ "terminal_wealth": "108551770306616147707828633/122070312500000000000",
+ "shape_ok": true,
+ "negative_amounts": [],
+ "moves": 1,
+ "max_moves": 1,
+ "legal": true,
+ "labels": [
+  [
+   "2026.dividends",
+   20,
+   "2561.90"
+  ],
+  [
+   "2026.ltcg",
+   21,
+   "0.00"
+  ],
+  [
+   "2026.taxable_ss",
+   22,
+   "0.00"
+  ],
+  [
+   "2026.agi",
+   23,
+   "159561.90"
+  ],
+  [
+   "2026.fed_taxable_income",
+   25,
+   "127361.90"
+  ],
+  [
+   "2026.fed_income_tax",
+   46,
+   "17264.29"
+  ],
+  [
+   "2026.niit",
+   50,
+   "0.00"
+  ],
+  [
+   "2026.medicare",
+   51,
+   "0.00"
+  ],
+  [
+   "2026.deposit",
+   55,
+   "0.00"
+  ],
+  [
+   "2027.dividends",
+   81,
+   "2649.52"
+  ],
+  [
+   "2027.ltcg",
+   82,
+   "0.00"
+  ],
+  [
+   "2027.taxable_ss",
+   83,
+   "0.00"
+  ],
+  [
+   "2027.agi",
+   84,
+   "159649.52"
+  ],
+  [
+   "2027.fed_taxable_income",
+   86,
+   "126549.52"
+  ],
+  [
+   "2027.fed_income_tax",
+   107,
+   "16786.43"
+  ],
+  [
+   "2027.niit",
+   111,
+   "0.00"
+  ],
+  [
+   "2027.medicare",
+   112,
+   "0.00"
+  ],
+  [
+   "2027.deposit",
+   116,
+   "12627.85"
+  ],
+  [
+   "2028.dividends",
+   144,
+   "2954.81"
+  ],
+  [
+   "2028.ltcg",
+   145,
+   "0.00"
+  ],
+  [
+   "2028.taxable_ss",
+   146,
+   "0.00"
+  ],
+  [
+   "2028.agi",
+   147,
+   "183954.81"
+  ],
+  [
+   "2028.fed_taxable_income",
+   152,
+   "144292.10"
+  ],
+  [
+   "2028.fed_income_tax",
+   173,
+   "20363.43"
+  ],
+  [
+   "2028.niit",
+   177,
+   "0.00"
+  ],
+  [
+   "2028.medicare",
+   183,
+   "2573.04"
+  ],
+  [
+   "2028.deposit",
+   186,
+   "27522.21"
+  ],
+  [
+   "2029.dividends",
+   216,
+   "2102.00"
+  ],
+  [
+   "2029.ltcg",
+   217,
+   "37170.44"
+  ],
+  [
+   "2029.taxable_ss",
+   227,
+   "12812.32"
+  ],
+  [
+   "2029.agi",
+   228,
+   "116322.66"
+  ],
+  [
+   "2029.fed_taxable_income",
+   230,
+   "79622.66"
+  ],
+  [
+   "2029.fed_income_tax",
+   251,
+   "4304.03"
+  ],
+  [
+   "2029.niit",
+   255,
+   "0.00"
+  ],
+  [
+   "2029.medicare",
+   261,
+   "2645.16"
+  ],
+  [
+   "2029.deposit",
+   264,
+   "5171.26"
+  ],
+  [
+   "2030.dividends",
+   296,
+   "2261.72"
+  ],
+  [
+   "2030.ltcg",
+   297,
+   "0.00"
+  ],
+  [
+   "2030.taxable_ss",
+   307,
+   "13171.06"
+  ],
+  [
+   "2030.agi",
+   308,
+   "117103.84"
+  ],
+  [
+   "2030.fed_taxable_income",
+   310,
+   "79353.84"
+  ],
+  [
+   "2030.fed_income_tax",
+   331,
+   "8698.05"
+  ],
+  [
+   "2030.niit",
+   335,
+   "0.00"
+  ],
+  [
+   "2030.medicare",
+   341,
+   "2719.20"
+  ],
+  [
+   "2030.deposit",
+   344,
+   "0.00"
+  ],
+  [
+   "2031.dividends",
+   378,
+   "2338.98"
+  ],
+  [
+   "2031.ltcg",
+   379,
+   "0.00"
+  ],
+  [
+   "2031.taxable_ss",
+   389,
+   "13539.89"
+  ],
+  [
+   "2031.agi",
+   390,
+   "120317.77"
+  ],
+  [
+   "2031.fed_taxable_income",
+   392,
+   "79667.77"
+  ],
+  [
+   "2031.fed_income_tax",
+   413,
+   "8710.45"
+  ],
+  [
+   "2031.niit",
+   417,
+   "0.00"
+  ],
+  [
+   "2031.medicare",
+   423,
+   "5590.56"
+  ],
+  [
+   "2031.deposit",
+   425,
+   "4223.46"
+  ],
+  [
+   "terminal_wealth",
+   429,
+   "889256.10"
+  ]
+ ],
+ "failed_requirements": []
+}

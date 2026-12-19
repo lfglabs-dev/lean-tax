@@ -1,0 +1,87 @@
+{
+  "code": "MS",
+  "name": "Mississippi",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["roth_conversions"],
+        "min_age": 0,
+        "cap_per_person": null,
+        "agi_limit": null,
+        "note": "Miss. Code 27-7-15(4)(ff) (HB 1673, 2010, Ch. 430): amounts converted under the IRC from a traditional IRA to a Roth IRA are excluded from gross income for 2010 and later years, at any age."
+      },
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+        "min_age": 59.5,
+        "cap_per_person": null,
+        "agi_limit": null,
+        "note": "Miss. Code 27-7-15(4)(k)-(l); Form 80-100 instructions: Social Security and retirement income from federal, state and private retirement systems (pensions, 401(k), IRAs) are exempt in total; only early distributions subject to the federal 10% additional tax are taxable, so both spouses (59 1/2+ in 2026) qualify. No cap, no income limit. Listed second and including roth_conversions so that, with the stacked-entry rule, it excludes only pension/IRA income left after the first (conversion) entry."
+      }
+    ],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 4600,
+    "personal_exemption_per_person": 6000,
+    "senior_exemption_per_person": 1500,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0"], [10000, "0.04"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+  "by_year": {
+    "2027": {
+      "brackets_mfj": [[0, "0"], [10000, "0.0375"]]
+    },
+    "2028": {
+      "brackets_mfj": [[0, "0"], [10000, "0.035"]]
+    },
+    "2029": {
+      "brackets_mfj": [[0, "0"], [10000, "0.0325"]]
+    },
+    "2030": {
+      "brackets_mfj": [[0, "0"], [10000, "0.03"]]
+    }
+  },
+  "sources": [
+    {
+      "what": "HB 1 (2025 Reg. Sess., Build Up Mississippi Act) amending Miss. Code 27-7-5: no tax on the first $10,000 of taxable income; 4% on taxable income over $10,000 for calendar year 2026; 3.75% 2027, 3.5% 2028, 3.25% 2029, 3% 2030+, then trigger-based cuts",
+      "url": "https://billstatus.ls.state.ms.us/documents/2025/pdf/HB/0001-0099/HB0001SG.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Form 80-100 resident instructions (2024, latest posted; amounts are statutory and unchanged): MFJ exemption $12,000 and standard deduction $4,600; +$1,500 exemption for taxpayer or spouse 65+; retirement income and Social Security exempt in total, early distributions taxable; HSA deduction allowed; per-spouse columns on joint/combined returns; no special capital-gain rate",
+      "url": "https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80100241.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "HB 1673 (2010), Ch. 430, enacted: new Miss. Code 27-7-15(4)(ff) excluding Traditional-to-Roth IRA conversions from gross income",
+      "url": "https://billstatus.ls.state.ms.us/documents/2010/html/HB/1600-1699/HB1673SG.htm",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "HB 1 (2025 Reg. Sess.) amending Miss. Code 27-7-5(1): rate on taxable income over $10,000 is 4% for 2026, 3.75% for 2027, 3.5% for 2028, 3.25% for 2029 and 3% for 2030 (fixed schedule; only cuts after 2030 are revenue-triggered) -> by_year",
+      "url": "https://billstatus.ls.state.ms.us/documents/2025/pdf/HB/0001-0099/HB0001SG.pdf",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Revenue-triggered rate cuts after 2030 under HB 1 (2025): outside the 2026-2031 horizon or contingent - $0 here.",
+    "Married 'joint or combined' returns compute tax per spouse column when both columns are positive (Form 80-100 Tax Computation Schedule), giving each spouse a $10,000 zero bracket; model applies one $10,000 zero bracket - overstates tax by up to $400/yr when both spouses have taxable income (e.g., joint brokerage dividends/gains)",
+    "Pension exclusion requires the plan's retirement conditions to be met; Jill's pension (2031, age 65) qualifies - $0",
+    "Interest on U.S./Mississippi obligations exempt; gains on Mississippi-company stock held > 1 yr exempt - $0 for this portfolio"
+  ]
+}

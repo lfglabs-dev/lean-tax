@@ -1,0 +1,49 @@
+{
+  "code": "WV",
+  "name": "West Virginia",
+  "year": 2026,
+  "has_income_tax": true,
+
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+
+  "deductions": {
+    "standard_deduction_mfj": 0,
+    "personal_exemption_per_person": 2000,
+    "senior_exemption_per_person": 8000,
+    "senior_age": 65
+  },
+
+  "brackets_mfj": [[0, "0.0211"], [10000, "0.0281"], [25000, "0.0316"], [40000, "0.0422"], [60000, "0.0458"]],
+
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+
+  "separate_ltcg_tax": null,
+
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+
+  "sources": [
+    {"what": "Enrolled Com. Sub. for S.B. 392 (2026 R.S.), new W. Va. Code 11-21-4j: 2026 rates 2.11%/2.81%/3.16%/4.22%/4.58% at $0/$10k/$25k/$40k/$60k (same table for single and joint), for taxable years beginning on/after Jan 1, 2026", "url": "https://www.wvlegislature.gov/Bill_Text_HTML/2026_SESSIONS/RS/bills/sb392%20sub1%20enr.pdf", "accessed": "2026-12-17"},
+    {"what": "W. Va. Code 11-21-12(c): (8)(E) 100% of taxable Social Security subtracted for taxable years beginning on/after Jan 1, 2026 (all AGI levels, with (8)(A)); (9) $8,000 modification for each person 65+ from any income, reduced by that person's SS/public-pension/US-interest modifications; (5) $2,000 cap for WV PERS/TRS/federal pensions; (6)-(7) police/fire and military retirement fully exempt", "url": "https://code.wvlegislature.gov/11-21-12/", "accessed": "2026-12-17"},
+    {"what": "2025 IT-140 forms and instructions: personal exemption $2,000 per exemption; Schedule M line 47 senior modification (not to exceed $8,000 less lines 29-34)", "url": "https://tax.wv.gov/Documents/PIT/2025/it140.PersonalIncomeTaxFormsAndInstructions.2025.pdf", "accessed": "2026-12-17"},
+    {"what": "Cross-check: Tax Foundation 2026 table (shows pre-SB 392 rates 2.22%-4.82%, $2,000 exemption per person)", "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/", "accessed": "2026-12-17"}
+  ],
+  "unmodeled": [
+    "Senior $8,000 modification is per person, limited to that person's income and reduced by that person's own Social Security and public-pension subtractions: Jill (65 in 2031, ~$12k taxable SS) gets $0 in 2031 while the model gives $8,000 - overstates relief by ~$366 in 2031 only; Jack (65 from 2028, SS not before 2033) gets the full $8,000",
+    "Pension exclusions: first $2,000 of WV PERS/Teachers/federal-civil-service benefits per person, WV police/fire and military retirement fully exempt; private pensions, IRA distributions and Roth conversions fully taxable - $0 unless Jill's pension is such a plan (max ~$92/yr)",
+    "Contingent future cuts: W. Va. Code 11-21-4h (as amended by SB 392) allows further reductions of up to 10% of rates per step for 2027+ if general-revenue triggers are met - not current law for any year; up to ~$600/yr at $150k taxable income if triggered",
+    "Low-income exclusion, family tax credit and homestead/senior property-tax credits are income-limited well below this household's income - $0"
+  ]
+}

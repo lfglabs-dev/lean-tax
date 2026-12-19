@@ -1,0 +1,54 @@
+{
+  "code": "OH",
+  "name": "Ohio",
+  "year": 2026,
+  "has_income_tax": true,
+
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+
+  "deductions": {
+    "standard_deduction_mfj": 0,
+    "personal_exemption_per_person": 1900,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+
+  "brackets_mfj": [[0, "0"], [13977.27, "0.0275"]],
+
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 50,
+    "senior_age": 65,
+    "phaseout": {"agi_threshold": 103800, "reduction_per_dollar": "1"}
+  },
+
+  "separate_ltcg_tax": null,
+
+  "indexing": {"brackets": true, "deductions": true, "credits": false},
+
+  "sources": [
+    {"what": "2026 Ohio IT 1040/SD 100 instruction booklet (DRAFT, Ohio Dept. of Taxation): 2026 nonbusiness rate schedule p.22 (0% to $26,050; over $26,050: $332.00 + 2.75% of excess), MAGI-tiered exemptions p.20 ($2,400 / $2,150 / $1,900 for $80,001-$499,999 / $0 at $500,000+), Schedule of Credits pp.34-35 (senior citizen credit $50 per return if 65+ and MAGI less exemptions < $100,000; retirement income credit max $200; joint filing credit 5% for MAGI less exemptions $75,001-$499,999, max $650; exemption credit $20 if < $30,000); Social Security deducted on Schedule of Adjustments line 19", "url": "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf", "accessed": "2026-12-17"},
+    {"what": "EY tax alert on Ohio HB 96 (136th GA): flat 2.75% on income over $26,050 from TY2026; exemption inflation indexing not applied for 2025 and 2026 (secondary, cross-check)", "url": "https://taxnews.ey.com/news/2025-1744-ohio-legislation-lowers-top-personal-tax-rate-retroactive-to-january-1-2025-implements-flat-tax-in-2026", "accessed": "2026-12-17"},
+    {"what": "Tax Foundation, State Individual Income Tax Rates and Brackets 2026 (cross-check only): OH 2.75% > $26,050, exemption tiers", "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/", "accessed": "2026-12-17"}
+  ],
+
+  "unmodeled": [
+    "Rate schedule has a $332 notch: tax is $0 up to $26,050 then $332 + 2.75% of the excess. Encoded by starting the 2.75% bracket at $13,977.27 (= 26,050 - 332/0.0275), so tax is exact for Ohio taxable income above $26,050. It overstates tax by up to $332 when taxable income is $13,977-$26,050 (statutory tax $0). Impact: $0 in any year with Ohio taxable income above $26,050.",
+    "Personal exemption is tiered by Ohio MAGI ($2,400 at or below $40k, $2,150 at or below $80k, $1,900 up to $499,999, $0 at $500k+). The file uses $1,900. Impact: about $14-$28/yr if Ohio MAGI is $80k or less; +$105/yr if MAGI is $500k+.",
+    "Senior citizen credit is $50 per return, not per person, and its test is Ohio MAGI (which excludes Social Security) less exemptions below $100,000. Encoded as $50 per person 65+ with a near-cliff at federal AGI $103,800 (= $100,000 + 2 x $1,900). Impact: $50 too high in 2031 (both 65+), and $50 may be wrongly denied when taxable SS lifts federal AGI over the threshold.",
+    "Retirement income credit is up to $200 per return ($200 if retirement income exceeds $8,000), and only if Ohio MAGI less exemptions is below $100,000. IRA and pension income qualify; Roth conversions likely do not ('received on account of retirement'). Impact: $0-$200/yr.",
+    "Joint filing credit is 5% of tax (10-20% at MAGI less exemptions of $75k or less), capped at $650. Each spouse needs at least $500 of qualifying income (wages, pension, IRA distributions; not dividends, gains or SS). Impact: about $150-$400/yr when both spouses have such income.",
+    "School district income tax (district-specific, about 0.5%-2%, levied on either Ohio taxable income or earned income only) is not modeled. Impact: $0 to about $3,000/yr depending on residence.",
+    "Municipal income tax (typically 1%-2.5% of wages where the taxpayer lives or works; retirement income generally exempt) is not modeled. Impact: about $1,800-$4,600/yr in the 2026-2028 wage years, about $0 after.",
+    "Indexing of the $26,050 threshold and of the exemptions was suspended for 2025-2026 (HB 96). The flags assume indexing resumes in 2027, which is uncertain. Impact: under $50/yr.",
+    "Lump-sum retirement and lump-sum distribution credits, the business income deduction, and the new 2026 deductions for capital gains from selling a business interest do not apply to this household. Impact: $0."
+  ]
+}

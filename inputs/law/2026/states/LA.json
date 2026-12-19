@@ -1,0 +1,76 @@
+{
+  "code": "LA",
+  "name": "Louisiana",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+        "min_age": 65,
+        "cap_per_person": 12324,
+        "agi_limit": null,
+        "note": "R.S. 47:44.1(A), Schedule E code 06E: each spouse 65+ may exempt up to $12,324 (2026, RIB 26-019; CPI-indexed from $12,000) of annual retirement income he or she personally received (LAC 61:I.1311); 'annual retirement income' = distributions from a pension, annuity or IRA reported on Form 1040 lines 4b/5b, which includes Roth conversions; no income limit."
+      }
+    ],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 25676,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0.03"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": false, "deductions": true, "credits": false},
+  "sources": [
+    {
+      "what": "LDR Revenue Information Bulletin 26-019 (Sept 28, 2026): 2026 standard deduction $25,676 MFJ ($12,838 single) and retirement income exemption $12,324, each = 2025 amount x 2.7% CPI-U",
+      "url": "https://dam.ldr.la.gov/lawspolicies/RIB%2026-019.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "R.S. 47:294: standard deduction $12,500 single / 200% for MFJ (2025), CPI-U adjusted annually from 2026",
+      "url": "https://www.legis.la.gov/legis/law.aspx?d=101761",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "R.S. 47:44.1: retirement income exemption for individuals 65+, 'pension and annuity income included in tax table income', CPI-indexed from 2026",
+      "url": "https://www.legis.la.gov/Legis/LawPrint.aspx?d=102133",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "LAC 61:I.1311: only the individual who received the retirement income (plan participant / annuitant / IRA distributee) may claim the exemption; IRA income included",
+      "url": "https://dam.ldr.la.gov/lawspolicies/LAC61_I_1311.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 IT-540 instructions: flat 3% rate (Act 11, 2024 3rd Ex. Sess.); $1,000 extra exemptions for 65+/blind repealed; code 06E worksheet (per spouse, Form 1040 lines 4b and 5b); Social Security exempt (07E); federal tax deduction repealed",
+      "url": "https://dam.ldr.la.gov/taxforms/IT540i-WEB-2025-Revised-7-26.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "LDR RIB 26-005: 2026 withholding used a provisional $25,750 MFJ deduction pending January 2026 CPI-U data (superseded by RIB 26-019)",
+      "url": "https://dam.ldr.la.gov/lawspolicies/RIB%2026-005-Updated%20Withholding%20Tables.pdf",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Roth conversions: LDR has no conversion-specific guidance; included because 06E counts all Form 1040 line 4b IRA distributions. If LDR excluded conversions, Jack's 2028-2031 conversions would lose up to $12,324 x 3% = ~$370/yr",
+    "Retirement benefits from Louisiana state/teacher/other listed public systems and federal retirement systems (codes 02E-05E) are fully exempt; if Jill's pension is from such a system it is fully exempt instead of sharing the $12,324 cap - small pension, ~$0-$300/yr",
+    "No local income taxes in Louisiana; nonrefundable credits (education, donations) not applicable - $0",
+    "The $12,324 retirement exemption is CPI-indexed each year (R.S. 47:44.1): modeled, since the model indexes exclusion caps with the 'deductions' flag (true here, like the standard deduction)."
+  ]
+}

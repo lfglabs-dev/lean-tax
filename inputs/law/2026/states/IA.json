@@ -1,0 +1,72 @@
+{
+  "code": "IA",
+  "name": "Iowa",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+        "min_age": 55,
+        "cap_per_person": null,
+        "agi_limit": null,
+        "note": "Iowa Code 422.7 / IAC 701-302.47 and IDR retirement income guidance (TY2023+): all retirement income of a person aged 55+ on Dec 31 (or disabled) is excluded, no cap: pensions, qualified annuities, traditional IRA distributions, 401(k) and 'Roth conversion income'. Income of a spouse under 55 is not eligible."
+      }
+    ],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": "federal",
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0.038"]],
+  "credits": {
+    "personal_credit_per_person": 40,
+    "senior_credit_per_person": 20,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": false, "deductions": true, "credits": false},
+  "sources": [
+    {
+      "what": "IDR press release (Oct 21, 2025): TY2026 flat rate 3.8% on all taxable income (SF 2442, 2024)",
+      "url": "https://revenue.iowa.gov/press-release/2025-10-21/idr-announces-2026-individual-income-tax-and-interest-rates",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "IDR OBBBA guidance: starting point is federal taxable income; rolling conformity incl. enhanced senior deduction, tips, overtime, car-loan interest; applies to 2026 returns",
+      "url": "https://revenue.iowa.gov/taxes/tax-guidance/withholding-tax/impact-one-big-beautiful-bill-act-employee-withholding",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "IDR retirement income tax guidance: 55+ on Dec 31 exclusion covers pensions, IRAs, 401(k), Roth conversion income; spouse-by-spouse eligibility",
+      "url": "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/retirement-income-tax-guidance",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "IA 1040 expanded instructions (2025, latest published), exemption credits: $40 per personal credit, $20 per 65+/blind credit",
+      "url": "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/exemption-credits",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "IA 1040 expanded instructions (2025), What's New: flat 3.8%; federal enhanced senior deduction on line 1f already in federal taxable income (added back only for low-income exemption/alternate tax tests)",
+      "url": "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/whats-new",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Federal enhanced senior deduction (OBBBA s.70103: $6,000 per person 65+, reduced 6% of MAGI over $150,000, TY2025-2028) is inside federal taxable income, Iowa's starting point; 'federal' standard deduction here excludes it — $0 in 2026 (both under 65), up to ~$228 in 2028 for Jack",
+    "School district income surtax (local percentage of Iowa tax, set by district) — roughly $0-$300/yr",
+    "Iowa capital gain deduction applies only to qualifying real property/business interests, not marketable securities — $0",
+    "2026 IA 1040 not yet published; credit amounts from 2025 instructions (statutory, Iowa Code 422.12) — $0 expected",
+    "Low-income exemption / alternate tax for 65+ (income thresholds far below this household) — $0"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "code": "PA",
+  "name": "Pennsylvania",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": true,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension"],
+        "min_age": 0,
+        "cap_per_person": null,
+        "agi_limit": null,
+        "note": "PA PIT Guide, Gross Compensation: payments commonly recognized as old age or retirement benefits, paid after retirement from service under an eligible plan, are not taxable. No age test once retired from service."
+      },
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+        "min_age": 59.5,
+        "cap_per_person": null,
+        "agi_limit": null,
+        "note": "PIT Bulletin 2008-01 s.8: IRA distributions after age 59 1/2 are excluded from compensation. Section 11(2): a conversion to a Roth IRA is treated as a distribution. REV-636: amounts converted from a traditional IRA to a Roth IRA are generally not subject to PA PIT. Lists 'pension' too only so that, under the stacked-entry rule, it sees IRA/conversion income not already excluded by the first entry (pensions are fully excluded there)."
+      }
+    ],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 0,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0.0307"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "wage_payroll_tax": {"rate": "0.0007", "wage_cap_per_person": null},
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+  "sources": [
+    {
+      "what": "PA Department of Revenue, Personal Income Tax page: 'levied at the rate of 3.07 percent against taxable income'",
+      "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "PA PIT Guide, Brief Overview: eight classes of taxable income (compensation, interest, dividends, net business profits, net gains from property, rents/royalties, estates/trusts, gambling)",
+      "url": "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/brief-overview-and-filing-requirements",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "PA PIT Guide, Gross Compensation: contributions to an IRC 401 plan are not excludable (elective deferrals taxable); employee contributions to any retirement plan always taxable; retirement benefits after retirement not taxable; IRA distributions after 59 1/2 without penalty not compensation",
+      "url": "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/gross-compensation",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "PA PIT Guide, Deductions and Credits: no standard deduction or personal exemption; HSA contributions deductible following federal rules (Schedule O)",
+      "url": "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/deductions-and-credits",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "PA Personal Income Tax Bulletin 2008-01 (IRAs): s.8 distributions after age 59 1/2 excluded; s.11(2) a conversion to a Roth IRA is treated as a distribution",
+      "url": "https://www.revenue.pa.gov/TaxLawPoliciesBulletinsNotices/TaxBulletins/PIT/Documents/pit_bulletin_2008-01.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "PA REV-636 (IRAs and PA PIT): transfers from a traditional IRA to a Roth IRA by conversion are generally not subject to PA PIT; amounts not put into the Roth (e.g. withholding) are taxable",
+      "url": "https://www.revenue.pa.gov/FormsandPublications/FormsforIndividuals/PIT/Documents/rev-636.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "PA PIT Guide, Tax Forgiveness: married couple, eligibility income up to $13,000 = 100% forgiveness, 10% steps to $15,250; retirement benefits excluded from eligibility income",
+      "url": "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/tax-forgiveness",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Tax Foundation, State Individual Income Tax Rates and Brackets 2026 (cross-check only): PA 3.07% flat",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "PA UC Yearly Tax Highlights: employee unemployment-compensation withholding 0.07% of all gross wages, no cap (2026 and 2027)",
+      "url": "https://www.pa.gov/agencies/dli/resources/for-employers-and-educators/how-to-file/uc-tax/yearly-tax-highlights",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Base mapping: PA does not start from federal AGI; it taxes eight income classes at a flat 3.07% with no standard deduction or exemptions.",
+    "Base mapping, wages: start = federal AGI, then add back 401(k) elective deferrals (PA compensation includes them).",
+    "Base mapping, HSA: HSA contributions are deductible for PA (Schedule O / payroll exclusion), so there is no add-back.",
+    "Base mapping, exclusions: Social Security is excluded. Pension benefits after retirement from service are excluded. IRA distributions and Roth conversions are excluded at age 59 1/2+; both spouses are 59 1/2+ throughout 2026-2031.",
+    "Base mapping, investment income: dividends (qualified or not) and long-term gains are fully taxed in the dividend and net-gains classes. Impact of the mapping: $0 for this household's income types.",
+    "Local Earned Income Tax on wages (usually about 1%-2%; Philadelphia resident wage tax about 3.74%), the $52/person Local Services Tax, and some school-district taxes on unearned income are not modeled. Impact: about $1,850-$3,700/yr on $185k of wages in 2026-2028 (about $6,900 in Philadelphia); about $0 after wages stop, outside unearned-income districts.",
+    "Tax forgiveness (Schedule SP): a married couple with eligibility income up to $13,000 is fully forgiven, with 10% steps to $15,250. Eligibility income counts nontaxable income except retirement benefits. Impact: at most about $468/yr, only in a year with almost no dividends, gains or other non-retirement income.",
+    "Class rules: losses cannot be netted across classes and capital losses cannot be carried forward. Impact: $0, since the model has only gains.",
+    "Roth conversions before age 59 1/2: Bulletin 2008-01 treats them as distributions under cost recovery, while REV-636 says they are generally not taxable. Impact: $0, since both spouses are 59 1/2+."
+  ]
+}

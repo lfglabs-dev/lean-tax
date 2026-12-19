@@ -1,0 +1,131 @@
+{
+  "code": "MD",
+  "name": "Maryland",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension"],
+        "min_age": 65,
+        "cap_per_person": 40600,
+        "agi_limit": null,
+        "note": "Tax-General 10-209: resident 65+ (or disabled) subtracts the lesser of pension/annuity income from an employee retirement system (401(a), 403, 457(b) employer plans) or $40,600 (2026 Comptroller amount) less SS/RR benefits received. IRAs, Roth IRAs, rollover IRAs and SEPs are expressly excluded, so Traditional IRA withdrawals and Roth conversions get no exclusion."
+      }
+    ],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 6850,
+    "personal_exemption_per_person": 3200,
+    "senior_exemption_per_person": 1000,
+    "senior_age": 65
+  },
+  "brackets_mfj": [
+    [0, "0.02"],
+    [1000, "0.03"],
+    [2000, "0.04"],
+    [3000, "0.0475"],
+    [150000, "0.05"],
+    [175000, "0.0525"],
+    [225000, "0.055"],
+    [300000, "0.0575"],
+    [600000, "0.0625"],
+    [1200000, "0.065"]
+  ],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 1000,
+    "senior_age": 65,
+    "phaseout": {"agi_threshold": 150000, "reduction_per_dollar": "1"}
+  },
+  "recapture": [
+    {"agi_threshold": 150000, "rate": "1", "cap": 152},
+    {"agi_threshold": 175000, "rate": "1", "cap": 80},
+    {"agi_threshold": 200000, "rate": "1", "cap": 84}
+  ],
+  "ltcg_surtax": {"agi_threshold": 350000, "rate": "0.02"},
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": false, "deductions": true, "credits": false},
+  "by_year": {
+    "2027": {
+      "wage_payroll_tax": {"rate": "0.0045", "wage_cap_per_person": 192300}
+    }
+  },
+  "sources": [
+    {
+      "what": "Tax-General 10-105(a)(2): MFJ state rates 2% to 6.50% (5.75% $300,001-$600,000; 6.25% to $1,200,000; 6.50% above); 10-105(a)(3)-(4): additional 2% on net capital gain if FAGI > $350,000",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-105.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Tax-General 10-217: standard deduction $6,700 MFJ, increased for tax years after 2025 by the IRC 1(f)(3) COLA with 2024 base, increase rounded down to $50 -> $6,850 for 2026",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-217.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "BLS C-CPI-U (SUUR0000SA0) used for the 10-217 COLA: Sept-Aug average 2025 / 2024 = 1.0242, $6,700 x 0.0242 = $162 -> $150 (single: $3,350 -> $3,400, matching the Comptroller's 2026 withholding figure)",
+      "url": "https://data.bls.gov/timeseries/SUUR0000SA0",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "USDA NFC bulletin quoting Maryland 2026 withholding: standard deduction increased from $3,350 to $3,400; exemption $3,200",
+      "url": "https://help.nfc.usda.gov/bulletins/2026/1783003892.htm",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Tax-General 10-211: $3,200 exemption each, +$1,000 if 65+; MFJ exemption limited to $1,600 / $800 / $0 for FAGI over $150,000 / $175,000 / $200,000",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-211.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Tax-General 10-209: pension exclusion scope (employee retirement systems only; IRAs/Roth/rollover IRA/SEP excluded), 65+, cap = max SS benefit less SS/RR received",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-209.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Comptroller pension exclusion guidance (Apr 8, 2026): maximum $41,200 for 2025 and $40,600 for 2026",
+      "url": "https://services.marylandcomptroller.gov/taxes?id=kb_article_view&sysparm_article=KB0010012",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Bloomberg Tax report of the Comptroller's 04/08/26 guidance ($40,600 for calendar year 2026)",
+      "url": "https://news.bloombergtax.com/daily-tax-report-state/maryland-comptroller-publishes-2025-2026-pension-exclusion-benefits",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Tax-General 10-754: nonrefundable senior credit for residents 65+: MFJ with FAGI <= $150,000: $1,750 if both 65+, $1,000 if one",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-754.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Comptroller Tax Alert (rev. Dec 22, 2025): 2025 BRFA rate brackets, 2% capital gains surtax over $350,000 FAGI, standard deduction $6,700 MFJ indexed, local rates up to 3.30% (2026: Allegany 3.20%, Kent 3.30%)",
+      "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/alerts/tax-alert-changes-to-standard-and-itemized-deductions-and-to-state-and-local-income-tax-rates-from-the-2025-legislative-session.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Tax-General 10-211(b) exemption income limits (MFJ: $3,200 each up to FAGI $150,000, $1,600 to $175,000, $800 to $200,000, $0 above) encoded as near-cliff recapture of the lost exemptions valued at the marginal rate at those incomes: 2 x $1,600 x 4.75% = $152 over $150,000; $1,600 x 5% = $80 over $175,000; $1,600 x 5.25% = $84 over $200,000",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-211.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Maryland FAMLI: employee payroll deductions start January 2027; total 0.9% of wages up to the Social Security wage cap, employer may withhold up to 50% (0.45%) -> by_year 2027",
+      "url": "https://paidleave.maryland.gov/employers/make-contributions/",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "County / Baltimore City income tax (state-administered, same base): 2.25%-3.30% of Maryland taxable income in 2026, typically 3.20% (Montgomery, Prince George's, Baltimore County, Howard...) - ~$3,000-$6,000/yr for this household",
+    "2% capital-gains surtax (10-105(a)(3)-(4)) is encoded as ltcg_surtax (2% of long-term gains when federal AGI > $350,000, a cliff, not indexed). The statutory exclusion for gain on a primary residence under $1.5M and other exclusions are not relevant - $0.",
+    "Personal exemption limits (FAGI over $150k/$175k/$200k) are encoded as three near-cliff recapture amounts ($152/$80/$84) valued at the state marginal rate the household is in at those incomes; error a few $/yr (county tax on the lost exemption is not modeled with the county tax itself). The $1,000 65+ exemptions are not income-limited. Exemptions are indexed with the 'deductions' flag although $3,200/$1,000 are fixed in law (~$5-$45/yr by 2031).",
+    "Pension exclusion cap is reduced dollar-for-dollar by the person's Social Security/RR benefits; Jill's SS (from 2028) may wipe out her cap - model may over-exclude her 2031 pension by up to pension x ~5%, ~$300-$600/yr",
+    "Senior credit is $1,750 (not 2 x $1,000) when both spouses are 65+ and is lost entirely (cliff) above FAGI $150,000; modeled as $1,000 per 65+ person with a $1-per-$1 phase-out above $150,000 - overstates by $250 in 2031 only; credit is cut to $500/$875 for FAGI >= $100,000 in a year the September revenue estimate drops >3.75% (10-754(c))",
+    "2026 standard deduction $6,850 is computed from the statute (Comptroller has not yet published the MFJ amount) - error at most $50 of deduction, ~$3/yr",
+    "Two-income married couple subtraction (up to $1,200 if both spouses have earned income, 2026-2028) and itemized-deduction phase-out - ~$0-$60/yr"
+  ]
+}

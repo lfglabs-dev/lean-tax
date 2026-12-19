@@ -1,0 +1,43 @@
+{
+  "code": "SD",
+  "name": "South Dakota",
+  "year": 2026,
+  "has_income_tax": false,
+
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+
+  "deductions": {
+    "standard_deduction_mfj": 0,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+
+  "brackets_mfj": [[0, "0"]],
+
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+
+  "separate_ltcg_tax": null,
+
+  "indexing": {"brackets": false, "deductions": false, "credits": false},
+
+  "sources": [
+    {"what": "South Dakota Department of Revenue, individual taxes (no personal income tax; individual taxes are sales/use, motor vehicle and property related)", "url": "https://dor.sd.gov/individuals/taxes/", "accessed": "2026-12-17"},
+    {"what": "Tax Foundation, State Individual Income Tax Rates and Brackets 2026 (cross-check only): South Dakota has no individual income tax", "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/", "accessed": "2026-12-17"}
+  ],
+
+  "unmodeled": []
+}

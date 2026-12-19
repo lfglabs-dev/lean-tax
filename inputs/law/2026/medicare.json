@@ -1,0 +1,13 @@
+{
+  "year": 2026,
+  "_status": "verified 2026-12-17 against the CMS 2026 fact sheet (Part B and Part D tables) and SSA POMS HI 01101.020; no value changed",
+  "irmaa_thresholds_mfj": [218000, 274000, 342000, 410000, 750000],
+  "threshold_inclusive": [false, false, false, false, true],
+  "part_b_monthly_by_tier": ["202.90", "284.10", "405.80", "527.50", "649.20", "689.90"],
+  "part_d_irmaa_monthly_by_tier": ["0", "14.50", "37.50", "60.40", "83.30", "91.00"],
+  "lookback_years": 2,
+  "sources": [
+    {"what": "2026 Medicare Parts A & B Premiums and Deductibles (Nov 14 2025): Part B standard premium $202.90; joint-return IRMAA tiers 'Less than or equal to $218,000' / 'Greater than $218,000 and less than or equal to $274,000' / ... / 'Greater than $410,000 and less than $750,000' / 'Greater than or equal to $750,000' with total Part B premiums $202.90/284.10/405.80/527.50/649.20/689.90 and Part D adjustments $0/14.50/37.50/60.40/83.30/91.00", "url": "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles", "accessed": "2026-12-17"},
+    {"what": "Cross-check of the 2026 tables and the two-year MAGI lookback ('based on tax return two years prior')", "url": "https://secure.ssa.gov/poms.nsf/lnx/0601101020", "accessed": "2026-12-17"}
+  ]
+}

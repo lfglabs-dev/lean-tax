@@ -1,0 +1,99 @@
+$ sed -i s/\ \ let\ excess\ ←\ relu\ agi\ f.niitThr\$/\ \ let\ excess\ ←\ relu\ agi\ \(f.niitThr\ +\ 10000\)\ \ --\ MUTANT/ $TMP/mut_lean/lean/LeanTax/Model/Rules.lean
+--- lean/LeanTax/Model/Rules.lean	2026-12-17 16:46:36.000000000 +0000
++++ $TMP/mut_lean/lean/LeanTax/Model/Rules.lean	2026-12-18 16:19:05.838171687 +0000
+@@ -39,7 +39,7 @@
+   let cgAll ← schedule f.cg ti
+   let cgOrd ← schedule f.cg ord
+   let incomeTax ← label "fed_income_tax" (ordTax + cgAll - cgOrd)
+-  let excess ← relu agi f.niitThr
++  let excess ← relu agi (f.niitThr + 10000)  -- MUTANT
+   let niitBase ← B.min q excess
+   let niit ← label "niit" (f.niitRate * niitBase)
+   return (incomeTax, niit)
+$ (cd $TMP/mut_lean/lean && lake build lean-tax)
+$ $TMP/mut_lean/lean/.lake/build/bin/lean-tax year $TMP/year_cases.jsonl
+$ python3 -I py/leantax/fidelity.py report ... --out $TMP/mut_lean/report
+$ python3 -I py/leantax/fidelity.py compare evidence/fidelity/summary.json $TMP/mut_lean/report/summary.json
+quantity|oracle                     base >$1  mutant >$1  base unexpl  mutant unexpl
+additional_medicare_tax|pe                 0           0            0              0
+additional_medicare_tax|tc                 0           0            0              0
+agi|pe                                     0           0            0              0
+agi|tc                                     0           0            0              0
+federal_income_tax|pe                    110         110            0              0
+federal_income_tax|tc                     17          17            0              0
+niit|pe                                    0         539            0            539   <-- FLAGGED
+niit|tc                                    0         539            0            539   <-- FLAGGED
+payroll_tax_employee|pe                    0           0            0              0
+payroll_tax_employee|tc                    0           0            0              0
+state_income_tax|pe                     1457        1457           48             54   <-- FLAGGED
+taxable_income|pe                          0           0            0              0
+taxable_income|tc                          0           0            0              0
+taxable_social_security|pe                 0           0            0              0
+taxable_social_security|tc                 0           0            0              0
+new unexplained mismatches: 1084
+   ['niit', 'tc', 'CA-W-0051', '0.00', '95.00', '-95.00', '-95.00', '']
+   ['niit', 'pe', 'CA-W-0051', '0.00', '95.00', '-95.00', '-95.00', '']
+   ['niit', 'tc', 'CA-W-0131', '0.00', '95.00', '-95.00', '-95.00', '']
+   ['niit', 'pe', 'CA-W-0131', '0.00', '95.00', '-95.00', '-95.00', '']
+   ['niit', 'tc', 'CA-R-0106', '0.00', '98.80', '-98.80', '-98.80', '']
+   ['niit', 'pe', 'CA-R-0106', '0.00', '98.80', '-98.80', '-98.80', '']
+   ['niit', 'tc', 'CA-R-0107', '0.00', '57.00', '-57.00', '-57.00', '']
+   ['niit', 'pe', 'CA-R-0107', '0.00', '57.00', '-57.00', '-57.00', '']
+   ['niit', 'tc', 'CA-R-0108', '630.80', '950.00', '-319.20', '-319.20', '']
+   ['niit', 'pe', 'CA-R-0108', '630.80', '950.00', '-319.20', '-319.20', '']
+   ['niit', 'tc', 'CA-R-0214', '0.00', '98.80', '-98.80', '-98.80', '']
+   ['niit', 'pe', 'CA-R-0214', '0.00', '98.80', '-98.80', '-98.80', '']
+   ['niit', 'tc', 'CA-R-0215', '0.00', '57.00', '-57.00', '-57.00', '']
+   ['niit', 'pe', 'CA-R-0215', '0.00', '57.00', '-57.00', '-57.00', '']
+   ['niit', 'tc', 'CA-R-0216', '630.80', '950.00', '-319.20', '-319.20', '']
+MUTANT DETECTED
+
+$ sed -i s/\"0\\.093\"/\"0.094\"/ $TMP/mut_law/inputs/law/2026/states/CA.json
+--- inputs/law/2026/states/CA.json	2026-12-17 17:40:20.000000000 +0000
++++ $TMP/mut_law/inputs/law/2026/states/CA.json	2026-12-18 16:19:56.751282487 +0000
+@@ -24,7 +24,7 @@
+     [54314, "0.04"],
+     [85722, "0.06"],
+     [118996, "0.08"],
+-    [150394, "0.093"],
++    [150394, "0.094"],
+     [768218, "0.103"],
+     [921854, "0.113"],
+     [1000000, "0.123"],
+$ python3 -I py/leantax/fidelity.py cases oracles/out/grid.jsonl --root $TMP/mut_law
+$ lean/.lake/build/bin/lean-tax year $TMP/mut_law/year_cases.jsonl
+$ python3 -I py/leantax/fidelity.py report ... --root $TMP/mut_law --out $TMP/mut_law/report
+$ python3 -I py/leantax/fidelity.py compare evidence/fidelity/summary.json $TMP/mut_law/report/summary.json
+quantity|oracle                     base >$1  mutant >$1  base unexpl  mutant unexpl
+additional_medicare_tax|pe                 0           0            0              0
+additional_medicare_tax|tc                 0           0            0              0
+agi|pe                                     0           0            0              0
+agi|tc                                     0           0            0              0
+federal_income_tax|pe                    110         110            0              0
+federal_income_tax|tc                     17          17            0              0
+niit|pe                                    0           0            0              0
+niit|tc                                    0           0            0              0
+payroll_tax_employee|pe                    0           0            0              0
+payroll_tax_employee|tc                    0           0            0              0
+state_income_tax|pe                     1457        1689           48            280   <-- FLAGGED
+taxable_income|pe                          0           0            0              0
+taxable_income|tc                          0           0            0              0
+taxable_social_security|pe                 0           0            0              0
+taxable_social_security|tc                 0           0            0              0
+new unexplained mismatches: 232
+   ['state_income_tax', 'pe', 'CA-W-0018', '7039.52', '7031.72', '7.80', '7.80', '']
+   ['state_income_tax', 'pe', 'CA-W-0020', '8214.52', '8194.22', '20.30', '20.30', '']
+   ['state_income_tax', 'pe', 'CA-W-0022', '7039.52', '7031.72', '7.80', '7.80', '']
+   ['state_income_tax', 'pe', 'CA-W-0024', '8214.52', '8194.22', '20.30', '20.30', '']
+   ['state_income_tax', 'pe', 'CA-W-0028', '6804.52', '6799.22', '5.30', '5.30', '']
+   ['state_income_tax', 'pe', 'CA-W-0032', '6804.52', '6799.22', '5.30', '5.30', '']
+   ['state_income_tax', 'pe', 'CA-W-0033', '7979.52', '7961.72', '17.80', '17.80', '']
+   ['state_income_tax', 'pe', 'CA-W-0034', '12679.52', '12611.72', '67.80', '67.80', '']
+   ['state_income_tax', 'pe', 'CA-W-0035', '9154.52', '9124.22', '30.30', '30.30', '']
+   ['state_income_tax', 'pe', 'CA-W-0036', '13854.52', '13774.22', '80.30', '80.30', '']
+   ['state_income_tax', 'pe', 'CA-W-0037', '7979.52', '7961.72', '17.80', '17.80', '']
+   ['state_income_tax', 'pe', 'CA-W-0038', '12679.52', '12611.72', '67.80', '67.80', '']
+   ['state_income_tax', 'pe', 'CA-W-0039', '9154.52', '9124.22', '30.30', '30.30', '']
+   ['state_income_tax', 'pe', 'CA-W-0040', '13854.52', '13774.22', '80.30', '80.30', '']
+   ['state_income_tax', 'pe', 'CA-W-0041', '6569.52', '6566.72', '2.80', '2.80', '']
+MUTANT DETECTED

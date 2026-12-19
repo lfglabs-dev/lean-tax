@@ -1,0 +1,78 @@
+{
+  "code": "MO",
+  "name": "Missouri",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [
+      {
+        "applies_to": ["pension", "ira_distributions", "roth_conversions"],
+        "min_age": 0,
+        "cap_per_person": 6000,
+        "agi_limit": null,
+        "note": "RSMo 143.124, Form MO-A Part 3 Section B: private pension exemption = lesser of each spouse's taxable private pension/annuity/IRA/401(k) income (Form 1040 lines 4b + 5b, so conversions count) or $6,000, the total reduced $1 for $1 by Missouri AGI minus taxable SS over $32,000 MFJ. Encoded as a $1-per-$1 cap phase-out per spouse (exact with one recipient; twice as fast when both have pension/IRA income), tested on federal AGI (see unmodeled).",
+        "cap_phaseout": {"agi_threshold": 32000, "reduction_per_dollar": "1"}
+      }
+    ],
+    "ltcg_exclusion_rate": "1",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": "federal",
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 0,
+    "senior_age": 65
+  },
+  "brackets_mfj": [
+    [0, "0"],
+    [1348, "0.02"],
+    [2696, "0.025"],
+    [4044, "0.03"],
+    [5392, "0.035"],
+    [6740, "0.04"],
+    [8088, "0.045"],
+    [9436, "0.047"]
+  ],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": true, "deductions": false, "credits": false},
+  "sources": [
+    {
+      "what": "MO DOR 2026 Individual Income Tax Year Changes: 2026 rate table (0% to $1,348 ... 4.70% over $9,436, same for all filing statuses); standard deduction = federal ($32,200 MFJ, +$1,650 per spouse 65+)",
+      "url": "https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 MO-1040 instructions: Form MO-A line 18 subtraction of 100% of federally reported capital gains (Form 1040 line 7a); Social Security exemption (age 62+); public/private pension exemptions; federal income tax deduction 35%-0% by MO AGI (0% above $125,000), cap $10,000 MFJ",
+      "url": "https://dor.mo.gov/forms/MO-1040%20Instructions_2025.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 Form MO-A Part 3: private pension calculation ($6,000 per spouse, reduced by MO AGI less taxable SS over $32,000 MFJ); public pension cap $47,633 (2025) less SS",
+      "url": "https://dor.mo.gov/forms/MO-A_2025.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "MO DOR 2026 legislative changes summary (no change to individual rates, capital gain subtraction or pension exemptions for 2026)",
+      "url": "https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/documents/2026-Tax-Legislative-Changes.pdf",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Private pension exemption phase-out is tested on Missouri AGI less taxable SS (Missouri AGI also excludes capital gains); the model tests federal AGI, so it phases out earlier; the couple's total is reduced $1 per $1 in law but each spouse's cap is in the model. Only matters at federal AGI below ~$44k - ~$0 here.",
+    "Public pension exemption (federal/state/local government pensions) up to the max SS benefit ($47,633 in 2025) less SS received, phased out above $100,000 MFJ - only if Jill's pension is governmental; up to pension x 4.7%",
+    "Federal income tax deduction (35%/25%/15%/5% of federal tax for Missouri AGI <= $25k/$50k/$100k/$125k, 0% above; cap $10,000 MFJ) - $0 in wage years, ~$20-$80/yr in retirement years",
+    "Kansas City and St. Louis 1% earnings tax on residents' wages - $0 elsewhere, ~$1,850/yr in 2026-2028 if resident there",
+    "Top rate can fall 0.1 point per year when revenue triggers are met (DOR's 2026 table keeps 4.70%; later years unknown) - ~$100-$200/yr per 0.1 point at wage-year income",
+    "Indexing: 'deductions' is false so the statutory private-pension amounts ($6,000, $32,000) stay fixed; the federal standard deduction is indexed through the federal law file regardless."
+  ]
+}

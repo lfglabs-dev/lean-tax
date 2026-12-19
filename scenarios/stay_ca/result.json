@@ -1,0 +1,27 @@
+{
+ "scenario": "stay_ca",
+ "theorem": "Proofs.StayCa.optimal",
+ "statement": "(legal inp P = true \u2227 terminalWealth inp P = W) \u2227 \u2200 Q, legal inp Q = true \u2192 terminalWealth inp Q \u2264 W",
+ "W": "14031264942601624766104208679/15650000000000000000000",
+ "W_usd": "896566.45",
+ "states_by_year": [
+  "CA",
+  "CA",
+  "CA",
+  "CA",
+  "CA",
+  "CA"
+ ],
+ "moves": 0,
+ "certificate": {
+  "lemmas": 718,
+  "raw_bytes": 13946850,
+  "sha256": "b5639eb3d39da0c21cf619a3d546a61ca6189f43bab35f439d01eaf60d73bd00",
+  "builder_seconds": 433.71
+ },
+ "sha256": {
+  "case.json": "9b338bd181cdeb7a7301010f3a87588da39a52e4825492df8312626b5d031716",
+  "plan.json": "198242f77b3bfe41162a66beaa01eb44b5954d4a430911b118376f72e320e86b"
+ },
+ "search_wall_s": 6.9832024574279785
+}

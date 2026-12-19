@@ -1,0 +1,342 @@
+{
+ "scenario": "free_1_move",
+ "states_sha256": "b827d0a074eeabc62325deb484b2ee660a6831e6bea193f2da8e790674dbb04b",
+ "lean_tax_sha256": "52c93cddba5a4be0b21848d86b6dc176dfb32c431fd7a73db5495a10f84440ca",
+ "compile_mode": "official",
+ "placeholder_states": [],
+ "max_moves": 1,
+ "lean_eval": {
+  "legal": true,
+  "terminal_wealth": "48324904750829195702793822139/49940500000000000000000",
+  "terminal_wealth_usd": "967649.60",
+  "moves": 1
+ },
+ "kept_states": [
+  "CA",
+  "FL"
+ ],
+ "dominated_states": 49,
+ "milp_wall_s": 6.758936405181885,
+ "patterns": [
+  {
+   "pattern": "WWWWWW",
+   "status": "solved",
+   "size": "632 cols / 681 rows / 114 int",
+   "highs_obj_usd": 967649.5980382506,
+   "highs_bound_usd": 967649.5980382506,
+   "highs_gap": 0.0,
+   "highs_time_s": 1.8371915817260742,
+   "highs_status": "Optimal",
+   "scip_obj_usd": 967649.5980382493,
+   "scip_time_s": 3.0908212661743164,
+   "scip_status": "optimal",
+   "path": [
+    "FL",
+    "FL",
+    "FL",
+    "FL",
+    "FL",
+    "FL"
+   ],
+   "closure_ub_usd": 967649.5980382494,
+   "closure_obj_usd": 967649.5980382494
+  }
+ ],
+ "highs_time_total_s": 1.8371915817260742,
+ "scip_time_total_s": 3.0908212661743164,
+ "milp_obj_usd": 967649.5980382506,
+ "milp_bound_usd": 967649.5980382506,
+ "scip_obj_usd": 967649.5980382493,
+ "closure_ub_usd": 967649.5980382494,
+ "polish": {
+  "status": "problem is solved [optimal]",
+  "time_s": 0.03063035011291504,
+  "lp_objective": "48324904750829195702793822139/49940500000000000000000",
+  "lp_objective_usd": 967649.5980382494,
+  "exact_violations": [],
+  "equals_lean": true
+ },
+ "milp_minus_lean_usd": 1.1641532182693481e-09,
+ "plan": [
+  {
+   "year": 2026,
+   "state": "FL",
+   "moved": true,
+   "conv": 70438.1,
+   "wira": 0.0,
+   "wroth": 20634.007,
+   "whsa": 0.0,
+   "sell": 0.0,
+   "spending": 120000.0,
+   "state_tax": 0.0,
+   "agi": 230000.0,
+   "fed_income_tax": 32760.667,
+   "niit": 0.0,
+   "medicare": 0.0,
+   "irmaa_tier": null,
+   "irmaa_lag_magi_year": null,
+   "deposit": 0.0
+  },
+  {
+   "year": 2027,
+   "state": "FL",
+   "moved": false,
+   "conv": 76350.4803,
+   "wira": 0.0,
+   "wroth": 4169.253921,
+   "whsa": 0.0,
+   "sell": 0.0,
+   "spending": 102800.0,
+   "state_tax": 0.0,
+   "agi": 236000.0,
+   "fed_income_tax": 33583.533621,
+   "niit": 0.0,
+   "medicare": 0.0,
+   "irmaa_tier": null,
+   "irmaa_lag_magi_year": null,
+   "deposit": 0.0
+  },
+  {
+   "year": 2028,
+   "state": "FL",
+   "moved": false,
+   "conv": 60259.8614549,
+   "wira": 0.0,
+   "wroth": 0.0,
+   "whsa": 2573.04,
+   "sell": 0.0,
+   "spending": 105678.4,
+   "state_tax": 0.0,
+   "agi": 244000.0,
+   "fed_income_tax": 34380.990301843,
+   "niit": 0.0,
+   "medicare": 2573.04,
+   "irmaa_tier": 0,
+   "irmaa_lag_magi_year": 2026,
+   "deposit": 15863.008243257
+  },
+  {
+   "year": 2029,
+   "state": "FL",
+   "moved": false,
+   "conv": 100000.0,
+   "wira": 138173.71488134013,
+   "wroth": 0.0,
+   "whsa": 2645.16,
+   "sell": 5268.664581693809,
+   "spending": 108637.4,
+   "state_tax": 0.0,
+   "agi": 250000.0,
+   "fed_income_tax": 35227.02258169381,
+   "niit": 0.0,
+   "medicare": 2645.16,
+   "irmaa_tier": 0,
+   "irmaa_lag_magi_year": 2027,
+   "deposit": 0.0
+  },
+  {
+   "year": 2030,
+   "state": "FL",
+   "moved": false,
+   "conv": 100000.0,
+   "wira": 147721.45603766764,
+   "wroth": 0.0,
+   "whsa": 2719.2,
+   "sell": 0.0,
+   "spending": 111679.24,
+   "state_tax": 0.0,
+   "agi": 260009.5275679869,
+   "fed_income_tax": 36870.90497783477,
+   "niit": 118.44659015213233,
+   "medicare": 2719.2,
+   "irmaa_tier": 0,
+   "irmaa_lag_magi_year": 2028,
+   "deposit": 0.0
+  },
+  {
+   "year": 2031,
+   "state": "FL",
+   "moved": false,
+   "conv": 100000.0,
+   "wira": 123046.98965395143,
+   "wroth": 0.0,
+   "whsa": 5590.56,
+   "sell": 0.0,
+   "spending": 114806.26,
+   "state_tax": 0.0,
+   "agi": 263810.47185241705,
+   "fed_income_tax": 36730.65221363916,
+   "niit": 122.49657954169332,
+   "medicare": 5590.56,
+   "irmaa_tier": 0,
+   "irmaa_lag_magi_year": 2029,
+   "deposit": 875.2150592361967
+  }
+ ],
+ "path": [
+  "FL",
+  "FL",
+  "FL",
+  "FL",
+  "FL",
+  "FL"
+ ],
+ "bounds_check": [
+  {
+   "plan": "best_plan.json",
+   "legal": true,
+   "household_out_of_bounds": 0,
+   "state_block_out_of_bounds": 0
+  },
+  {
+   "plan": "greedy_rule.json",
+   "legal": true,
+   "household_out_of_bounds": 0,
+   "state_block_out_of_bounds": 0
+  },
+  {
+   "plan": "greedy_myopic.json",
+   "legal": true,
+   "household_out_of_bounds": 0,
+   "state_block_out_of_bounds": 0
+  }
+ ],
+ "greedy_rule": {
+  "legal": true,
+  "terminal_wealth": "594001991955815853782143892169348679/695810425449218750000000000000",
+  "terminal_wealth_usd": "853683.66",
+  "path": [
+   "FL",
+   "FL",
+   "FL",
+   "FL",
+   "FL",
+   "FL"
+  ],
+  "info": {
+   "stay_path": [
+    "CA",
+    "CA",
+    "CA",
+    "CA",
+    "CA",
+    "CA"
+   ],
+   "move_year": 2026,
+   "lowest_cost_state": "FL",
+   "est_savings": 32383.391186929017,
+   "move_cost": 20000.0,
+   "ranking": [
+    [
+     "FL",
+     643601.3
+    ],
+    [
+     "NV",
+     643601.3
+    ],
+    [
+     "NH",
+     643601.3
+    ],
+    [
+     "SD",
+     643601.3
+    ],
+    [
+     "TN",
+     643601.3
+    ],
+    [
+     "TX",
+     643601.3
+    ],
+    [
+     "WY",
+     643601.3
+    ],
+    [
+     "AK",
+     645227.3
+    ]
+   ],
+   "decision": "move to FL in 2026",
+   "stay_plan_tw": "767785853769210215915312068303257191022738824098493/909412314409386341125000000000000000000000000",
+   "python_legal": true,
+   "python_terminal_wealth": "594001991955815853782143892169348679/695810425449218750000000000000",
+   "python_terminal_wealth_usd": 853683.6618570714,
+   "wall_s": 1.205627202987671,
+   "path": [
+    "FL",
+    "FL",
+    "FL",
+    "FL",
+    "FL",
+    "FL"
+   ]
+  },
+  "gap_usd": 113965.93618117803,
+  "gap_pct": 11.777603836370648
+ },
+ "greedy_myopic": {
+  "legal": true,
+  "terminal_wealth": "69829310230535463129161909550919736303699687147732390026270839951193/83233637766658253061616159887912039062500000000000000000000000",
+  "terminal_wealth_usd": "838955.40",
+  "path": [
+   "CA",
+   "CA",
+   "CA",
+   "CA",
+   "CA",
+   "CA"
+  ],
+  "info": {
+   "years": [
+    {
+     "year": 2026,
+     "state": "CA",
+     "objective_usd": 5717.4003
+    },
+    {
+     "year": 2027,
+     "state": "CA",
+     "objective_usd": 3613.2186373607
+    },
+    {
+     "year": 2028,
+     "state": "CA",
+     "objective_usd": 16856.976998215065
+    },
+    {
+     "year": 2029,
+     "state": "CA",
+     "objective_usd": -110586.7320658335
+    },
+    {
+     "year": 2030,
+     "state": "CA",
+     "objective_usd": -113667.13972689306
+    },
+    {
+     "year": 2031,
+     "state": "CA",
+     "objective_usd": -92876.69126751987
+    }
+   ],
+   "path": [
+    "CA",
+    "CA",
+    "CA",
+    "CA",
+    "CA",
+    "CA"
+   ],
+   "python_legal": true,
+   "python_terminal_wealth": "69829310230535463129161909550919736303699687147732390026270839951193/83233637766658253061616159887912039062500000000000000000000000",
+   "python_terminal_wealth_usd": 838955.4043798828,
+   "wall_s": 0.6928279399871826
+  },
+  "gap_usd": 128694.1936583666,
+  "gap_pct": 13.299669004076778
+ }
+}

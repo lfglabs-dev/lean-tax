@@ -1,0 +1,24 @@
+Proofs.StayCa.witness0_suboptimal : LeanTax.legal Proofs.StayCa.inp Proofs.StayCa.witness0 = true ∧
+  LeanTax.terminalWealth Proofs.StayCa.inp Proofs.StayCa.witness0 < Proofs.StayCa.W
+'Proofs.StayCa.witness0_suboptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proofs.StayCa.witness1_suboptimal : LeanTax.legal Proofs.StayCa.inp Proofs.StayCa.witness1 = true ∧
+  LeanTax.terminalWealth Proofs.StayCa.inp Proofs.StayCa.witness1 < Proofs.StayCa.W
+'Proofs.StayCa.witness1_suboptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proofs.Free1Move.witness0_suboptimal : LeanTax.legal Proofs.Free1Move.inp Proofs.Free1Move.witness0 = true ∧
+  LeanTax.terminalWealth Proofs.Free1Move.inp Proofs.Free1Move.witness0 < Proofs.Free1Move.W
+'Proofs.Free1Move.witness0_suboptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proofs.Free1Move.witness1_suboptimal : LeanTax.legal Proofs.Free1Move.inp Proofs.Free1Move.witness1 = true ∧
+  LeanTax.terminalWealth Proofs.Free1Move.inp Proofs.Free1Move.witness1 < Proofs.Free1Move.W
+'Proofs.Free1Move.witness1_suboptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proofs.HighGainShock.witness0_suboptimal : LeanTax.legal Proofs.HighGainShock.inp Proofs.HighGainShock.witness0 = true ∧
+  LeanTax.terminalWealth Proofs.HighGainShock.inp Proofs.HighGainShock.witness0 < Proofs.HighGainShock.W
+'Proofs.HighGainShock.witness0_suboptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proofs.HighGainShock.witness1_suboptimal : LeanTax.legal Proofs.HighGainShock.inp Proofs.HighGainShock.witness1 = true ∧
+  LeanTax.terminalWealth Proofs.HighGainShock.inp Proofs.HighGainShock.witness1 < Proofs.HighGainShock.W
+'Proofs.HighGainShock.witness1_suboptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proofs.MultiMoveCol.witness0_suboptimal : LeanTax.legal Proofs.MultiMoveCol.inp Proofs.MultiMoveCol.witness0 = true ∧
+  LeanTax.terminalWealth Proofs.MultiMoveCol.inp Proofs.MultiMoveCol.witness0 < Proofs.MultiMoveCol.W
+'Proofs.MultiMoveCol.witness0_suboptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proofs.MultiMoveCol.witness1_suboptimal : LeanTax.legal Proofs.MultiMoveCol.inp Proofs.MultiMoveCol.witness1 = true ∧
+  LeanTax.terminalWealth Proofs.MultiMoveCol.inp Proofs.MultiMoveCol.witness1 < Proofs.MultiMoveCol.W
+'Proofs.MultiMoveCol.witness1_suboptimal' depends on axioms: [propext, Classical.choice, Quot.sound]

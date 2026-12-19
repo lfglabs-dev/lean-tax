@@ -1,0 +1,35 @@
+{
+  "_source": "Owl examples/Case_jack+jill.toml + HFP_jack+jill.xlsx @ 3220bc1 (values only; see docs/DELTAS.md)",
+  "filing_status": "MFJ",
+  "home_state": "CA",
+  "start_year": 2026,
+  "years": 6,
+  "people": {
+    "jack": {"birth_year": 1963, "birth_month": 1},
+    "jill": {"birth_year": 1966, "birth_month": 1}
+  },
+  "accounts": {
+    "taxable_lots": [
+      {"name": "jack_taxable", "owner": "jack", "value": 90500, "basis": 45000},
+      {"name": "jill_taxable", "owner": "jill", "value": 60200, "basis": 30000}
+    ],
+    "ira":  {"jack": 600500, "jill": 150000},
+    "roth": {"jack": 70600,  "jill": 40800},
+    "hsa":  {"jack": 25000,  "jill": 18000}
+  },
+  "by_year": {
+    "wages":       {"jack": [100000, 100000, 100000, 0, 0, 0], "jill": [80000, 80000, 85000, 0, 0, 0]},
+    "k401":        {"jack": [15000, 15000, 0, 0, 0, 0],        "jill": [0, 0, 0, 0, 0, 0]},
+    "hsa_contrib": {"jack": [4000, 4000, 0, 0, 0, 0],          "jill": [4000, 4000, 4000, 4000, 4000, 0]}
+  },
+  "pension": [{"owner": "jill", "monthly": 2000, "start_age": 65, "indexed": false}],
+  "social_security": [
+    {"owner": "jack", "pia_monthly_2026": 2360, "claim_age_years": 70, "claim_age_months": 0},
+    {"owner": "jill", "pia_monthly_2026": 1642, "claim_age_years": 62, "claim_age_months": 1}
+  ],
+  "mortgage": {"start_year": 2020, "term_years": 20, "principal": 180000, "rate": "0.045"},
+  "roth_conversion": {"owners": ["jack"], "cap_per_year": 100000},
+  "heirs_rate": "0.30",
+  "magi_before_start": {"2024": 200000, "2025": 200000},
+  "constant_terminal_items": {"vacation_condo_value": 180000}
+}

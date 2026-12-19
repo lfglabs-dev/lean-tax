@@ -1,0 +1,4 @@
+fidelity: PASS (mutants caught)
+inputs: PASS (case, plan and baselines match inputs/)
+proof integrity: PASS
+non-triviality: written (evidence/baselines/nontrivial.md)

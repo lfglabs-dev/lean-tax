@@ -1,0 +1,4 @@
+'stay_ca' depends on axioms: [propext, Classical.choice, Quot.sound]
+'free_1_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'high_gain_shock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'multi_move_col' depends on axioms: [propext, Classical.choice, Quot.sound]

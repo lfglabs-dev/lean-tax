@@ -1,0 +1,115 @@
+{
+ "years": [
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "spending": "120000",
+   "stateTaxPaid": "0",
+   "sell": [
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "spending": "102800",
+   "stateTaxPaid": "0",
+   "sell": [
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "0",
+   "wiraJill": "0",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "0",
+   "whsaJill": "0",
+   "spending": "528392/5",
+   "stateTaxPaid": "0",
+   "sell": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "535904913098438835749/31250000000000000",
+   "wiraJill": "0",
+   "wrothJack": "6421580791/78125",
+   "wrothJill": "89022793/156250",
+   "whsaJack": "66129/25",
+   "whsaJill": "0",
+   "spending": "543187/5",
+   "stateTaxPaid": "0",
+   "sell": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "0",
+   "wiraJill": "18832324763119591615835461/583256875000000000000",
+   "wrothJack": "0",
+   "wrothJill": "76553784111/1562500",
+   "whsaJack": "13596/5",
+   "whsaJill": "0",
+   "spending": "2791981/25",
+   "stateTaxPaid": "0",
+   "sell": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "309530082318007474235701961/14581421875000000000000",
+    "0"
+   ]
+  },
+  {
+   "state": "FL",
+   "conv": "0",
+   "wiraJack": "0",
+   "wiraJill": "388764/125",
+   "wrothJack": "0",
+   "wrothJill": "0",
+   "whsaJack": "0",
+   "whsaJill": "139764/25",
+   "spending": "5740313/50",
+   "stateTaxPaid": "0",
+   "sell": [
+    "2149511873785576800710829923423/28667075406250000000000000",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  }
+ ]
+}

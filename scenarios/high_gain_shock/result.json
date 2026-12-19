@@ -1,0 +1,27 @@
+{
+ "scenario": "high_gain_shock",
+ "theorem": "Proofs.HighGainShock.optimal",
+ "statement": "(legal inp P = true \u2227 terminalWealth inp P = W) \u2227 \u2200 Q, legal inp Q = true \u2192 terminalWealth inp Q \u2264 W",
+ "W": "122841010358120348287424406532859020894476765291/81755401788730377111700000000000000000000",
+ "W_usd": "1502543.05",
+ "states_by_year": [
+  "FL",
+  "FL",
+  "FL",
+  "FL",
+  "FL",
+  "FL"
+ ],
+ "moves": 1,
+ "certificate": {
+  "lemmas": 1079,
+  "raw_bytes": 19010072,
+  "sha256": "4d7d918288d482f3b3adca446a8224319e9ba3eb3941609c697b92de8a15675b",
+  "builder_seconds": 806.36
+ },
+ "sha256": {
+  "case.json": "f151a294898c17abaf8db797dea32920f6e2d60ca62a8016a17d637c179a2f40",
+  "plan.json": "62799806fe13a915e86ca9e5a4095e1a42c377c0f68989d2ecd633fbfad80723"
+ },
+ "search_wall_s": 8.725391864776611
+}

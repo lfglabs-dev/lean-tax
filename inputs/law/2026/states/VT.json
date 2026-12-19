@@ -1,0 +1,130 @@
+{
+  "code": "VT",
+  "name": "Vermont",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": {
+      "exempt_phaseout": {"agi_threshold": 70000, "reduction_per_dollar": "1.27"}
+    },
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 15700,
+    "personal_exemption_per_person": 5400,
+    "senior_exemption_per_person": 1300,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0.0335"], [84700, "0.066"], [204750, "0.076"], [312050, "0.0875"]],
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "wage_payroll_tax": {"rate": "0.0011", "wage_cap_per_person": null},
+  "indexing": {"brackets": true, "deductions": true, "credits": false},
+  "by_year": {
+    "2027": {
+      "income_base": {
+        "social_security": {
+          "exempt_phaseout": {"agi_threshold": 70000, "reduction_per_dollar": "1.27"}
+        }
+      }
+    },
+    "2028": {
+      "income_base": {
+        "social_security": {
+          "exempt_phaseout": {"agi_threshold": 70000, "reduction_per_dollar": "1.27"}
+        }
+      }
+    },
+    "2029": {
+      "income_base": {
+        "social_security": {
+          "exempt_phaseout": {"agi_threshold": 70000, "reduction_per_dollar": "1.27"}
+        }
+      }
+    },
+    "2030": {
+      "income_base": {
+        "social_security": {
+          "exempt_phaseout": {"agi_threshold": 70000, "reduction_per_dollar": "1.27"}
+        }
+      }
+    },
+    "2031": {
+      "income_base": {
+        "social_security": {
+          "exempt_phaseout": {"agi_threshold": 70000, "reduction_per_dollar": "1.27"}
+        }
+      }
+    }
+  },
+  "sources": [
+    {
+      "what": "VT Dept. of Taxes 2026 Fall Tax Symposium (Oct 22, 2026), '2026 Personal Income Tax - Form IN-111': standard deduction MFJ $15,700, additional standard deduction $1,300, personal exemption $5,400",
+      "url": "https://tax.vermont.gov/sites/tax/files/documents/2026%20Fall%20Symposium%20-%20All%20Slides%20w%20alt%20text.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "GB-1210-2026 withholding tables (eff. Jan 1, 2026), annual married: 3.35% over $11,775, 6.6% over $96,475, 7.6% over $216,525, 8.75% over $323,825; minus the $11,775 offset gives 2026 MFJ brackets $84,700 / $204,750 / $312,050 (base taxes $2,837.45 / $10,760.75 / $18,915.55 tie out)",
+      "url": "https://tax.vermont.gov/sites/tax/files/documents/GB-1210-2026.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "GB-1210-2025 withholding tables: same offset method reproduces the published 2025 MFJ schedule ($93,975 - $11,475 = $82,500; $210,925 - $11,475 = $199,450)",
+      "url": "https://tax.vermont.gov/sites/tax/files/documents/GB-1210-2025.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 IN-111 instructions: 2025 rate schedule Y-1 (3.35%/6.6%/7.6%/8.75% at $82,500/$199,450/$304,000), $1,250 per 65+/blind box, $5,300 exemption, 3%-of-AGI minimum tax when federal AGI > $150,000",
+      "url": "https://tax.vermont.gov/sites/tax/files/documents/IN-111-Instr-2025.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 IN-112 instructions, Retirement Income Exemption Worksheet: choose SS exemption OR up to $10,000 of non-SS-covered government pension (CSRS etc.); MFJ full if AGI < $70,000, partial to $80,000 (factor (80,000 - AGI)/10,000)",
+      "url": "https://tax.vermont.gov/sites/tax/files/documents/IN-112-Instr-2025.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "VT Dept. of Taxes Social Security exemption page: MFJ full exemption AGI <= $70,000, partial $70,001-$79,999, none at $80,000+ (thresholds not indexed)",
+      "url": "https://tax.vermont.gov/individuals/income-tax-returns/social-security-exemption",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 Schedule IN-153 capital gains exclusion: flat exclusion = lesser of net capital gain or $5,000; 40% exclusion only for assets held > 3 years excluding publicly traded stocks/bonds; total capped at 40% of federal taxable income",
+      "url": "https://tax.vermont.gov/sites/tax/files/documents/IN-153-2025.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Cross-check: Tax Foundation 2026 table (shows 2025 Vermont values as 2026 were unavailable)",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "32 V.S.A. 10553: Child Care Contribution 0.44% of wages, employer may withhold not more than one quarter (0.11%) from employees, no wage cap",
+      "url": "https://legislature.vermont.gov/statutes/section/32/246/10553",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Act 71 of 2025 (S.51) raised each Social Security exemption AGI threshold by $5,000: MFJ full exemption below $70,000, exemption x (80,000 - AGI)/10,000 between $70,000 and $80,000 (IN-112 instructions); not indexed; no 2026 change (2026 legislative highlights)",
+      "url": "https://tax.vermont.gov/tax-law-and-guidance/tax-legislation/2026",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Social Security exemption: a percentage-of-benefit phase-out (exemption x (80,000 - AGI)/10,000), encoded in the LINEAR form (closer than the cliff): exempt = taxable SS - 1.27 x (AGI - 70,000), which reaches 0 at $80,000 for a $12,700 taxable benefit (the household's 2028-2031 average); error <= ~$1,000 of income (~$35-$65/yr). The thresholds are fixed in statute while the 'deductions' flag (true, for the standard deduction and exemptions) also indexes income_base amounts, so the same social_security value is repeated in by_year for 2027-2031 to restart indexing each year and hold $70,000 fixed.",
+    "Instead of the SS exemption a filer may exclude up to $10,000 of pension from a government system not covered by Social Security (CSRS, some state/teacher plans), same AGI phase-out; IRA distributions, Roth conversions and private pensions get no Vermont exclusion - $0 unless Jill's pension is such a plan (max ~$335/yr)",
+    "Capital gains flat exclusion: lesser of net capital gain or $5,000 (the 40% exclusion does not apply to publicly traded stock), limited to 40% of federal taxable income; not expressible as a rate - ~$170-$440/yr (typically ~$330 at 6.6%) in years with >= $5k realized long-term gains",
+    "Minimum tax: if federal AGI > $150,000, tax is the greater of the schedule tax or 3% of AGI - never binds for this household (schedule tax exceeds 3% of AGI at every AGI above $150k given $26.5k of deductions) - $0",
+    "2026 rate schedule not yet published by Vermont (Dec 2026): MFJ brackets derived from the official 2026 withholding tables (method verified against 2025) - uncertainty ~$0",
+    "Charitable contribution credit (5% of up to $20,000 of gifts) and other VT credits (EITC, child, elderly/disabled at low income) - $0 unless the couple gives to charity"
+  ]
+}

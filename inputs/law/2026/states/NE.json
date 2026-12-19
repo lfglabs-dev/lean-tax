@@ -1,0 +1,91 @@
+{
+  "code": "NE",
+  "name": "Nebraska",
+  "year": 2026,
+  "has_income_tax": true,
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0",
+    "federal_income_tax_deduction": null
+  },
+  "deductions": {
+    "standard_deduction_mfj": 17700,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 1700,
+    "senior_age": 65
+  },
+  "brackets_mfj": [[0, "0.0246"], [8250, "0.0351"], [49530, "0.0455"]],
+  "credits": {
+    "personal_credit_per_person": 176,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+  "separate_ltcg_tax": null,
+  "indexing": {"brackets": true, "deductions": true, "credits": true},
+  "by_year": {
+    "2027": {
+      "brackets_mfj": [[0, "0.0246"], [8520, "0.0351"], [51150, "0.0399"]],
+      "deductions": {
+        "standard_deduction_mfj": 18200,
+        "senior_exemption_per_person": 1750
+      },
+      "credits": {
+        "personal_credit_per_person": 181
+      }
+    }
+  },
+  "sources": [
+    {
+      "what": "2026 Nebraska Tax Calculation Schedule (MFJ: 2.46% to $8,250; 3.51% to $49,530; 4.55% to $79,800 and 4.55% above) - draft posted Aug 2026",
+      "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/drafts/2026_tax_calculation_schedule.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2026 Form 1040N (draft): line 6 standard deduction $17,700 MFJ; line 18 personal exemption credit $176 per exemption; line 35 federal-tax-liability limit",
+      "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/drafts/f_1040n.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2026 Form 1040N-ES booklet (Rev. 11-2025): additional standard deduction $1,700 per married spouse 65+ ($3,400 both), $176 credit, 2026 rate schedule; 3rd and 4th brackets both 4.55% per Neb. Rev. Stat. 77-2715.03(2)(c)(v)",
+      "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_1040N-ES.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2026 Nebraska Schedule I (draft): line 34 subtraction of Social Security included in federal AGI; line 35 military retirement; line 41 Civil Service Retirement annuities; no general pension/IRA subtraction",
+      "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/drafts/f_1040n_schs.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2025 Nebraska Individual Income Tax Booklet: line 31 entire taxable Social Security excluded with no AGI threshold; Federal Tax Liability Worksheet (line 35)",
+      "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_Individual_Income_Tax_Booklet.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "2027 Form 1040N-ES booklet (Rev. 9-2026): 2027 top two brackets 3.99%, MFJ std deduction $18,200, +$1,750 per spouse 65+, credit $181 (indexing evidence)",
+      "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/drafts/f_1040n-es.pdf",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Neb. Rev. Stat. 77-2715.03 (rate schedule, scheduled rate reductions, bracket indexing)",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=77-2715.03",
+      "accessed": "2026-12-17"
+    },
+    {
+      "what": "Tax Foundation 2026 state income tax table (cross-check only: 2.46/3.51/4.55%, $17,700, $352 MFJ credit)",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "unmodeled": [
+    "Scheduled rate cut (Neb. Rev. Stat. 77-2715.03, LB 754 of 2023): from TY2027 the 3rd and 4th brackets are 3.99% - encoded in by_year 2027 with DOR's published 2027 indexed MFJ amounts (brackets $8,520 / $51,150, standard deduction $18,200, +$1,750 per spouse 65+, $181 credit), indexed again from 2028.",
+    "No general pension/IRA/Roth-conversion exclusion exists. Only military retirement (100%), Railroad Retirement and federal Civil Service Retirement annuities (Sched. I line 41) are subtracted. $0 unless Jill's pension is military or CSRS.",
+    "NE tax is limited to the federal income tax when net NE adjustments are under $5,000 (Federal Tax Liability Worksheet, Form 1040N line 35). Matters only in a year with near-zero federal tax: about $0.",
+    "Nebraska itemized deductions (federal Schedule A minus state income tax) are an alternative to the $17,700 standard deduction. Ignored because the standard deduction wins here: about $0.",
+    "Tax on early/lump-sum distributions (29.6% of the federal additional tax, Form 1040N line 16) does not apply: both spouses are past 59 1/2. $0."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "code": "AZ",
+  "name": "Arizona",
+  "year": 2026,
+  "has_income_tax": true,
+
+  "income_base": {
+    "start": "federal_agi",
+    "addback_401k_deferrals": false,
+    "addback_hsa_contributions": false,
+    "social_security": "exempt",
+    "retirement_exclusions": [],
+    "ltcg_exclusion_rate": "0.25",
+    "federal_income_tax_deduction": null
+  },
+
+  "deductions": {
+    "standard_deduction_mfj": 32200,
+    "personal_exemption_per_person": 0,
+    "senior_exemption_per_person": 2100,
+    "senior_age": 65
+  },
+
+  "brackets_mfj": [[0, "0.025"]],
+
+  "credits": {
+    "personal_credit_per_person": 0,
+    "senior_credit_per_person": 0,
+    "senior_age": 65,
+    "phaseout": null
+  },
+
+  "separate_ltcg_tax": null,
+
+  "indexing": {"brackets": false, "deductions": true, "credits": false},
+
+  "sources": [
+    {"what": "Laws 2026 ch. 140 (HB 4168, signed): A.R.S. 43-1041(A)(3) MFJ standard deduction $31,500 (retroactive to TY2025) indexed per 43-1041(H) 'in the same manner as the federal basic standard deduction'; 43-1022(22) 25% subtraction of net long-term capital gain on assets acquired after 2011; 43-1022(35) subtraction of the federal senior deduction (IRC 151(d)(5)(C)); IRC conformity date Jan 1, 2026", "url": "https://www.azleg.gov/legtext/57leg/2R/laws/0140.htm", "accessed": "2026-12-17"},
+    {"what": "House summary of HB 4168 (Chapter 140) as signed", "url": "https://www.azleg.gov/legtext/57leg/2R/summary/H.HB4168_061726_SIGNED.DOCX.htm", "accessed": "2026-12-17"},
+    {"what": "Federal 2026 basic standard deduction MFJ $32,200 (Rev. Proc. 2025-32), used as the indexed Arizona 2026 amount", "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill", "accessed": "2026-12-17"},
+    {"what": "A.R.S. 43-1023(E): $2,100 exemption for each spouse 65+ at year end", "url": "https://www.azleg.gov/ars/43/01023.htm", "accessed": "2026-12-17"},
+    {"what": "ADOR 2026 Form 140-ES: 2.5% rate for tax year 2026 (flat 2.5% since TY2023)", "url": "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140iES.pdf", "accessed": "2026-12-17"},
+    {"what": "A.R.S. 43-1022 (Social Security exempt, $2,500 government-pension subtraction)", "url": "https://www.azleg.gov/ars/43/01022.htm", "accessed": "2026-12-17"},
+    {"what": "Cross-check: Tax Foundation 2026 table (2.5%; its $16,700 MFJ deduction predates HB 4168 and is superseded)", "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/", "accessed": "2026-12-17"}
+  ],
+  "unmodeled": [
+    "2026 standard deduction: statute gives $31,500 (TY2025) indexed like the federal basic amount; $32,200 assumed (= federal 2026); ADOR's published 2026 figure could not be retrieved (azdor.gov blocks automated access) — at most ~$18/yr",
+    "Federal OBBBA senior deduction is also subtracted for Arizona (A.R.S. 43-1022(35)): $6,000 per person 65+, phased out 6% of MAGI over $150k, TY2025-2028 — up to $150 per person-year (Jack in 2028 only within its window)",
+    "25% long-term-gain subtraction applies only to assets acquired after Dec 31, 2011; the file applies it to all long-term gains — overstates the subtraction by 0.625% of gains on pre-2012 lots (~$310 per $50k of such gains)",
+    "Pension subtraction up to $2,500 per recipient only for U.S. government / Arizona public retirement systems (A.R.S. 43-1022(2)); private pensions, IRAs and conversions get nothing — at most $62/yr if Jill's pension is a qualifying government pension",
+    "Standard-deduction increase for charitable contributions (up to $2,000 MFJ from TY2026) — at most $50/yr"
+  ]
+}
