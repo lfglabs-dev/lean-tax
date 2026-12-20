@@ -16,6 +16,7 @@ How a case's incomes enter the model:
 * IRA distributions (per person) and the Roth conversion (Jack's) are the plan's `wiraJack`, `wiraJill`, `conv`;
   the start-of-year IRA balances are set to cover them exactly;
 * qualified dividends `d` come from one taxable lot worth `d` with a dividend yield of 1 and no sale (`div = d`);
+* the state program reads the Medicare premiums at the lookback MAGI `irmaaMagi` (this year's AGI when absent);
 * long-term gains `g` are the year's `shockGain` (`ltcg = g`).
 
 The law (`fed`, `med`, `stateYear`) is compiled from `inputs/law` by the same Python functions that build the
@@ -42,6 +43,8 @@ structure YearCase where
   pensionJack : Rat
   pensionJill : Rat
   ss          : Rat
+  /-- Jack's share of the household's Social Security benefits -/
+  ssShareJack : Rat
   wiraJack    : Rat
   wiraJill    : Rat
   conv        : Rat
@@ -59,7 +62,7 @@ def YearCase.yearInput (c : YearCase) (st : StateYear) : YearInput :=
     states := (List.replicate Juris.all.length (default : StateYear)).set c.state.idx st
     wagesJack := c.wagesJack, wagesJill := c.wagesJill, k401Jack := c.k401Jack, k401Jill := c.k401Jill
     hsaCJack := c.hsaCJack, hsaCJill := c.hsaCJill, pensionJack := c.pensionJack, pensionJill := c.pensionJill
-    ss := c.ss, ssNoWages := c.ss, mortgage := 0, spending := 0, moveCost := 0, wagesTied := false
+    ss := c.ss, ssNoWages := c.ss, mortgage := 0, mortgageInterest := 0, ssShareJack := c.ssShareJack, spending := 0, moveCost := 0, wagesTied := false
     shockProceeds := 0, shockGain := c.longTermGains
     n65 := c.n65, medicareJack := c.medicareJack, medicareJill := c.medicareJill
     gJack := 0, gJill := 0, gJoint := 0, divYield := 1, convCap := c.conv }
@@ -90,9 +93,9 @@ def evalCase (c : YearCase) : Except String Json := do
   let st := c.stateYear
   let P := c.plan
   let enrolled : Nat := (if c.medicareJack then 1 else 0) + (if c.medicareJill then 1 else 0)
-  -- pass 1: the year as the model computes it (Medicare look-back MAGI irrelevant here)
+  -- pass 1: the year as the model computes it (income and federal numbers do not depend on the look-back MAGI)
   let inp := c.caseInput st 0
-  let (prog, hs) := program inp P
+  let (prog, _) := program inp P
   let vals := prog.evalAll P.amounts
   let pre := s!"{c.year}."
   let get := fun n => labelled prog vals (pre ++ n)
@@ -108,10 +111,14 @@ def evalCase (c : YearCase) : Except String Json := do
   let y ← match inp.years with
     | [y] => pure y
     | _ => throw "expected one year"
-  let h ← match hs with
+  -- Medicare premiums (a state input) look back to `magi`, so the state program reads the second pass
+  let magi := c.irmaaMagi.getD agi
+  let (prog2, hs2) := program (c.caseInput st magi) P
+  let vals2 := prog2.evalAll P.amounts
+  let h2 ← match hs2 with
     | [h] => pure h
     | _ => throw "expected one year of handles"
-  let xs := h.inputs.map (getV vals)
+  let xs := h2.inputs.map (getV vals2)
   -- state: the model's liability, and the same with the state's payroll tax on wages switched off
   -- (`stateTax` adds that tax last, so the difference is exactly the wage tax)
   let stateTotal := stateLiability y c.state xs
@@ -122,7 +129,8 @@ def evalCase (c : YearCase) : Except String Json := do
   let quiet := fun (s : StateYear) =>
     { s with recaptures := [], credits := 0, creditPhaseThr := none, ltcgSurtax := none, sepLtcgExempt := none,
              sepLtcgBrackets := [] }
-  let stBase := only fun s => { quiet s with brackets := [(0, 1)], deduction := 0, stdAmt := 0, stdPhaseThr := none }
+  let stBase := only fun s => { quiet s with brackets := [(0, 1)], deduction := 0, stdAmt := 0, stdPhaseThr := none,
+                                             itemizeFica := false, premFloorRate := none }
   let stTI := only fun s => { quiet s with brackets := [(0, 1)] }
   let stBracket := only quiet
   let stRecap := only (fun s => { s with credits := 0, creditPhaseThr := none, ltcgSurtax := none,
@@ -133,10 +141,7 @@ def evalCase (c : YearCase) : Except String Json := do
   let payNoAddl := payroll { y.fed with addlMedRate := 0 } c.wagesJack c.wagesJill
   let senior := objVal (B.build do let m ← B.var; seniorDeduction y.fed y.n65 m) [agi]
   -- Medicare premiums at a given MAGI: per enrolled person, and for this household through the year program
-  let magi := c.irmaaMagi.getD agi
   let premPerPerson := objVal (B.build do let m ← B.var; medicarePremiums y.med 1 m) [magi]
-  let (prog2, _) := program (c.caseInput st magi) P
-  let vals2 := prog2.evalAll P.amounts
   let premHousehold ← labelled prog2 vals2 (pre ++ "medicare")
   return Json.mkObj [
     ("id", c.id), ("state", toJson c.state), ("year", c.year),

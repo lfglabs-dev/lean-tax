@@ -26,7 +26,8 @@
       }
     ],
     "ltcg_exclusion_rate": "0",
-    "federal_income_tax_deduction": {"rate": "1", "cap": null}
+    "federal_income_tax_deduction": {"rate": "1", "cap": null},
+    "itemize_fica": true
   },
 
   "deductions": {
@@ -60,6 +61,7 @@
     "Standard deduction is AGI-tested: $8,500 MFJ at Alabama AGI <= $25,999, falling $175 per $500 to $5,000 at >= $35,500; file uses $5,000 — up to $175/yr, only in very-low-AGI years",
     "Federal income tax deduction = federal tax after nonrefundable credits (Form 1040 line 22) PLUS net investment income tax, minus refundable credits; if the model deducts income tax only, Alabama tax is overstated by 5% of NIIT — about $0-$100/yr at AGI <= $300k",
     "Defined-benefit exemption assumes Jill's pension is an IRC 414(j) defined benefit plan; if it is a defined-contribution or purchased annuity payout, only the age-65 $6,000 exclusion applies — 5% of the pension above $6,000, under ~$200/yr for a small pension",
+    "Itemized deductions (Schedule A): the model itemizes only the employee FICA tax (Social Security and Medicare, incl. Additional Medicare Tax, computed from wages) and takes the larger of that and the $5,000 standard deduction. Not modeled: mortgage interest, real estate and other taxes, gifts. The mortgage in household.json is left out: it has the same principal as the vacation condo, its use is not stated, and it is not shown to be acquisition debt on a qualified residence (IRC 163(h)(3)); if it were, Alabama tax would be about $275-$310/yr lower in 2026-2028 (5% of $5.5k-$6.2k of interest); from 2029 the interest ($4.4k-$4.8k) is below the standard deduction.",
     "Municipal occupational license taxes on wages earned in some cities (e.g. Birmingham 1%) — up to ~$1,850/yr on $185k of wages in 2026-2028, only if working in such a city (RULES excludes local taxes)"
   ]
 }

@@ -80,6 +80,12 @@ structure Excl where
   capRedThr  : Option Rat       -- cap reduced by `capRedRate` per dollar of AGI above this
   capRedRate : Rat
   tiers    : List (Rat × Rat)   -- (AGI above which, share of the exclusion lost), cumulative cliffs
+  /-- Social Security reduces the per-person cap: the cap of a person is the (cumulative) cap less that person's
+  taxable Social Security, floored at 0 (Colorado, RULES §7). -/
+  capLessSS : Bool
+  /-- In a tier with kept share `q`, the exclusion is `min(eligible income, q · income of both spouses)` instead of
+  `q · min(eligible income, cap)` (New Jersey line 28a, RULES §7). Joint-cap entries only. -/
+  tiersOnTotal : Bool
   deriving Repr, Inhabited, FromJson, ToJson
 
 /-- One jurisdiction's tax parameters for one year, resolved for this household. -/
@@ -111,6 +117,13 @@ structure StateYear where
   wageTaxRate  : Rat            -- state payroll tax on wages (e.g. disability / paid leave), per person
   wageTaxCap   : Option Rat
   col          : Rat            -- spending multiplier when living here (1 when COL is off)
+  itemizeFica  : Bool           -- AL: itemize employee FICA (+ mortgage interest) when larger than `stdAmt`
+  splitBrackets : Bool          -- DC, MS: the spouses are taxed separately on the same return (RULES §7)
+  premDed      : Rat            -- share of the Medicare premiums not paid from HSAs that is subtracted from income
+  premFloorRate : Option Rat    -- NJ: medical expenses (the premiums) above this share of income are deducted
+  recapOnStateAgi : Bool        -- NY: the recapture phase-ins are keyed on state AGI instead of federal AGI
+  recapTiTest  : Bool           -- NY: recapture entries after the first apply only above their threshold in taxable income
+  stdPhaseOnStateIncome : Bool  -- WI: the standard-deduction phase-out is keyed on state income instead of federal AGI
   deriving Repr, Inhabited, FromJson, ToJson
 
 structure YearInput where
@@ -129,6 +142,8 @@ structure YearInput where
   ss          : Rat              -- household Social Security benefits received this year
   ssNoWages   : Rat              -- benefits when location-tied wages are lost
   mortgage    : Rat
+  mortgageInterest : Rat         -- interest of this year's mortgage payments that the state may itemize (0 if none)
+  ssShareJack : Rat              -- Jack's share of the year's household benefits (0 when there are none)
   spending    : Rat              -- spending floor this year, before the COL multiplier
   moveCost    : Rat
   wagesTied   : Bool             -- wages (and 401k deferrals) only if living in the home state

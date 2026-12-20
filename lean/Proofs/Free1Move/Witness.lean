@@ -1,4 +1,6 @@
 import Proofs.Free1Move.Data
+-- sha256 a16fe5400e3b28faa848580a5663deee9fee8e1c0d147c06a1c723da6ea1b9fb  ../../../scenarios/free_1_move/baselines/greedy_rule.json
+-- sha256 61243c5cc80b60edfe00adbeaa41e1ab7bf050c4a593f68826da1d633b535501  ../../../scenarios/free_1_move/baselines/greedy_myopic.json
 open LeanTax Cert
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0

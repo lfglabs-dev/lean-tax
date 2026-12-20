@@ -3,6 +3,7 @@
   "name": "Mississippi",
   "year": 2026,
   "has_income_tax": true,
+  "spouses_taxed_separately": true,
   "income_base": {
     "start": "federal_agi",
     "addback_401k_deferrals": false,
@@ -80,7 +81,7 @@
   ],
   "unmodeled": [
     "Revenue-triggered rate cuts after 2030 under HB 1 (2025): outside the 2026-2031 horizon or contingent - $0 here.",
-    "Married 'joint or combined' returns compute tax per spouse column when both columns are positive (Form 80-100 Tax Computation Schedule), giving each spouse a $10,000 zero bracket; model applies one $10,000 zero bracket - overstates tax by up to $400/yr when both spouses have taxable income (e.g., joint brokerage dividends/gains)",
+    "Married 'joint or combined' returns compute tax per spouse column (Form 80-100 Tax Computation Schedule, Miss. Code 27-7-5), each spouse with a $10,000 zero bracket and the deductions divided as the couple chooses (spouses_taxed_separately). The model splits taxable income as evenly as the spouses' own Mississippi income allows. Investment income is split 50/50 between the spouses (the model's convention), but Jack owns about 60% of the taxable accounts. That lowers the model's tax by under $100 a year, only in years when Jill has no other Mississippi income (her zero bracket then shelters less of the investment income); at most $400 (4% of $10,000) for any ownership split.",
     "Pension exclusion requires the plan's retirement conditions to be met; Jill's pension (2031, age 65) qualifies - $0",
     "Interest on U.S./Mississippi obligations exempt; gains on Mississippi-company stock held > 1 yr exempt - $0 for this portfolio"
   ]

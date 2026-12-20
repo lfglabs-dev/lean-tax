@@ -6,7 +6,7 @@
   "package": "owlplanner",
   "version": "2026.11.24",
   "commit": "3220bc1587c6bbb38e29f2e5f3710326230debaf",
-  "license": "GPL-3.0, run out of process on a Boat VM (oracles/owl/owl_run.py)",
+  "license": "GPL-3.0, run out of process (oracles/owl/owl_run.py)",
   "python": "3.13.14",
   "solver": "HiGHS (Owl 'default'; no MOSEK licence)",
   "run_date": "2026-12-17"
@@ -57,7 +57,7 @@
    "reeval_terminal_wealth_usd": 853683.66
   },
   "greedy_myopic": {
-   "usd": 838955.4,
+   "usd": 838963.23,
    "path": [
     "CA",
     "CA",
@@ -68,7 +68,7 @@
    ],
    "plan": "scenarios/free_1_move/baselines/greedy_myopic.json",
    "reeval_legal": true,
-   "reeval_terminal_wealth_usd": 838955.4
+   "reeval_terminal_wealth_usd": 838963.23
   }
  },
  "results": [
@@ -103,75 +103,75 @@
     "failed_requirements": [
      {
       "value_usd": "-258.81",
-      "node": 55
+      "node": 63
      },
      {
       "value_usd": "-258.81",
-      "node": 80
+      "node": 89
      },
      {
       "value_usd": "-310.94",
-      "node": 116
+      "node": 133
      },
      {
       "value_usd": "-267.61",
-      "node": 142
+      "node": 160
      },
      {
       "value_usd": "-310.94",
-      "node": 143
+      "node": 161
      },
      {
       "value_usd": "-0.02",
-      "node": 184
+      "node": 210
      },
      {
       "value_usd": "-2573.06",
-      "node": 185
+      "node": 211
      },
      {
       "value_usd": "-276.70",
-      "node": 213
+      "node": 240
      },
      {
       "value_usd": "-321.51",
-      "node": 214
+      "node": 241
      },
      {
       "value_usd": "-2645.10",
-      "node": 263
+      "node": 298
      },
      {
       "value_usd": "0.00",
-      "node": 284
+      "node": 320
      },
      {
       "value_usd": "-286.11",
-      "node": 292
+      "node": 328
      },
      {
       "value_usd": "-332.44",
-      "node": 293
+      "node": 329
      },
      {
       "value_usd": "-2719.17",
-      "node": 343
+      "node": 387
      },
      {
       "value_usd": "0.00",
-      "node": 365
+      "node": 410
      },
      {
       "value_usd": "-295.84",
-      "node": 373
+      "node": 418
      },
      {
       "value_usd": "-343.74",
-      "node": 374
+      "node": 419
      },
      {
       "value_usd": "-0.05",
-      "node": 424
+      "node": 477
      }
     ],
     "terminal_wealth": "447049671914104950661437370760367557309/500000000000000000000000000000000",
@@ -180,7 +180,7 @@
     "gap_to_W_star_pct": 7.601,
     "minus_stay_ca_optimum_usd": -2467.11,
     "minus_greedy_rule_usd": 40415.68,
-    "minus_greedy_myopic_usd": 55143.94,
+    "minus_greedy_myopic_usd": 55136.11,
     "repairs": [],
     "per_year": [
      {
@@ -262,7 +262,7 @@
     "gap_to_W_star_pct": 7.605,
     "minus_stay_ca_optimum_usd": -2509.28,
     "minus_greedy_rule_usd": 40373.51,
-    "minus_greedy_myopic_usd": 55101.77,
+    "minus_greedy_myopic_usd": 55093.94,
     "repairs": [
      {
       "year": 2026,
@@ -601,55 +601,55 @@
     "failed_requirements": [
      {
       "value_usd": "-9338.15",
-      "node": 55
+      "node": 63
      },
      {
       "value_usd": "-9338.15",
-      "node": 80
+      "node": 89
      },
      {
       "value_usd": "-9655.65",
-      "node": 142
+      "node": 160
      },
      {
       "value_usd": "-0.02",
-      "node": 184
+      "node": 210
      },
      {
       "value_usd": "-2573.06",
-      "node": 185
+      "node": 211
      },
      {
       "value_usd": "-9983.94",
-      "node": 213
+      "node": 240
      },
      {
       "value_usd": "-2645.10",
-      "node": 263
+      "node": 298
      },
      {
       "value_usd": "0.00",
-      "node": 284
+      "node": 320
      },
      {
       "value_usd": "-10323.40",
-      "node": 292
+      "node": 328
      },
      {
       "value_usd": "-2719.17",
-      "node": 343
+      "node": 387
      },
      {
       "value_usd": "0.00",
-      "node": 365
+      "node": 410
      },
      {
       "value_usd": "-10674.39",
-      "node": 373
+      "node": 418
      },
      {
       "value_usd": "-0.05",
-      "node": 424
+      "node": 477
      }
     ],
     "terminal_wealth": "230427996976788514696504311527687/250000000000000000000000000",
@@ -658,7 +658,7 @@
     "gap_to_W_star_pct": 4.747,
     "minus_stay_ca_optimum_usd": 25145.54,
     "minus_greedy_rule_usd": 68028.33,
-    "minus_greedy_myopic_usd": 82756.58,
+    "minus_greedy_myopic_usd": 82748.76,
     "repairs": [],
     "per_year": [
      {
@@ -740,7 +740,7 @@
     "gap_to_W_star_pct": 4.757,
     "minus_stay_ca_optimum_usd": 25053.44,
     "minus_greedy_rule_usd": 67936.23,
-    "minus_greedy_myopic_usd": 82664.48,
+    "minus_greedy_myopic_usd": 82656.66,
     "repairs": [
      {
       "year": 2026,
@@ -1073,35 +1073,35 @@
     "failed_requirements": [
      {
       "value_usd": "-0.02",
-      "node": 184
+      "node": 210
      },
      {
       "value_usd": "-2573.06",
-      "node": 185
+      "node": 211
      },
      {
       "value_usd": "-2645.10",
-      "node": 263
+      "node": 298
      },
      {
       "value_usd": "0.00",
-      "node": 284
+      "node": 320
      },
      {
       "value_usd": "-2719.17",
-      "node": 343
+      "node": 387
      },
      {
       "value_usd": "-931.73",
-      "node": 364
+      "node": 409
      },
      {
       "value_usd": "-0.01",
-      "node": 365
+      "node": 410
      },
      {
       "value_usd": "-0.05",
-      "node": 424
+      "node": 477
      }
     ],
     "terminal_wealth": "18667401029658069361603196676472851/19531250000000000000000000000",
@@ -1110,7 +1110,7 @@
     "gap_to_W_star_pct": 1.228,
     "minus_stay_ca_optimum_usd": 59204.48,
     "minus_greedy_rule_usd": 102087.27,
-    "minus_greedy_myopic_usd": 116815.53,
+    "minus_greedy_myopic_usd": 116807.7,
     "repairs": [],
     "per_year": [
      {
@@ -1192,7 +1192,7 @@
     "gap_to_W_star_pct": 1.236,
     "minus_stay_ca_optimum_usd": 59126.84,
     "minus_greedy_rule_usd": 102009.63,
-    "minus_greedy_myopic_usd": 116737.88,
+    "minus_greedy_myopic_usd": 116730.06,
     "repairs": [
      {
       "year": 2028,
@@ -1519,35 +1519,35 @@
     "failed_requirements": [
      {
       "value_usd": "-0.02",
-      "node": 184
+      "node": 210
      },
      {
       "value_usd": "-2573.06",
-      "node": 185
+      "node": 211
      },
      {
       "value_usd": "-2645.10",
-      "node": 263
+      "node": 298
      },
      {
       "value_usd": "0.00",
-      "node": 284
+      "node": 320
      },
      {
       "value_usd": "-2719.17",
-      "node": 343
+      "node": 387
      },
      {
       "value_usd": "-931.73",
-      "node": 364
+      "node": 409
      },
      {
       "value_usd": "0.00",
-      "node": 365
+      "node": 410
      },
      {
       "value_usd": "-0.05",
-      "node": 424
+      "node": 477
      }
     ],
     "terminal_wealth": "1493558200188551484459915449538069/1562500000000000000000000000",
@@ -1556,7 +1556,7 @@
     "gap_to_W_star_pct": 1.217,
     "minus_stay_ca_optimum_usd": 59310.8,
     "minus_greedy_rule_usd": 102193.59,
-    "minus_greedy_myopic_usd": 116921.84,
+    "minus_greedy_myopic_usd": 116914.02,
     "repairs": [],
     "per_year": [
      {
@@ -1638,7 +1638,7 @@
     "gap_to_W_star_pct": 1.224,
     "minus_stay_ca_optimum_usd": 59239.08,
     "minus_greedy_rule_usd": 102121.87,
-    "minus_greedy_myopic_usd": 116850.13,
+    "minus_greedy_myopic_usd": 116842.3,
     "repairs": [
      {
       "year": 2028,
@@ -1965,75 +1965,75 @@
     "failed_requirements": [
      {
       "value_usd": "-258.81",
-      "node": 55
+      "node": 63
      },
      {
       "value_usd": "-258.81",
-      "node": 80
+      "node": 89
      },
      {
       "value_usd": "-310.94",
-      "node": 116
+      "node": 133
      },
      {
       "value_usd": "-267.61",
-      "node": 142
+      "node": 160
      },
      {
       "value_usd": "-310.94",
-      "node": 143
+      "node": 161
      },
      {
       "value_usd": "-0.02",
-      "node": 184
+      "node": 210
      },
      {
       "value_usd": "-2573.06",
-      "node": 185
+      "node": 211
      },
      {
       "value_usd": "-276.70",
-      "node": 213
+      "node": 240
      },
      {
       "value_usd": "-321.51",
-      "node": 214
+      "node": 241
      },
      {
       "value_usd": "-2645.10",
-      "node": 263
+      "node": 298
      },
      {
       "value_usd": "0.00",
-      "node": 284
+      "node": 320
      },
      {
       "value_usd": "-286.11",
-      "node": 292
+      "node": 328
      },
      {
       "value_usd": "-332.44",
-      "node": 293
+      "node": 329
      },
      {
       "value_usd": "-2719.17",
-      "node": 343
+      "node": 387
      },
      {
       "value_usd": "0.00",
-      "node": 365
+      "node": 410
      },
      {
       "value_usd": "-295.84",
-      "node": 373
+      "node": 418
      },
      {
       "value_usd": "-343.74",
-      "node": 374
+      "node": 419
      },
      {
       "value_usd": "-0.05",
-      "node": 424
+      "node": 477
      }
     ],
     "terminal_wealth": "447049671914104950661437370760367557309/500000000000000000000000000000000",
@@ -2042,7 +2042,7 @@
     "gap_to_W_star_pct": 7.601,
     "minus_stay_ca_optimum_usd": -2467.11,
     "minus_greedy_rule_usd": 40415.68,
-    "minus_greedy_myopic_usd": 55143.94,
+    "minus_greedy_myopic_usd": 55136.11,
     "repairs": [],
     "per_year": [
      {
@@ -2124,7 +2124,7 @@
     "gap_to_W_star_pct": 7.605,
     "minus_stay_ca_optimum_usd": -2509.28,
     "minus_greedy_rule_usd": 40373.51,
-    "minus_greedy_myopic_usd": 55101.77,
+    "minus_greedy_myopic_usd": 55093.94,
     "repairs": [
      {
       "year": 2026,
@@ -2463,23 +2463,23 @@
     "failed_requirements": [
      {
       "value_usd": "-2645.10",
-      "node": 263
+      "node": 298
      },
      {
       "value_usd": "0.00",
-      "node": 286
+      "node": 322
      },
      {
       "value_usd": "-2719.17",
-      "node": 343
+      "node": 387
      },
      {
       "value_usd": "-0.01",
-      "node": 367
+      "node": 412
      },
      {
       "value_usd": "-0.05",
-      "node": 424
+      "node": 477
      }
     ],
     "terminal_wealth": "1800817269093206391980276881628375066407285325661559348625303/2059844461518517807130623828125000000000000000000000000",
@@ -2488,7 +2488,7 @@
     "gap_to_W_star_pct": 9.652,
     "minus_stay_ca_optimum_usd": -22317.3,
     "minus_greedy_rule_usd": 20565.49,
-    "minus_greedy_myopic_usd": 35293.75,
+    "minus_greedy_myopic_usd": 35285.92,
     "repairs": [],
     "per_year": [
      {
@@ -2570,7 +2570,7 @@
     "gap_to_W_star_pct": 9.654,
     "minus_stay_ca_optimum_usd": -22337.59,
     "minus_greedy_rule_usd": 20545.2,
-    "minus_greedy_myopic_usd": 35273.46,
+    "minus_greedy_myopic_usd": 35265.63,
     "repairs": [
      {
       "year": 2029,
@@ -2877,47 +2877,47 @@
     "failed_requirements": [
      {
       "value_usd": "-5137.62",
-      "node": 55
+      "node": 63
      },
      {
       "value_usd": "-5137.62",
-      "node": 80
+      "node": 89
      },
      {
       "value_usd": "-5312.30",
-      "node": 142
+      "node": 160
      },
      {
       "value_usd": "-5492.92",
-      "node": 213
+      "node": 240
      },
      {
       "value_usd": "-2645.10",
-      "node": 263
+      "node": 298
      },
      {
       "value_usd": "0.00",
-      "node": 286
+      "node": 322
      },
      {
       "value_usd": "-5679.68",
-      "node": 292
+      "node": 328
      },
      {
       "value_usd": "-2719.17",
-      "node": 343
+      "node": 387
      },
      {
       "value_usd": "-0.01",
-      "node": 367
+      "node": 412
      },
      {
       "value_usd": "-5872.79",
-      "node": 373
+      "node": 418
      },
      {
       "value_usd": "-0.05",
-      "node": 424
+      "node": 477
      }
     ],
     "terminal_wealth": "444697452577506612931664181/500000000000000000000",
@@ -2926,7 +2926,7 @@
     "gap_to_W_star_pct": 8.087,
     "minus_stay_ca_optimum_usd": -7171.54,
     "minus_greedy_rule_usd": 35711.24,
-    "minus_greedy_myopic_usd": 50439.5,
+    "minus_greedy_myopic_usd": 50431.67,
     "repairs": [],
     "per_year": [
      {
@@ -3008,7 +3008,7 @@
     "gap_to_W_star_pct": 8.101,
     "minus_stay_ca_optimum_usd": -7310.35,
     "minus_greedy_rule_usd": 35572.44,
-    "minus_greedy_myopic_usd": 50300.7,
+    "minus_greedy_myopic_usd": 50292.87,
     "repairs": [
      {
       "year": 2026,
@@ -3327,35 +3327,35 @@
     "failed_requirements": [
      {
       "value_usd": "-0.02",
-      "node": 184
+      "node": 210
      },
      {
       "value_usd": "-2573.06",
-      "node": 185
+      "node": 211
      },
      {
       "value_usd": "-2645.10",
-      "node": 263
+      "node": 298
      },
      {
       "value_usd": "0.00",
-      "node": 284
+      "node": 320
      },
      {
       "value_usd": "-2719.17",
-      "node": 343
+      "node": 387
      },
      {
       "value_usd": "-931.73",
-      "node": 364
+      "node": 409
      },
      {
       "value_usd": "0.00",
-      "node": 365
+      "node": 410
      },
      {
       "value_usd": "-0.05",
-      "node": 424
+      "node": 477
      }
     ],
     "terminal_wealth": "18881367402229519262103196676472851/19531250000000000000000000000",
@@ -3364,7 +3364,7 @@
     "gap_to_W_star_pct": 0.095,
     "minus_stay_ca_optimum_usd": 70159.56,
     "minus_greedy_rule_usd": 113042.35,
-    "minus_greedy_myopic_usd": 127770.61,
+    "minus_greedy_myopic_usd": 127762.78,
     "repairs": [],
     "per_year": [
      {
@@ -3446,7 +3446,7 @@
     "gap_to_W_star_pct": 0.103,
     "minus_stay_ca_optimum_usd": 70081.92,
     "minus_greedy_rule_usd": 112964.7,
-    "minus_greedy_myopic_usd": 127692.96,
+    "minus_greedy_myopic_usd": 127685.14,
     "repairs": [
      {
       "year": 2028,
@@ -3769,35 +3769,35 @@
     "failed_requirements": [
      {
       "value_usd": "-0.02",
-      "node": 184
+      "node": 210
      },
      {
       "value_usd": "-2573.06",
-      "node": 185
+      "node": 211
      },
      {
       "value_usd": "-2645.10",
-      "node": 263
+      "node": 298
      },
      {
       "value_usd": "0.00",
-      "node": 284
+      "node": 320
      },
      {
       "value_usd": "-2719.17",
-      "node": 343
+      "node": 387
      },
      {
       "value_usd": "-931.73",
-      "node": 364
+      "node": 409
      },
      {
       "value_usd": "-0.01",
-      "node": 365
+      "node": 410
      },
      {
       "value_usd": "-0.05",
-      "node": 424
+      "node": 477
      }
     ],
     "terminal_wealth": "18629050911817449486192398331045351/19531250000000000000000000000",
@@ -3806,7 +3806,7 @@
     "gap_to_W_star_pct": 1.43,
     "minus_stay_ca_optimum_usd": 57240.96,
     "minus_greedy_rule_usd": 100123.74,
-    "minus_greedy_myopic_usd": 114852.0,
+    "minus_greedy_myopic_usd": 114844.18,
     "repairs": [],
     "per_year": [
      {
@@ -3888,7 +3888,7 @@
     "gap_to_W_star_pct": 1.439,
     "minus_stay_ca_optimum_usd": 57163.31,
     "minus_greedy_rule_usd": 100046.1,
-    "minus_greedy_myopic_usd": 114774.36,
+    "minus_greedy_myopic_usd": 114766.53,
     "repairs": [
      {
       "year": 2028,
@@ -4211,79 +4211,79 @@
     "failed_requirements": [
      {
       "value_usd": "-132.63",
-      "node": 55
+      "node": 63
      },
      {
       "value_usd": "-132.63",
-      "node": 80
+      "node": 89
      },
      {
       "value_usd": "-96.94",
-      "node": 116
+      "node": 133
      },
      {
       "value_usd": "-137.14",
-      "node": 142
+      "node": 160
      },
      {
       "value_usd": "-96.94",
-      "node": 143
+      "node": 161
      },
      {
       "value_usd": "-0.02",
-      "node": 184
+      "node": 210
      },
      {
       "value_usd": "-2573.06",
-      "node": 185
+      "node": 211
      },
      {
       "value_usd": "-141.80",
-      "node": 213
+      "node": 240
      },
      {
       "value_usd": "-100.23",
-      "node": 214
+      "node": 241
      },
      {
       "value_usd": "-2645.10",
-      "node": 263
+      "node": 298
      },
      {
       "value_usd": "0.00",
-      "node": 284
+      "node": 320
      },
      {
       "value_usd": "-146.62",
-      "node": 292
+      "node": 328
      },
      {
       "value_usd": "-103.64",
-      "node": 293
+      "node": 329
      },
      {
       "value_usd": "-2719.17",
-      "node": 343
+      "node": 387
      },
      {
       "value_usd": "-931.73",
-      "node": 364
+      "node": 409
      },
      {
       "value_usd": "-0.01",
-      "node": 365
+      "node": 410
      },
      {
       "value_usd": "-151.61",
-      "node": 373
+      "node": 418
      },
      {
       "value_usd": "-107.16",
-      "node": 374
+      "node": 419
      },
      {
       "value_usd": "-0.05",
-      "node": 424
+      "node": 477
      }
     ],
     "terminal_wealth": "18485705588141220606455279817612741/19531250000000000000000000000",
@@ -4292,7 +4292,7 @@
     "gap_to_W_star_pct": 2.189,
     "minus_stay_ca_optimum_usd": 49901.68,
     "minus_greedy_rule_usd": 92784.46,
-    "minus_greedy_myopic_usd": 107512.72,
+    "minus_greedy_myopic_usd": 107504.89,
     "repairs": [],
     "per_year": [
      {
@@ -4374,7 +4374,7 @@
     "gap_to_W_star_pct": 2.199,
     "minus_stay_ca_optimum_usd": 49807.46,
     "minus_greedy_rule_usd": 92690.25,
-    "minus_greedy_myopic_usd": 107418.5,
+    "minus_greedy_myopic_usd": 107410.68,
     "repairs": [
      {
       "year": 2026,

@@ -1,81 +1,16 @@
-unpacked scenarios/free_1_move/certificate.json (24M)
-unpacked scenarios/high_gain_shock/certificate.json (19M)
-unpacked scenarios/multi_move_col/certificate.json (90M)
-unpacked scenarios/stay_ca/certificate.json (14M)
-⚠ [40/57] Replayed LeanTax.Cert.Sound1
-warning: LeanTax/Cert/Sound1.lean:282:21: This simp argument is unused:
-  hc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, Option.getD_some]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound1.lean:282:25: This simp argument is unused:
-  Option.getD_some
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, hc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [42/57] Replayed LeanTax.Cert.Sound
+unpacked scenarios/free_1_move/certificate.json (44M)
+unpacked scenarios/high_gain_shock/certificate.json (27M)
+unpacked scenarios/multi_move_col/certificate.json (152M)
+unpacked scenarios/stay_ca/certificate.json (26M)
+⚠ [28/57] Replayed LeanTax.Cert.Sound
 warning: LeanTax/Cert/Sound.lean:133:15: Variable name `ht` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _ht
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LeanTax/Cert/Sound.lean:144:17: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, List.all_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:35: This simp argument is unused:
-  List.all_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:53: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, List.all_eq_true] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:40: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, decide_eq_true_eq] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:58: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, Bool.and_eq_true] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 Build completed successfully (57 jobs).
-BUILD TIME model 1 s
-⚠ [26/41] Replayed LeanTax.Cert.Sound1
-warning: LeanTax/Cert/Sound1.lean:282:21: This simp argument is unused:
-  hc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, Option.getD_some]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound1.lean:282:25: This simp argument is unused:
-  Option.getD_some
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, hc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BUILD TIME model 0 s
 ⚠ [28/41] Replayed LeanTax.Cert.Sound
 warning: LeanTax/Cert/Sound.lean:133:15: Variable name `ht` is not explicitly referenced.
 
@@ -83,62 +18,12 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ht
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LeanTax/Cert/Sound.lean:144:17: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, List.all_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:35: This simp argument is unused:
-  List.all_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:53: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, List.all_eq_true] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:40: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, decide_eq_true_eq] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:58: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, Bool.and_eq_true] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-ℹ [34/41] Built Proofs.StayCa.Data (21s)
-info: Proofs/StayCa/Data.lean:15:0: Proofs.StayCa.C: 718 lemmas, 7 final pieces
-✔ [36/41] Built Proofs.StayCa.Tb (6.3s)
-✔ [38/41] Built Proofs.StayCa.Attained (52s)
-✔ [40/41] Built Proofs.StayCa.Witness (87s)
+ℹ [34/41] Built Proofs.StayCa.Data (19s)
+info: Proofs/StayCa/Data.lean:18:0: Proofs.StayCa.C: 700 lemmas, 35 final pieces
+✔ [36/41] Built Proofs.StayCa.Tb (3.3s)
+✔ [38/41] Built Proofs.StayCa.Attained (46s)
+✔ [40/41] Built Proofs.StayCa.Witness (96s)
 Build completed successfully (41 jobs).
-⚠ [26/47] Replayed LeanTax.Cert.Sound1
-warning: LeanTax/Cert/Sound1.lean:282:21: This simp argument is unused:
-  hc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, Option.getD_some]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound1.lean:282:25: This simp argument is unused:
-  Option.getD_some
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, hc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ⚠ [28/47] Replayed LeanTax.Cert.Sound
 warning: LeanTax/Cert/Sound.lean:133:15: Variable name `ht` is not explicitly referenced.
 
@@ -146,65 +31,15 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ht
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LeanTax/Cert/Sound.lean:144:17: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, List.all_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:35: This simp argument is unused:
-  List.all_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:53: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, List.all_eq_true] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:40: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, decide_eq_true_eq] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:58: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, Bool.and_eq_true] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ℹ [34/47] Replayed Proofs.StayCa.Data
-info: Proofs/StayCa/Data.lean:15:0: Proofs.StayCa.C: 718 lemmas, 7 final pieces
-✔ [36/47] Built Proofs.StayCa.Part2 (119s)
-✔ [38/47] Built Proofs.StayCa.Part0 (151s)
-✔ [40/47] Built Proofs.StayCa.Part3 (157s)
-✔ [42/47] Built Proofs.StayCa.Part1 (164s)
-✔ [44/47] Built Proofs.StayCa.Part4 (177s)
-✔ [46/47] Built Proofs.StayCa.Part5 (178s)
+info: Proofs/StayCa/Data.lean:18:0: Proofs.StayCa.C: 700 lemmas, 35 final pieces
+✔ [36/47] Built Proofs.StayCa.Part5 (112s)
+✔ [38/47] Built Proofs.StayCa.Part2 (117s)
+✔ [40/47] Built Proofs.StayCa.Part3 (120s)
+✔ [42/47] Built Proofs.StayCa.Part1 (121s)
+✔ [44/47] Built Proofs.StayCa.Part4 (124s)
+✔ [46/47] Built Proofs.StayCa.Part0 (130s)
 Build completed successfully (47 jobs).
-⚠ [26/47] Replayed LeanTax.Cert.Sound1
-warning: LeanTax/Cert/Sound1.lean:282:21: This simp argument is unused:
-  hc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, Option.getD_some]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound1.lean:282:25: This simp argument is unused:
-  Option.getD_some
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, hc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ⚠ [28/47] Replayed LeanTax.Cert.Sound
 warning: LeanTax/Cert/Sound.lean:133:15: Variable name `ht` is not explicitly referenced.
 
@@ -212,65 +47,15 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ht
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LeanTax/Cert/Sound.lean:144:17: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, List.all_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:35: This simp argument is unused:
-  List.all_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:53: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, List.all_eq_true] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:40: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, decide_eq_true_eq] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:58: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, Bool.and_eq_true] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ℹ [34/47] Replayed Proofs.StayCa.Data
-info: Proofs/StayCa/Data.lean:15:0: Proofs.StayCa.C: 718 lemmas, 7 final pieces
-✔ [36/47] Built Proofs.StayCa.Part6 (154s)
-✔ [38/47] Built Proofs.StayCa.Part7 (160s)
-✔ [40/47] Built Proofs.StayCa.Part9 (161s)
-✔ [42/47] Built Proofs.StayCa.Part8 (175s)
-✔ [44/47] Built Proofs.StayCa.Part11 (186s)
-✔ [46/47] Built Proofs.StayCa.Part10 (227s)
+info: Proofs/StayCa/Data.lean:18:0: Proofs.StayCa.C: 700 lemmas, 35 final pieces
+✔ [36/47] Built Proofs.StayCa.Part11 (99s)
+✔ [38/47] Built Proofs.StayCa.Part9 (109s)
+✔ [40/47] Built Proofs.StayCa.Part6 (120s)
+✔ [42/47] Built Proofs.StayCa.Part7 (121s)
+✔ [44/47] Built Proofs.StayCa.Part8 (137s)
+✔ [46/47] Built Proofs.StayCa.Part10 (142s)
 Build completed successfully (47 jobs).
-⚠ [26/67] Replayed LeanTax.Cert.Sound1
-warning: LeanTax/Cert/Sound1.lean:282:21: This simp argument is unused:
-  hc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, Option.getD_some]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound1.lean:282:25: This simp argument is unused:
-  Option.getD_some
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, hc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ⚠ [28/67] Replayed LeanTax.Cert.Sound
 warning: LeanTax/Cert/Sound.lean:133:15: Variable name `ht` is not explicitly referenced.
 
@@ -278,62 +63,12 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ht
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LeanTax/Cert/Sound.lean:144:17: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, List.all_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:35: This simp argument is unused:
-  List.all_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:53: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, List.all_eq_true] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:40: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, decide_eq_true_eq] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:58: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, Bool.and_eq_true] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ℹ [34/67] Replayed Proofs.StayCa.Data
-info: Proofs/StayCa/Data.lean:15:0: Proofs.StayCa.C: 718 lemmas, 7 final pieces
-ℹ [66/67] Built Proofs.StayCa.Main (25s)
+info: Proofs/StayCa/Data.lean:18:0: Proofs.StayCa.C: 700 lemmas, 35 final pieces
+ℹ [66/67] Built Proofs.StayCa.Main (14s)
 info: Proofs/StayCa/Main.lean:31:0: 'Proofs.StayCa.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (67 jobs).
-BUILD TIME StayCa 542 s
-⚠ [26/41] Replayed LeanTax.Cert.Sound1
-warning: LeanTax/Cert/Sound1.lean:282:21: This simp argument is unused:
-  hc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, Option.getD_some]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound1.lean:282:25: This simp argument is unused:
-  Option.getD_some
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, hc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BUILD TIME StayCa 404 s
 ⚠ [28/41] Replayed LeanTax.Cert.Sound
 warning: LeanTax/Cert/Sound.lean:133:15: Variable name `ht` is not explicitly referenced.
 
@@ -341,62 +76,12 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ht
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LeanTax/Cert/Sound.lean:144:17: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, List.all_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:35: This simp argument is unused:
-  List.all_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:53: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, List.all_eq_true] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:40: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, decide_eq_true_eq] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:58: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, Bool.and_eq_true] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-ℹ [34/41] Built Proofs.Free1Move.Data (31s)
-info: Proofs/Free1Move/Data.lean:15:0: Proofs.Free1Move.C: 1101 lemmas, 20 final pieces
-✔ [36/41] Built Proofs.Free1Move.Tb (5.2s)
-✔ [38/41] Built Proofs.Free1Move.Attained (42s)
-✔ [40/41] Built Proofs.Free1Move.Witness (78s)
+ℹ [34/41] Built Proofs.Free1Move.Data (40s)
+info: Proofs/Free1Move/Data.lean:18:0: Proofs.Free1Move.C: 1055 lemmas, 90 final pieces
+✔ [36/41] Built Proofs.Free1Move.Tb (3.3s)
+✔ [38/41] Built Proofs.Free1Move.Attained (38s)
+✔ [40/41] Built Proofs.Free1Move.Witness (66s)
 Build completed successfully (41 jobs).
-⚠ [26/47] Replayed LeanTax.Cert.Sound1
-warning: LeanTax/Cert/Sound1.lean:282:21: This simp argument is unused:
-  hc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, Option.getD_some]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound1.lean:282:25: This simp argument is unused:
-  Option.getD_some
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, hc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ⚠ [28/47] Replayed LeanTax.Cert.Sound
 warning: LeanTax/Cert/Sound.lean:133:15: Variable name `ht` is not explicitly referenced.
 
@@ -404,65 +89,15 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ht
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LeanTax/Cert/Sound.lean:144:17: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, List.all_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:35: This simp argument is unused:
-  List.all_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:53: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, List.all_eq_true] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:40: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, decide_eq_true_eq] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:58: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, Bool.and_eq_true] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ℹ [34/47] Replayed Proofs.Free1Move.Data
-info: Proofs/Free1Move/Data.lean:15:0: Proofs.Free1Move.C: 1101 lemmas, 20 final pieces
-✔ [36/47] Built Proofs.Free1Move.Part2 (221s)
-✔ [38/47] Built Proofs.Free1Move.Part5 (236s)
-✔ [40/47] Built Proofs.Free1Move.Part0 (251s)
-✔ [42/47] Built Proofs.Free1Move.Part3 (258s)
-✔ [44/47] Built Proofs.Free1Move.Part1 (265s)
-✔ [46/47] Built Proofs.Free1Move.Part4 (265s)
+info: Proofs/Free1Move/Data.lean:18:0: Proofs.Free1Move.C: 1055 lemmas, 90 final pieces
+✔ [36/47] Built Proofs.Free1Move.Part1 (323s)
+✔ [38/47] Built Proofs.Free1Move.Part4 (353s)
+✔ [40/47] Built Proofs.Free1Move.Part2 (354s)
+✔ [42/47] Built Proofs.Free1Move.Part3 (354s)
+✔ [44/47] Built Proofs.Free1Move.Part0 (381s)
+✔ [46/47] Built Proofs.Free1Move.Part5 (405s)
 Build completed successfully (47 jobs).
-⚠ [26/47] Replayed LeanTax.Cert.Sound1
-warning: LeanTax/Cert/Sound1.lean:282:21: This simp argument is unused:
-  hc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, Option.getD_some]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound1.lean:282:25: This simp argument is unused:
-  Option.getD_some
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, hc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ⚠ [28/47] Replayed LeanTax.Cert.Sound
 warning: LeanTax/Cert/Sound.lean:133:15: Variable name `ht` is not explicitly referenced.
 
@@ -470,65 +105,15 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ht
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LeanTax/Cert/Sound.lean:144:17: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, List.all_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:35: This simp argument is unused:
-  List.all_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:53: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, List.all_eq_true] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:40: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, decide_eq_true_eq] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:58: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, Bool.and_eq_true] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ℹ [34/47] Replayed Proofs.Free1Move.Data
-info: Proofs/Free1Move/Data.lean:15:0: Proofs.Free1Move.C: 1101 lemmas, 20 final pieces
-✔ [36/47] Built Proofs.Free1Move.Part6 (266s)
-✔ [38/47] Built Proofs.Free1Move.Part10 (267s)
-✔ [40/47] Built Proofs.Free1Move.Part9 (269s)
-✔ [42/47] Built Proofs.Free1Move.Part7 (279s)
-✔ [44/47] Built Proofs.Free1Move.Part11 (337s)
-✔ [46/47] Built Proofs.Free1Move.Part8 (407s)
+info: Proofs/Free1Move/Data.lean:18:0: Proofs.Free1Move.C: 1055 lemmas, 90 final pieces
+✔ [36/47] Built Proofs.Free1Move.Part9 (318s)
+✔ [38/47] Built Proofs.Free1Move.Part6 (322s)
+✔ [40/47] Built Proofs.Free1Move.Part7 (334s)
+✔ [42/47] Built Proofs.Free1Move.Part10 (369s)
+✔ [44/47] Built Proofs.Free1Move.Part11 (388s)
+✔ [46/47] Built Proofs.Free1Move.Part8 (388s)
 Build completed successfully (47 jobs).
-⚠ [26/67] Replayed LeanTax.Cert.Sound1
-warning: LeanTax/Cert/Sound1.lean:282:21: This simp argument is unused:
-  hc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, Option.getD_some]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound1.lean:282:25: This simp argument is unused:
-  Option.getD_some
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, hc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ⚠ [28/67] Replayed LeanTax.Cert.Sound
 warning: LeanTax/Cert/Sound.lean:133:15: Variable name `ht` is not explicitly referenced.
 
@@ -536,62 +121,12 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ht
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LeanTax/Cert/Sound.lean:144:17: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, List.all_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:35: This simp argument is unused:
-  List.all_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:53: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, List.all_eq_true] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:40: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, decide_eq_true_eq] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:58: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, Bool.and_eq_true] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ℹ [34/67] Replayed Proofs.Free1Move.Data
-info: Proofs/Free1Move/Data.lean:15:0: Proofs.Free1Move.C: 1101 lemmas, 20 final pieces
-ℹ [66/67] Built Proofs.Free1Move.Main (81s)
+info: Proofs/Free1Move/Data.lean:18:0: Proofs.Free1Move.C: 1055 lemmas, 90 final pieces
+ℹ [66/67] Built Proofs.Free1Move.Main (34s)
 info: Proofs/Free1Move/Main.lean:31:0: 'Proofs.Free1Move.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (67 jobs).
-BUILD TIME Free1Move 869 s
-⚠ [26/41] Replayed LeanTax.Cert.Sound1
-warning: LeanTax/Cert/Sound1.lean:282:21: This simp argument is unused:
-  hc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, Option.getD_some]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound1.lean:282:25: This simp argument is unused:
-  Option.getD_some
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, hc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BUILD TIME Free1Move 936 s
 ⚠ [28/41] Replayed LeanTax.Cert.Sound
 warning: LeanTax/Cert/Sound.lean:133:15: Variable name `ht` is not explicitly referenced.
 
@@ -599,62 +134,12 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ht
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LeanTax/Cert/Sound.lean:144:17: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, List.all_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:35: This simp argument is unused:
-  List.all_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:53: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, List.all_eq_true] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:40: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, decide_eq_true_eq] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:58: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, Bool.and_eq_true] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-ℹ [34/41] Built Proofs.HighGainShock.Data (29s)
-info: Proofs/HighGainShock/Data.lean:15:0: Proofs.HighGainShock.C: 1079 lemmas, 12 final pieces
-✔ [36/41] Built Proofs.HighGainShock.Tb (5.2s)
-✔ [38/41] Built Proofs.HighGainShock.Attained (48s)
-✔ [40/41] Built Proofs.HighGainShock.Witness (95s)
+ℹ [34/41] Built Proofs.HighGainShock.Data (32s)
+info: Proofs/HighGainShock/Data.lean:18:0: Proofs.HighGainShock.C: 965 lemmas, 48 final pieces
+✔ [36/41] Built Proofs.HighGainShock.Tb (2.0s)
+✔ [38/41] Built Proofs.HighGainShock.Attained (27s)
+✔ [40/41] Built Proofs.HighGainShock.Witness (54s)
 Build completed successfully (41 jobs).
-⚠ [26/47] Replayed LeanTax.Cert.Sound1
-warning: LeanTax/Cert/Sound1.lean:282:21: This simp argument is unused:
-  hc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, Option.getD_some]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound1.lean:282:25: This simp argument is unused:
-  Option.getD_some
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, hc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ⚠ [28/47] Replayed LeanTax.Cert.Sound
 warning: LeanTax/Cert/Sound.lean:133:15: Variable name `ht` is not explicitly referenced.
 
@@ -662,65 +147,15 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ht
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LeanTax/Cert/Sound.lean:144:17: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, List.all_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:35: This simp argument is unused:
-  List.all_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:53: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, List.all_eq_true] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:40: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, decide_eq_true_eq] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:58: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, Bool.and_eq_true] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ℹ [34/47] Replayed Proofs.HighGainShock.Data
-info: Proofs/HighGainShock/Data.lean:15:0: Proofs.HighGainShock.C: 1079 lemmas, 12 final pieces
-✔ [36/47] Built Proofs.HighGainShock.Part3 (216s)
-✔ [38/47] Built Proofs.HighGainShock.Part1 (219s)
-✔ [40/47] Built Proofs.HighGainShock.Part2 (224s)
-✔ [42/47] Built Proofs.HighGainShock.Part5 (226s)
-✔ [44/47] Built Proofs.HighGainShock.Part0 (243s)
-✔ [46/47] Built Proofs.HighGainShock.Part4 (250s)
+info: Proofs/HighGainShock/Data.lean:18:0: Proofs.HighGainShock.C: 965 lemmas, 48 final pieces
+✔ [36/47] Built Proofs.HighGainShock.Part0 (386s)
+✔ [38/47] Built Proofs.HighGainShock.Part2 (386s)
+✔ [40/47] Built Proofs.HighGainShock.Part3 (405s)
+✔ [42/47] Built Proofs.HighGainShock.Part5 (405s)
+✔ [44/47] Built Proofs.HighGainShock.Part4 (406s)
+✔ [46/47] Built Proofs.HighGainShock.Part1 (446s)
 Build completed successfully (47 jobs).
-⚠ [26/47] Replayed LeanTax.Cert.Sound1
-warning: LeanTax/Cert/Sound1.lean:282:21: This simp argument is unused:
-  hc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, Option.getD_some]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound1.lean:282:25: This simp argument is unused:
-  Option.getD_some
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, hc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ⚠ [28/47] Replayed LeanTax.Cert.Sound
 warning: LeanTax/Cert/Sound.lean:133:15: Variable name `ht` is not explicitly referenced.
 
@@ -728,65 +163,15 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ht
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LeanTax/Cert/Sound.lean:144:17: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, List.all_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:35: This simp argument is unused:
-  List.all_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:53: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, List.all_eq_true] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:40: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, decide_eq_true_eq] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:58: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, Bool.and_eq_true] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ℹ [34/47] Replayed Proofs.HighGainShock.Data
-info: Proofs/HighGainShock/Data.lean:15:0: Proofs.HighGainShock.C: 1079 lemmas, 12 final pieces
-✔ [36/47] Built Proofs.HighGainShock.Part10 (146s)
-✔ [38/47] Built Proofs.HighGainShock.Part9 (190s)
-✔ [40/47] Built Proofs.HighGainShock.Part11 (190s)
-✔ [42/47] Built Proofs.HighGainShock.Part6 (194s)
-✔ [44/47] Built Proofs.HighGainShock.Part8 (196s)
-✔ [46/47] Built Proofs.HighGainShock.Part7 (202s)
+info: Proofs/HighGainShock/Data.lean:18:0: Proofs.HighGainShock.C: 965 lemmas, 48 final pieces
+✔ [36/47] Built Proofs.HighGainShock.Part10 (342s)
+✔ [38/47] Built Proofs.HighGainShock.Part9 (346s)
+✔ [40/47] Built Proofs.HighGainShock.Part11 (379s)
+✔ [42/47] Built Proofs.HighGainShock.Part8 (396s)
+✔ [44/47] Built Proofs.HighGainShock.Part7 (415s)
+✔ [46/47] Built Proofs.HighGainShock.Part6 (449s)
 Build completed successfully (47 jobs).
-⚠ [26/67] Replayed LeanTax.Cert.Sound1
-warning: LeanTax/Cert/Sound1.lean:282:21: This simp argument is unused:
-  hc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, Option.getD_some]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound1.lean:282:25: This simp argument is unused:
-  Option.getD_some
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, hc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ⚠ [28/67] Replayed LeanTax.Cert.Sound
 warning: LeanTax/Cert/Sound.lean:133:15: Variable name `ht` is not explicitly referenced.
 
@@ -794,62 +179,12 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ht
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LeanTax/Cert/Sound.lean:144:17: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, List.all_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:35: This simp argument is unused:
-  List.all_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:53: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, List.all_eq_true] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:40: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, decide_eq_true_eq] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:58: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, Bool.and_eq_true] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ℹ [34/67] Replayed Proofs.HighGainShock.Data
-info: Proofs/HighGainShock/Data.lean:15:0: Proofs.HighGainShock.C: 1079 lemmas, 12 final pieces
-ℹ [66/67] Built Proofs.HighGainShock.Main (32s)
+info: Proofs/HighGainShock/Data.lean:18:0: Proofs.HighGainShock.C: 965 lemmas, 48 final pieces
+ℹ [66/67] Built Proofs.HighGainShock.Main (28s)
 info: Proofs/HighGainShock/Main.lean:31:0: 'Proofs.HighGainShock.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (67 jobs).
-BUILD TIME HighGainShock 613 s
-⚠ [26/41] Replayed LeanTax.Cert.Sound1
-warning: LeanTax/Cert/Sound1.lean:282:21: This simp argument is unused:
-  hc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, Option.getD_some]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound1.lean:282:25: This simp argument is unused:
-  Option.getD_some
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, hc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BUILD TIME HighGainShock 1014 s
 ⚠ [28/41] Replayed LeanTax.Cert.Sound
 warning: LeanTax/Cert/Sound.lean:133:15: Variable name `ht` is not explicitly referenced.
 
@@ -857,62 +192,12 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ht
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LeanTax/Cert/Sound.lean:144:17: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, List.all_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:35: This simp argument is unused:
-  List.all_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:53: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, List.all_eq_true] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:40: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, decide_eq_true_eq] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:58: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, Bool.and_eq_true] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-ℹ [34/41] Built Proofs.MultiMoveCol.Data (73s)
-info: Proofs/MultiMoveCol/Data.lean:15:0: Proofs.MultiMoveCol.C: 2562 lemmas, 46 final pieces
-✔ [36/41] Built Proofs.MultiMoveCol.Tb (10s)
-✔ [38/41] Built Proofs.MultiMoveCol.Attained (27s)
-✔ [40/41] Built Proofs.MultiMoveCol.Witness (52s)
+ℹ [34/41] Built Proofs.MultiMoveCol.Data (206s)
+info: Proofs/MultiMoveCol/Data.lean:18:0: Proofs.MultiMoveCol.C: 3668 lemmas, 136 final pieces
+✔ [36/41] Built Proofs.MultiMoveCol.Tb (16s)
+✔ [38/41] Built Proofs.MultiMoveCol.Attained (34s)
+✔ [40/41] Built Proofs.MultiMoveCol.Witness (63s)
 Build completed successfully (41 jobs).
-⚠ [26/47] Replayed LeanTax.Cert.Sound1
-warning: LeanTax/Cert/Sound1.lean:282:21: This simp argument is unused:
-  hc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, Option.getD_some]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound1.lean:282:25: This simp argument is unused:
-  Option.getD_some
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, hc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ⚠ [28/47] Replayed LeanTax.Cert.Sound
 warning: LeanTax/Cert/Sound.lean:133:15: Variable name `ht` is not explicitly referenced.
 
@@ -920,65 +205,15 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ht
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LeanTax/Cert/Sound.lean:144:17: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, List.all_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:35: This simp argument is unused:
-  List.all_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:53: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, List.all_eq_true] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:40: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, decide_eq_true_eq] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:58: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, Bool.and_eq_true] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ℹ [34/47] Replayed Proofs.MultiMoveCol.Data
-info: Proofs/MultiMoveCol/Data.lean:15:0: Proofs.MultiMoveCol.C: 2562 lemmas, 46 final pieces
-✔ [36/47] Built Proofs.MultiMoveCol.Part1 (562s)
-✔ [38/47] Built Proofs.MultiMoveCol.Part3 (598s)
-✔ [40/47] Built Proofs.MultiMoveCol.Part2 (620s)
-✔ [42/47] Built Proofs.MultiMoveCol.Part0 (632s)
-✔ [44/47] Built Proofs.MultiMoveCol.Part4 (639s)
-✔ [46/47] Built Proofs.MultiMoveCol.Part5 (739s)
+info: Proofs/MultiMoveCol/Data.lean:18:0: Proofs.MultiMoveCol.C: 3668 lemmas, 136 final pieces
+✔ [36/47] Built Proofs.MultiMoveCol.Part5 (1711s)
+✔ [38/47] Built Proofs.MultiMoveCol.Part4 (1847s)
+✔ [40/47] Built Proofs.MultiMoveCol.Part3 (1862s)
+✔ [42/47] Built Proofs.MultiMoveCol.Part0 (1896s)
+✔ [44/47] Built Proofs.MultiMoveCol.Part2 (1941s)
+✔ [46/47] Built Proofs.MultiMoveCol.Part1 (1957s)
 Build completed successfully (47 jobs).
-⚠ [26/47] Replayed LeanTax.Cert.Sound1
-warning: LeanTax/Cert/Sound1.lean:282:21: This simp argument is unused:
-  hc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, Option.getD_some]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound1.lean:282:25: This simp argument is unused:
-  Option.getD_some
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, hc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ⚠ [28/47] Replayed LeanTax.Cert.Sound
 warning: LeanTax/Cert/Sound.lean:133:15: Variable name `ht` is not explicitly referenced.
 
@@ -986,65 +221,15 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ht
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LeanTax/Cert/Sound.lean:144:17: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, List.all_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:35: This simp argument is unused:
-  List.all_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:53: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, List.all_eq_true] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:40: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, decide_eq_true_eq] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:58: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, Bool.and_eq_true] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ℹ [34/47] Replayed Proofs.MultiMoveCol.Data
-info: Proofs/MultiMoveCol/Data.lean:15:0: Proofs.MultiMoveCol.C: 2562 lemmas, 46 final pieces
-✔ [36/47] Built Proofs.MultiMoveCol.Part10 (762s)
-✔ [38/47] Built Proofs.MultiMoveCol.Part11 (762s)
-✔ [40/47] Built Proofs.MultiMoveCol.Part8 (774s)
-✔ [42/47] Built Proofs.MultiMoveCol.Part9 (786s)
-✔ [44/47] Built Proofs.MultiMoveCol.Part6 (893s)
-✔ [46/47] Built Proofs.MultiMoveCol.Part7 (944s)
+info: Proofs/MultiMoveCol/Data.lean:18:0: Proofs.MultiMoveCol.C: 3668 lemmas, 136 final pieces
+✔ [36/47] Built Proofs.MultiMoveCol.Part6 (1640s)
+✔ [38/47] Built Proofs.MultiMoveCol.Part8 (1789s)
+✔ [40/47] Built Proofs.MultiMoveCol.Part9 (1806s)
+✔ [42/47] Built Proofs.MultiMoveCol.Part7 (1864s)
+✔ [44/47] Built Proofs.MultiMoveCol.Part11 (1929s)
+✔ [46/47] Built Proofs.MultiMoveCol.Part10 (1936s)
 Build completed successfully (47 jobs).
-⚠ [26/67] Replayed LeanTax.Cert.Sound1
-warning: LeanTax/Cert/Sound1.lean:282:21: This simp argument is unused:
-  hc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, Option.getD_some]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound1.lean:282:25: This simp argument is unused:
-  Option.getD_some
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [colMin, hc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ⚠ [28/67] Replayed LeanTax.Cert.Sound
 warning: LeanTax/Cert/Sound.lean:133:15: Variable name `ht` is not explicitly referenced.
 
@@ -1052,45 +237,10 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ht
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: LeanTax/Cert/Sound.lean:144:17: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, List.all_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:35: This simp argument is unused:
-  List.all_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, decide_eq_true_eq] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:144:53: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [hp, Bool.and_eq_true, List.all_eq_true] at hrest
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:40: This simp argument is unused:
-  Bool.and_eq_true
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, decide_eq_true_eq] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: LeanTax/Cert/Sound.lean:157:58: This simp argument is unused:
-  decide_eq_true_eq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [stays, List.getElem_zip, Bool.and_eq_true] at hmem
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 ℹ [34/67] Replayed Proofs.MultiMoveCol.Data
-info: Proofs/MultiMoveCol/Data.lean:15:0: Proofs.MultiMoveCol.C: 2562 lemmas, 46 final pieces
-ℹ [66/67] Built Proofs.MultiMoveCol.Main (157s)
+info: Proofs/MultiMoveCol/Data.lean:18:0: Proofs.MultiMoveCol.C: 3668 lemmas, 136 final pieces
+ℹ [66/67] Built Proofs.MultiMoveCol.Main (141s)
 info: Proofs/MultiMoveCol/Main.lean:31:0: 'Proofs.MultiMoveCol.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (67 jobs).
-BUILD TIME MultiMoveCol 1972 s
+BUILD TIME MultiMoveCol 4311 s
 Build completed successfully (17 jobs).

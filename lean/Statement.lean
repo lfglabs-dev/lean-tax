@@ -15,7 +15,7 @@ theorem free_1_move : IsOptimal Proofs.Free1Move.inp Proofs.Free1Move.P (4832490
   .of_eq (by decide +kernel) Proofs.Free1Move.optimal
 theorem high_gain_shock : IsOptimal Proofs.HighGainShock.inp Proofs.HighGainShock.P (122841010358120348287424406532859020894476765291 / 81755401788730377111700000000000000000000) :=
   .of_eq (by decide +kernel) Proofs.HighGainShock.optimal
-theorem multi_move_col : IsOptimal Proofs.MultiMoveCol.inp Proofs.MultiMoveCol.P (7164609894646208150042294789044601616371677 / 6958812500000000000000000000000000000) :=
+theorem multi_move_col : IsOptimal Proofs.MultiMoveCol.inp Proofs.MultiMoveCol.P (7167412763968358560333321289044601616371677 / 6958812500000000000000000000000000000) :=
   .of_eq (by decide +kernel) Proofs.MultiMoveCol.optimal
 
 #print axioms stay_ca

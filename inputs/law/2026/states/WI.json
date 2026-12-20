@@ -25,14 +25,15 @@
       }
     ],
     "ltcg_exclusion_rate": "0.3",
-    "federal_income_tax_deduction": null
+    "federal_income_tax_deduction": null,
+    "medicare_premium_deduction": "1"
   },
   "deductions": {
     "standard_deduction_mfj": 25840,
     "personal_exemption_per_person": 700,
     "senior_exemption_per_person": 250,
     "senior_age": 65,
-    "standard_deduction_phaseout": {"agi_threshold": 29040, "reduction_per_dollar": "0.19778"}
+    "standard_deduction_phaseout": {"agi_threshold": 29040, "reduction_per_dollar": "0.19778", "tested_on": "state_income"}
   },
   "brackets_mfj": [[0, "0.035"], [20150, "0.044"], [69260, "0.053"], [443630, "0.0765"]],
   "credits": {
@@ -173,7 +174,7 @@
     }
   ],
   "unmodeled": [
-    "Sliding-scale standard deduction: $25,840 less 19.778% of 'Wisconsin income' over $29,040 is encoded (zero at $159,690, both indexed). WI tests Wisconsin AGI, which excludes Social Security, 30% of LTCG and the 67+ retirement subtraction; the model tests federal AGI, so in retirement years it can reduce the deduction by 19.778% x (taxable SS + excluded gains/retirement income) too much - up to ~$400/yr overstated at $80k-$160k AGI; exact in wage years without SS.",
+    "Sliding-scale standard deduction: $25,840 less 19.778% of 'Wisconsin income' over $29,040 is encoded (zero at $159,690, both indexed) and tested on Wisconsin income (the model's income after the Social Security, capital-gain, retirement and premium subtractions; tested_on = state_income), as Wis. Stat. 71.05(22) says. The official Standard Deduction Table (midpoints of $500 bins, whole dollars) differs from the formula by at most $49.95 of deduction ($2.65 of tax).",
     "Married couple credit: 3% of the lower-earning spouse's qualified earned income up to $16,000 (max $480) - ~$480/yr in 2026-2028 while both have wages; $0 afterwards",
     "Credits restricted: a year in which the 67+ retirement subtraction is claimed allows no Wisconsin credits (itemized deduction, school property tax, married couple...) - affects Jack's 2030-2031 years only, ~$0-$300/yr (taxpayer can choose not to claim)",
     "If both spouses are 67+, the $48,000 joint cap is pooled regardless of which spouse received the income (model caps per person) - $0 within 2026-2031 (Jill is 67 only in 2033)",

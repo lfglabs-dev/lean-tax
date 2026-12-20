@@ -1,5 +1,6 @@
 # Verification entry points. Heavy steps: see docs/VERIFY.md for memory and time.
 #   make unpack | model | verify-one NAME=StayCa | verify | fidelity | check-inputs | audit
+#   make solve SC=free_1_move | docs | check-docs
 SHELL := /bin/bash
 
 unpack:
@@ -12,7 +13,7 @@ model:
 verify-one: unpack
 	bash scripts/prove_one.sh $(NAME)
 
-# Everything: the four proofs, Statement.lean, witnesses, source scan, then leanchecker and nanoda replays.
+# Everything: the four proofs, Statement.lean, witnesses, source scan, then a second pass with leanchecker.
 verify: unpack
 	bash audit/proof_integrity.sh
 
@@ -27,4 +28,16 @@ check-inputs: model
 audit: unpack
 	bash audit/run_audit.sh
 
-.PHONY: unpack model verify-one verify fidelity check-inputs audit
+# Search, certificate and publish for scenarios in scenarios/ (docs/REPRODUCING.md), all on this machine.
+solve: model
+	bash scripts/solve.sh $(SC)
+
+# Fill the generated tables in README.md and docs/ from scenarios/, evidence/ and the sources.
+docs:
+	python3 scripts/gen_docs.py
+
+check-docs:
+	python3 scripts/gen_docs.py --check
+	python3 scripts/check_links.py
+
+.PHONY: unpack model verify-one verify fidelity check-inputs audit solve docs check-docs

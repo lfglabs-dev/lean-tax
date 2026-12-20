@@ -190,9 +190,14 @@ def build_situation(cases, year, conversion_as_ira=False, force_standard=True):
     return S
 
 
-def simulate(cases, year, conversion_as_ira=False, force_standard=True):
-    """Run one PolicyEngine Simulation over `cases`; return per-case dicts of raw outputs."""
-    sim = Simulation(situation=build_situation(cases, year, conversion_as_ira, force_standard))
+def simulate(cases, year, conversion_as_ira=False, force_standard=True, reform=None, inspect=None):
+    """Run one PolicyEngine Simulation over `cases`; return per-case dicts of raw outputs.
+
+    `reform` (optional) is a PolicyEngine parameter-reform dict; `inspect(sim)` (optional) is called on the new
+    Simulation, e.g. to read the reformed parameters back (oracles/plan_years_pe.py)."""
+    sim = Simulation(situation=build_situation(cases, year, conversion_as_ira, force_standard), reform=reform)
+    if inspect is not None:
+        inspect(sim)
     n = len(cases)
     tu = {v: np.asarray(sim.calculate(v, year)) for v in TAX_UNIT_VARS}
     pe = {v: np.asarray(sim.calculate(v, year)) for v in PERSON_VARS}
@@ -220,24 +225,33 @@ def simulate(cases, year, conversion_as_ira=False, force_standard=True):
     return out
 
 
-def run_pe(cases, batch):
-    """The oracle: PolicyEngine-US current law, one Simulation per (year, batch)."""
+def run_pe(cases, batch, reform_of=None):
+    """The oracle: PolicyEngine-US current law, one Simulation per (year, batch).
+
+    `reform_of(case) -> (group_key, reform, inspect)` (optional) lets a caller run cases under parameter
+    overrides: cases are grouped by (year, group_key), one Simulation per group and batch.  Without it the
+    law is PolicyEngine's own."""
     results = [None] * len(cases)
     by_year = {}
+    spec = {}
     for i, c in enumerate(cases):
-        by_year.setdefault(int(c["year"]), []).append(i)
-    for year, idx in sorted(by_year.items()):
+        key, reform, inspect = reform_of(c) if reform_of else (None, None, None)
+        by_year.setdefault((int(c["year"]), key), []).append(i)
+        spec[(int(c["year"]), key)] = (reform, inspect)
+    for (year, key), idx in sorted(by_year.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
+        reform, inspect = spec[(year, key)]
         for b in range(0, len(idx), batch):
             part = idx[b:b + batch]
             sub = [cases[i] for i in part]
-            main = simulate(sub, year)
+            main = simulate(sub, year, reform=reform, inspect=inspect)
             conv_pos = [k for k, c in enumerate(sub)
                         if sum(_per_person(c, "roth_conversion", _people(c)).values()) > 0]
             alt = {}
             if conv_pos:
-                alt_rows = simulate([sub[k] for k in conv_pos], year, conversion_as_ira=True)
+                alt_rows = simulate([sub[k] for k in conv_pos], year, conversion_as_ira=True,
+                                    reform=reform, inspect=inspect)
                 alt = dict(zip(conv_pos, alt_rows))
-            free = simulate(sub, year, force_standard=False)
+            free = simulate(sub, year, force_standard=False, reform=reform, inspect=inspect)
             for k, i in enumerate(part):
                 c, r = cases[i], main[k]
                 people = _people(c)

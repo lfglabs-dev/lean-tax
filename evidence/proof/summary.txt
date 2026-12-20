@@ -1,6 +1,5 @@
-build: 4001 s; statement + witnesses: 11 s; leanchecker: 5206 s; leanchecker and nanoda together: 9600 s
+build: 6665 s; statement + witnesses: 3 s; leanchecker: 11344 s
 axioms lines: 12, non-standard: 0
 scan hits: 0
 leanchecker: 85 ok, 0 failed
-nanoda: 4 ok, 0 failed
 PROOF INTEGRITY: PASS

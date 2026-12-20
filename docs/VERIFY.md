@@ -1,30 +1,32 @@
 # Verify the proofs yourself
 
-Everything here runs from a clean checkout. Certificates are stored gzipped in `scenarios/*/certificate.json.gz`
-(about 42 MB in total, 150 MB unpacked).
+Everything here runs from a clean checkout. Certificates are stored gzipped in `scenarios/*/certificate.json.gz`.
+`make unpack` expands them next to the gzip files, which Lean reads.
 
 ## Requirements
 
-- Lean 4.36.0 via [elan](https://github.com/leanprover/elan) (`lean/lean-toolchain` pins it). The toolchain also
-  ships `leanchecker`, `leanexport` and `nanoda_bin`, which the replay uses.
-- Linux, 16 cores and 32 GB of memory are comfortable. One Lean part needs about 3 GB, and each scenario has 12 parts,
-  so the scripts build 6 at a time: plan for about 20 GB free. With less, lower the batch size in
-  `scripts/prove_one.sh` and `audit/proof_integrity.sh`. The `nanoda` replays need up to about 5 GB each, run 4 at once
-  by default (`NANODA_JOBS`), and take hours.
-- `bc` and `gzip` (used by the scripts).
-- Python 3.11+ (standard library only) for `audit/check_inputs.py`; the fidelity audit also uses it.
+- Lean 4.36.0 via [elan](https://github.com/leanprover/elan). `lean/lean-toolchain` pins it. The toolchain also ships
+  `leanchecker`, which the replay uses.
+- Linux. 8 cores and 16 GB of memory are enough for one scenario. 16 cores and 32 GB are comfortable for all four.
+- `bc` and `gzip`.
+- Python 3.11+ with the standard library only, for `audit/check_inputs.py` and the fidelity audit.
 
-[`scripts/setup_ubuntu.sh`](../scripts/setup_ubuntu.sh) installs everything we used on Ubuntu 24.04, including the
-solvers and the oracles, which you only need to rerun the search or the oracle comparison.
+Memory sets the batch size. One Lean part needs 2 to 5 GB (one part of `MultiMoveCol` needs 11 GB), and each scenario
+has 12 parts. The scripts build `LEAN_JOBS` parts at a time (by default one per 5 GB of memory, up to 6, so 3 on a 16 GB
+machine). `MultiMoveCol` also fits on 8 cores and 16 GB: it took 2.8 hours there, with a 14 GB peak.
+
+[`scripts/setup_ubuntu.sh`](../scripts/setup_ubuntu.sh) installs everything we used on Ubuntu 24.04. The solvers and the
+oracles in it are only for [rerunning the search](REPRODUCING.md) and the oracle comparison.
 
 ## One scenario
 
 ```bash
 make unpack
 make verify-one NAME=StayCa      # StayCa | Free1Move | HighGainShock | MultiMoveCol
+LEAN_JOBS=2 make verify-one NAME=StayCa   # if memory is short
 ```
 
-It ends with `'Proofs.StayCa.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]`. Every file is
+Near the end it prints `'Proofs.StayCa.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]`. Every file is
 compiled with `--trust=0` because `lean/lakefile.toml` sets `moreLeanArgs`.
 
 ## Everything
@@ -35,46 +37,52 @@ make verify      # rewrites evidence/proof/ with the new run
 
 [`audit/proof_integrity.sh`](../audit/proof_integrity.sh) does, in order:
 
-1. builds the model, then each scenario's proof (a clean build; times are written to `evidence/proof/build.log`);
+1. builds the model, then each scenario's proof (a clean build; times go to `evidence/proof/build.log`);
 2. checks `lean/Statement.lean` and [`audit/Witnesses.lean`](../audit/Witnesses.lean) with `--trust=0` and prints their axioms;
 3. scans the sources for escape hatches (`sorry`, `native_decide`, `implemented_by`, `extern`, `unsafe`, new `axiom`);
-4. replays every module with `leanchecker` and every optimality theorem with `nanoda`, an independent kernel;
+4. replays every module with `leanchecker`, Lean's own re-checker, in fresh processes;
 5. writes `evidence/proof/summary.txt` (`PROOF INTEGRITY: PASS` or `FAIL`) and `inputs.sha256`, the hashes of every
    file it read.
 
-Environment switches: `NAMES="StayCa Free1Move"` limits the scenarios, `NANODA=0` skips the independent replay (the
-summary then says FAIL, on purpose), `NANODA_JOBS` and `CHECK_JOBS` set the parallelism.
+Environment switches: `NAMES="StayCa Free1Move"` limits the scenarios. `LEAN_JOBS` and `CHECK_JOBS` set
+the parallelism.
 
 ## What we measured
 
-16 vCPU / 32 GB virtual machine, Lean 4.36.0, from a clean checkout (no Lean build products existed). The model was
-built by the fidelity step just before the proofs, so its build time is not in the table. These are the times in
-[`evidence/proof/`](../evidence/proof/) (`build.log`, `leanchecker.txt`, `nanoda.txt`, `summary.txt`):
+From a clean checkout, with Lean 4.36.0 and no Lean build products. The fidelity step built the model just before the
+proofs, so its build time is not in the table. These are the times in [`evidence/proof/`](../evidence/proof/)
+(`build.log`, `leanchecker.txt`, `summary.txt`). They vary with the machine and its load.
 
+<!-- gen:verify-times -->
 | Step | Time |
-|---|---|
-| Kernel check, `stay_ca` / `free_1_move` / `high_gain_shock` / `multi_move_col` | 542 s / 869 s / 613 s / 1,972 s |
-| `leanchecker` over all 85 modules | 5,206 s |
-| `nanoda` on the four theorems (run in parallel with `leanchecker`) | 1,922 s / 3,351 s / 2,902 s / 9,599 s |
-| Whole `make verify` | about 3.8 hours: the build, then the longest replay (`multi_move_col` in `nanoda`, 18,187 declarations) |
+|---|---:|
+| Kernel check of `Proofs.StayCa` (clean `lake build`) | 404 s |
+| Kernel check of `Proofs.Free1Move` (clean `lake build`) | 936 s |
+| Kernel check of `Proofs.HighGainShock` (clean `lake build`) | 1,014 s |
+| Kernel check of `Proofs.MultiMoveCol` (clean `lake build`) | 4,311 s |
+| `leanchecker` over 85 modules | 11,344 s |
+| Whole `make verify` (build, then `leanchecker`) | 5.0 h |
+<!-- /gen -->
 
-Times vary with the machine and its load.
-
-`lean/Statement.lean` imports all four proofs, so it is checked only after they are built; there is no cheaper way to
-check it.
+`lean/Statement.lean` imports all four proofs, so it is checked only after they are built. There is no cheaper way.
 
 ## Checking the inputs and the model
 
 ```bash
 make model
 make check-inputs     # recompiles scenarios/*/scenario.json from inputs/ and compares with case.json, plans and baselines
-make fidelity         # model vs Tax-Calculator and PolicyEngine-US on 5,668 cases, about a minute (plus two mutant builds)
+make fidelity         # model vs Tax-Calculator and PolicyEngine-US, about a minute plus two mutant builds
 ```
 
-To look at what a theorem is about, in a Lean file that imports `Proofs.StayCa.Main`:
+To look at what a theorem is about, after `make verify-one NAME=StayCa`, save this as `look.lean` and run
+`cd lean && lake env lean ../look.lean`:
 
 ```lean
+import Proofs.StayCa.Main
+open LeanTax
 #print Proofs.StayCa.inp
-#eval legal Proofs.StayCa.inp Proofs.StayCa.P
-#eval terminalWealth Proofs.StayCa.inp Proofs.StayCa.P
+example : legal Proofs.StayCa.inp Proofs.StayCa.P = true := by decide +kernel
 ```
+
+`#eval` does not work on these constants: they are plain data with no compiled code. To see a plan's numbers, use
+`lean-tax eval` (README, "Use it").

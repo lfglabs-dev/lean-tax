@@ -1,4 +1,5 @@
 fidelity: PASS (mutants caught)
 inputs: PASS (case, plan and baselines match inputs/)
+winning plans: PASS (every year within $1 of both calculators, or explained)
 proof integrity: PASS
 non-triviality: written (evidence/baselines/nontrivial.md)

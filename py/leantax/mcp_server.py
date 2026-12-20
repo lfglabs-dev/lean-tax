@@ -31,11 +31,11 @@ TOOLS = [
                      "required": ["scenario", "plan"]}},
     {"name": "optimize",
      "description": "Find the plan maximizing terminal wealth and prove in Lean (kernel-checked, axioms reported) "
-                    "that no legal plan does better. Long-running: returns a job id unless the result is cached; "
-                    "poll with optimize_status.",
+                    "that no legal plan does better. Runs on the machine that serves this tool and takes minutes to hours: "
+                    "returns a job id unless the result is cached; poll with optimize_status.",
      "inputSchema": {"type": "object", "properties": {"scenario": SCENARIO}, "required": ["scenario"]}},
     {"name": "optimize_status",
-     "description": "Status or result of an optimize job: {status: queued|searching|certifying|checking|proved|"
+     "description": "Status or result of an optimize job: {status: started|searching|certifying|checking|proved|"
                     "failed: ...}; when proved: W (exact), W_usd, plan, theorem, axioms, seconds.",
      "inputSchema": {"type": "object", "properties": {"job": {"type": "string"}}, "required": ["job"]}},
 ]
@@ -51,7 +51,7 @@ def call(name, args):
             pl.write_text(json.dumps(args["plan"]))
             cmd = TOOL + ["eval", str(sc), str(pl)]
         elif name == "optimize":
-            cmd = TOOL + ["optimize", str(sc)]
+            cmd = TOOL + ["optimize", str(sc), "--background"]
         elif name == "optimize_status":
             cmd = TOOL + ["status", str(args["job"])]
         else:

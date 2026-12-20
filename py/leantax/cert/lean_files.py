@@ -11,6 +11,7 @@ Build: `cd lean && lake build Proofs.<Name>.Main`.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import os
 from pathlib import Path
 
@@ -20,6 +21,12 @@ HDR = "set_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n"
 
 def rel(p: Path, d: Path) -> str:
     return os.path.relpath(p.resolve(), d.resolve())
+
+
+def digest(d: Path, *files) -> str:
+    """One comment line per JSON input (hash, path from here). Lake only follows `.lean` files: with these lines the
+    Lean file changes, and is rebuilt, when an input does. `build_proof` (scripts/lean_parts.sh) checks them."""
+    return "".join(f"-- sha256 {hashlib.sha256(Path(f).read_bytes()).hexdigest()}  {rel(Path(f), d)}\n" for f in files)
 
 
 def main():
@@ -40,7 +47,7 @@ def main():
     case, cert, plan = rel(Path(a.case), d), rel(Path(a.cert), d), rel(Path(a.plan), d)
     C = f"{ns}.C"
     (d / "Data.lean").write_text(f"""import LeanTax
-open LeanTax Cert
+{digest(d, a.case, a.cert, a.plan)}open LeanTax Cert
 {HDR}
 namespace {ns}
 
@@ -73,11 +80,11 @@ end {ns}
         (d / f"Part{i}.lean").write_text(f"""import {ns}.Data
 open LeanTax Cert
 {HDR}
-cert_check% {C} {ns}.inp {ns}.tb {ns}.W "{cert}" {i} {a.parts}
+cert_check% {C} {ns}.inp {ns}.tb {ns}.W {i} {a.parts}
 """)
     wit = [rel(Path(w), d) for w in a.witness]
     if wit:
-        lines = [f"import {ns}.Data", "open LeanTax Cert", HDR, f"namespace {ns}", ""]
+        lines = [f"import {ns}.Data", digest(d, *a.witness) + "open LeanTax Cert", HDR, f"namespace {ns}", ""]
         for k, w in enumerate(wit):
             lines += [f"/-- Witness {k}: `{Path(a.witness[k]).name}`, legal and strictly worse than `W`. -/",
                       f"noncomputable def witness{k} : Plan := plan% \"{w}\"",
@@ -95,7 +102,7 @@ open LeanTax Cert
 {HDR}
 namespace {ns}
 
-cert_assemble% {C} {ns}.inp {ns}.tb {ns}.W "{cert}" {ns}.tree_ok
+cert_assemble% {C} {ns}.inp {ns}.tb {ns}.W {ns}.tree_ok
 
 /-- `P` is legal and reaches `W`, and no legal plan does better. -/
 theorem optimal : (legal inp P = true ∧ terminalWealth inp P = W) ∧

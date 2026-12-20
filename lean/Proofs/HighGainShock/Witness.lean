@@ -1,4 +1,6 @@
 import Proofs.HighGainShock.Data
+-- sha256 cea13604e119497fbd8d3dbee1b3d5aa0157d9e403086072c215ec1c60a933fd  ../../../scenarios/high_gain_shock/baselines/greedy_rule.json
+-- sha256 119692ea7fc4762c75756a765d18a4edbeefb0b1a9a22e387642419a9ac3b34b  ../../../scenarios/high_gain_shock/baselines/greedy_myopic.json
 open LeanTax Cert
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0

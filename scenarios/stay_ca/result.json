@@ -14,14 +14,14 @@
  ],
  "moves": 0,
  "certificate": {
-  "lemmas": 718,
-  "raw_bytes": 13946850,
-  "sha256": "b5639eb3d39da0c21cf619a3d546a61ca6189f43bab35f439d01eaf60d73bd00",
-  "builder_seconds": 433.71
+  "lemmas": 700,
+  "raw_bytes": 27089325,
+  "sha256": "83760a46a57358c292832afd78ac3f489fc0b265afd3d6cce45739af3108af3c",
+  "builder_seconds": 1635.3
  },
  "sha256": {
-  "case.json": "9b338bd181cdeb7a7301010f3a87588da39a52e4825492df8312626b5d031716",
-  "plan.json": "198242f77b3bfe41162a66beaa01eb44b5954d4a430911b118376f72e320e86b"
+  "case.json": "a0657a3288c6a08fc00cca902bb612fd38136b1df61a0d3a427f934d34413192",
+  "plan.json": "fb3fc8bf90c4a116f2c32120dbe49dfd3172c5b245c48dce834b55561bdd150a"
  },
- "search_wall_s": 6.9832024574279785
+ "search_wall_s": 12.002338409423828
 }

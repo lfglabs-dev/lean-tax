@@ -170,17 +170,3 @@ class LeafLP:
         for t in range(self.T):
             out[("floor", t)] = ([(hs[t]["spend"], Q(-1))], -self.floor_bound(t), False)
         return out, prog.obj
-
-    def regions_from_point(self, plan_vals, state_vals=None):
-        """Facts fixing every nonlinear node to the side a concrete evaluation lies on (for tests)."""
-        prog, _ = self.case.households[self.working]
-        fs = []
-        for i, op in enumerate(prog.ops):
-            if op[0] in ("relu", "step", "gate"):
-                fs.append((("reg", 0, i), op_test(op, plan_vals)))
-        for t, vals in (state_vals or {}).items():
-            sp = self.case.years[t]["states"][self.only[t]]["program"]
-            for i, op in enumerate(sp.ops):
-                if op[0] in ("relu", "step", "gate"):
-                    fs.append((("reg", t + 1, i), op_test(op, vals)))
-        return fs

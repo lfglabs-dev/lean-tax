@@ -21,6 +21,7 @@ chain (see `pattern_splits`).
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import pickle
@@ -29,22 +30,158 @@ import time
 from fractions import Fraction as Q
 from pathlib import Path
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from leantax.dsl import Case, rat_str, plan_to_json  # noqa: E402
+from leantax.dsl import Case, VAR_ORDER, rat_str, plan_to_json  # noqa: E402
 from leantax.cert.leaf import LeafLP  # noqa: E402
-from leantax.cert.cutcert import Context, LP, exact_max, OPT, INFEAS  # noqa: E402
+from leantax.cert.cutcert import Context, LP, exact_max, exact_tie, least_violation, soplex_solve, INF, OPT, INFEAS  # noqa: E402
 
 
 def log(m):
     print(m, flush=True)
 
 
-def save(ctx: Context, path):
-    Path(path).write_bytes(pickle.dumps((ctx.lems, ctx.chain, ctx.bounds, ctx.stats, ctx.tri_done)))
+# ------------------------------------------------------------------------------------------------ checkpoints
+# With --checkpoint DIR, every finished subtree and every chain that is about to branch is saved, so a build that
+# stops can be started again and only redoes the nodes that were in progress. A file's name hashes the run, the lemmas
+# in scope (subtrees refer to them by number) and the facts of the node. A saved tree bounds its region by the W of the
+# run that made it, so a later run for a better plan (larger W) reuses it.
+_CKPT = None       # (directory, run key)
+_PRIOR, _START = 0.0, time.time()
 
 
-def load(ctx: Context, path):
-    ctx.lems, ctx.chain, ctx.bounds, ctx.stats, ctx.tri_done = pickle.loads(Path(path).read_bytes())
+def open_checkpoint(d: Path, export: bytes, plan, W):
+    """The run key: the stored one if it is for the same case and a W no larger than this one, else a new one."""
+    global _CKPT, _PRIOR
+    d.mkdir(parents=True, exist_ok=True)
+    case, run = hashlib.sha256(export).hexdigest(), d / "run.json"
+    old = json.loads(run.read_text()) if run.exists() else None
+    if old and old["case"] == case and Q(old["W"]) <= W:
+        key = old["key"]
+    else:
+        key = hashlib.sha256(export + json.dumps(plan_to_json(plan)).encode()).hexdigest()
+    run.write_text(json.dumps({"case": case, "W": rat_str(W), "key": key}))
+    _CKPT = d, key
+    spent = d / "seconds"
+    if old and old.get("key") == key and spent.exists():
+        _PRIOR = float(spent.read_text() or 0)
+
+
+_BETTER = None     # where to write a plan better than W, if the search left one
+
+
+def exact_gaps(ctx, x):
+    """Undecided nodes whose value at the exact LP point x is not the model's, largest gap first."""
+    fixed = {(q[1], q[2]) for q, _ in ctx.facts if q[0] == "reg"}
+    out = []
+    for sp, i, op, v, k in ctx.items:
+        xk = x.get(k, Q(0))
+        true = max(Q(0), xk - op[2]) if op[0] == "relu" else Q(int(xk > op[2] if op[3] else xk >= op[2]))
+        if x.get(v, Q(0)) != true and (sp, i) not in fixed:
+            out.append((abs(x.get(v, Q(0)) - true), sp, i))
+    return [g[1:] for g in sorted(out, reverse=True)]
+
+
+def strong_branch(ctx, cands, W, limit=40):
+    """The candidate split whose two sides have the lowest LP bounds (a side at or below W, or infeasible, counts as
+    W): the most violated node often does not move the bound at all. None if HiGHS does not solve the node's LP."""
+    rows, obj = ctx.rows()
+    lp = LP(rows, {obj: Q(1)})
+    if lp.status != OPT or lp.soplex:
+        return None
+    h, Wf, n = lp.h, float(W), len(rows)
+    h.setOptionValue("time_limit", h.getRunTime() + 60.0)
+    basis = h.getBasis()
+
+    def side_bound(q, side):
+        new = [r for rid, r in ctx.rows([(q, side)])[0].items() if rows.get(rid) != r]
+        if any(k not in lp.cols for terms, _, _ in new for k, _ in terms):
+            return lp.value
+        for terms, rhs, eq in new:
+            acc = {}
+            for k, a in terms:
+                acc[lp.cols[k]] = acc.get(lp.cols[k], 0.0) + float(a)
+            h.addRow(float(rhs) if eq else -INF, float(rhs), len(acc), np.array(list(acc), dtype=np.int32),
+                     np.array(list(acc.values())))
+        h.run()
+        st = h.getModelStatus()
+        v = Wf if st == INFEAS else max(Wf, -h.getInfo().objective_function_value) if st == OPT else lp.value
+        h.deleteRows(len(new), np.arange(n, n + len(new), dtype=np.int32))
+        h.setBasis(basis)
+        return v
+
+    best = None
+    for c in cands[:limit]:
+        a = side_bound(("reg", *c), True)
+        b = side_bound(("reg", *c), False)
+        score = (round(max(a, b), 4), round(min(a, b), 4))
+        if best is None or score < best[0]:
+            best = score, c
+            strong_branch.bounds = [round(v - Wf, 2) for v in (a, b)]
+        if score[0] <= Wf:
+            break
+    return best[1]
+
+
+def better_plan(ctx, x, W, name):
+    """x: exact optimum of a region's LP where every node has the model's value. If it is a legal plan worth more than W
+    (the search's plan was not exactly optimal, for example by rounding at a bracket edge), save that plan."""
+    if any(s is None for s in ctx.leaf.only):
+        return
+    amounts = {op[1]: x.get(i, Q(0)) for i, op in enumerate(ctx.prog.ops) if op[0] == "var"}
+    years, j = [], 0
+    for t, s in enumerate(ctx.leaf.only):
+        n = ctx.case.lot_count(t)
+        y = {k: amounts.get(j + i, Q(0)) for i, k in enumerate(VAR_ORDER)}
+        j += len(VAR_ORDER)
+        years.append({"state": s, **y, "sell": [amounts.get(j + i, Q(0)) for i in range(n)]})
+        j += n
+    plan = {"years": years}
+    res = ctx.case.evaluate(plan)
+    if not res["legal"] or res["terminal_wealth"] <= W:
+        log(f"  [{name}] no better plan there: {res['why'] or float(res['terminal_wealth'] - W)}")
+        return
+    log(f"  [{name}] better plan: W + {float(res['terminal_wealth'] - W):.3e}")
+    if _BETTER:
+        Path(_BETTER).write_text(json.dumps(plan_to_json(plan), indent=1) + "\n")
+
+
+def seal(ctx):
+    """Hash of the lemmas in scope; call when the chain is final."""
+    ctx.digest = hashlib.sha256(repr(ctx.lems).encode()).hexdigest() if _CKPT else ""
+
+
+def ckpt_file(parent, facts, kind):
+    if _CKPT is None:
+        return None
+    key = f"{_CKPT[1]}|{parent.digest if parent is not None else ''}|{facts!r}|{kind}"
+    return _CKPT[0] / f"{hashlib.sha256(key.encode()).hexdigest()[:32]}.{kind}"
+
+
+def ckpt_load(f):
+    return pickle.loads(f.read_bytes()) if f is not None and f.exists() else None
+
+
+def seconds():
+    """Building time so far, earlier runs of a resumed build included (up to their last saved part)."""
+    return round(_PRIOR + time.time() - _START, 1)
+
+
+def ckpt_save(f, obj):
+    if f is not None:
+        (_CKPT[0] / "seconds").write_text(str(seconds()))
+        tmp = f.with_name(f"{f.name}.{os.getpid()}.tmp")
+        tmp.write_bytes(pickle.dumps(obj))
+        os.replace(tmp, f)
+
+
+def chain_state(ctx):
+    return ctx.lems, ctx.chain, ctx.bounds, ctx.stats, ctx.tri_done
+
+
+def set_chain_state(ctx, st):
+    ctx.lems, ctx.chain, ctx.bounds, ctx.stats, ctx.tri_done = st
 
 
 def root_cuts(ctx: Context, rounds, per_round, min_gain):
@@ -65,7 +202,7 @@ def root_cuts(ctx: Context, rounds, per_round, min_gain):
             break
 
 
-def close(ctx: Context, W: Q, on_path: bool, rounds, per_round, name):
+def close(ctx: Context, W: Q, on_path: bool, rounds, per_round, name, save_to=None):
     """Local lemmas and final tree of a region. Off the optimum's path the LP must end strictly below W;
     on it, at W (then exactly, by `finish2`)."""
     t0 = time.time()
@@ -83,14 +220,16 @@ def close(ctx: Context, W: Q, on_path: bool, rounds, per_round, name):
             if res is not None and res[2] <= W:
                 log(f"  [{name}] HiGHS said infeasible; exact bound {float(res[2]):.2f} closes it")
                 return ctx.tree(ctx.leaf_of(res, nl))
-            lp = LP(rows, {obj: Q(1)}, force_exact=True)     # HiGHS's infeasibility is not certified: exact solve
-            if lp.status == INFEAS:
-                raise RuntimeError(f"[{name}] infeasible LP without an exact Farkas certificate")
+            lp = LP(rows, {obj: Q(1)}, force_exact=True)     # HiGHS is not certified: exact solve
+            if lp.status != OPT:        # infeasible, or too hard for SoPlex
+                log(f"  [{name}] no exact answer: branching")
+                lp = least_violation(rows)
+                break
             log(f"  [{name}] HiGHS said infeasible, SoPlex finds LP {lp.value:.2f}")
         if lp.status != OPT:
             raise RuntimeError(f"[{name}] LP status {lp.status}")
-        if lp.value < Wf - tol or (on_path and lp.value <= Wf + tol):
-            res = exact_max(rows, {obj: Q(1)}, approx_ok=lp.value < Wf - tol)
+        if lp.value <= Wf + tol:
+            res = exact_tie(rows, {obj: Q(1)}, W, approx_ok=lp.value < Wf - tol)
             if res is not None and (res[0] == "farkas" or res[2] <= W):
                 log(f"  [{name}] closed after {rnd} rounds at {lp.value:.2f} ({W - res[2] if res[0] == 'bound' else 'farkas'}"
                     f" below W) {ctx.stats} ({time.time() - t0:.0f}s)")
@@ -110,10 +249,30 @@ def close(ctx: Context, W: Q, on_path: bool, rounds, per_round, name):
                 break
     # cuts stalled above W: branch and cut on the nonlinear nodes, these lemmas in scope
     log(f"  [{name}] cuts stalled at {lp.value:.2f}: branching {ctx.stats}")
-    return bnc_split(ctx, W, on_path, lp, name, 0, rounds=6, per_round=per_round)
+    return bnc_split(ctx, W, on_path, lp.value, lp.x, name, 0, 6, per_round, save_to=save_to)
 
 
-def bnc(ctx: Context, W: Q, on: bool, name, depth, rounds, per_round, min_gain=20.0, max_depth=40):
+def bnc(ctx: Context, parent: Context, W: Q, on: bool, name, depth, *a):
+    """`bnc_node`, or its saved result."""
+    f = ckpt_file(parent, ctx.facts, "bnc")
+    saved = ckpt_load(f)
+    if saved is not None:
+        tree, ctx.stats = saved
+        log(f"  {'  ' * depth}[{name}] from checkpoint")
+        return tree
+    g = ckpt_file(parent, ctx.facts, "bncchain")
+    part = ckpt_load(g)
+    if part is not None:            # its cuts are done: go straight to the split
+        st, value, x, q = part
+        set_chain_state(ctx, st)
+        tree = bnc_split(ctx, W, on, value, x, name, depth, *a, q=q)
+    else:
+        tree = bnc_node(ctx, W, on, name, depth, *a, save_to=g)
+    ckpt_save(f, (tree, ctx.stats))
+    return tree
+
+
+def bnc_node(ctx: Context, W: Q, on: bool, name, depth, rounds, per_round, min_gain=20.0, max_depth=400, save_to=None):
     """Branch and cut inside a context whose state choices are settled enough: local cut rounds, then a split
     on the most violated relu/step node. `on`: the optimum lies in this node's region (it must close at W)."""
     t0 = time.time()
@@ -129,53 +288,81 @@ def bnc(ctx: Context, W: Q, on: bool, name, depth, rounds, per_round, min_gain=2
             res = exact_max(rows, {obj: Q(1)})
             if res is not None and res[0] == "farkas":
                 return ctx.tree(ctx.leaf_of(res, nl))
-            lp = LP(rows, {obj: Q(1)}, force_exact=True)     # HiGHS's infeasibility is not certified: exact solve
-            if lp.status == INFEAS:
-                raise RuntimeError(f"[{name}] infeasible without a Farkas certificate")
+            lp = LP(rows, {obj: Q(1)}, force_exact=True)     # HiGHS is not certified: exact solve
+            if lp.status != OPT:        # infeasible, or too hard for SoPlex
+                log(f"  {'  ' * depth}[{name}] no exact answer: branching")
+                lp = least_violation(rows)
+                break
             log(f"  {'  ' * depth}[{name}] HiGHS said infeasible, SoPlex finds LP {lp.value:.2f}")
         if lp.status != OPT:
             raise RuntimeError(f"[{name}] LP status {lp.status}")
-        if lp.value < Wf - tol or (on and lp.value <= Wf + tol):
-            res = exact_max(rows, {obj: Q(1)}, approx_ok=lp.value < Wf - tol)
+        if lp.value <= Wf + tol:       # a region beside the optimum can tie with it: decide exactly
+            res = exact_tie(rows, {obj: Q(1)}, W, approx_ok=lp.value < Wf - tol)
             if res is not None and (res[0] == "farkas" or res[2] <= W):
                 log(f"  {'  ' * depth}[{name}] closed at {lp.value:.2f} {ctx.stats} ({time.time() - t0:.0f}s)")
                 return ctx.tree(ctx.leaf_of(res, nl))
+            if res is not None:
+                log(f"  {'  ' * depth}[{name}] exact bound is W + {float(res[2] - W):.3e}")
             if on:                      # at W up to cut slack: zero-gap finish on the optimum's path
                 fin = ctx.finish2(W, [], depth=0)
                 if fin is not None:
                     log(f"  {'  ' * depth}[{name}] closed by finish {ctx.stats} ({time.time() - t0:.0f}s)")
                     return ctx.tree(fin)
         hist.append(lp.value)
+        if lp.value <= Wf + tol:        # a tie: cuts cannot settle it, deciding more nodes does
+            break
         if rnd == rounds or (len(hist) >= 2 and hist[-2] - hist[-1] < min_gain):
             break
         if ctx.cut_round(lp.x, per_round) == 0:
             break
-    return bnc_split(ctx, W, on, lp, name, depth, rounds, per_round, min_gain, max_depth)
+    return bnc_split(ctx, W, on, lp.value, lp.x, name, depth, rounds, per_round, min_gain, max_depth, save_to=save_to)
 
 
-def bnc_split(ctx, W, on, lp, name, depth, rounds, per_round, min_gain=20.0, max_depth=40):
+def bnc_split(ctx, W, on, value, x, name, depth, rounds, per_round, min_gain=20.0, max_depth=400, q=None, save_to=None):
     if depth >= max_depth:
         raise RuntimeError(f"[{name}] branch and cut too deep")
-    viol = ctx.violated(lp.x)
-    fixed = {(q[1], q[2]) for q, _ in ctx.facts if q[0] == "reg"}
-    viol = [v for v in viol if (v[1], v[2]) not in fixed]
-    if not viol:
-        raise RuntimeError(f"[{name}] LP {lp.value:.2f} above W at a point consistent with every node")
-    _, sp, i = viol[0]
-    q = ("reg", sp, i)
-    log(f"  {'  ' * depth}[{name}] LP {lp.value:.2f} (excess {lp.value - float(W):.2f}): split {sp}/{i}")
+    if q is None:
+        fixed = {(q[1], q[2]) for q, _ in ctx.facts if q[0] == "reg"}
+        cands = [v[1:] for v in ctx.violated(x)]
+        if value == float("inf"):       # no LP point (infeasible, not certified): any node still open will do
+            cands += [it[:2] for it in ctx.items]
+        cands = [v for v in cands if v not in fixed]
+        if not cands:                   # consistent up to rounding: look at the exact point
+            rows, obj = ctx.rows()
+            _, _, xq = soplex_solve(rows, {obj: Q(1)}, primal=True, timeout=900)
+            if xq is not None:
+                cands = exact_gaps(ctx, xq)
+                if not cands:
+                    better_plan(ctx, xq, W, name)
+        if not cands:
+            raise RuntimeError(f"[{name}] LP {value:.2f} above W at a point consistent with every node")
+        t0 = time.time()
+        pick = strong_branch(ctx, cands, W) if len(cands) > 1 and value != float("inf") else None
+        if pick:
+            log(f"  {'  ' * depth}[{name}] best of {len(cands)} splits {pick}, sides {strong_branch.bounds}"
+                f" ({time.time() - t0:.0f}s)")
+        q = ("reg", *(pick or cands[0]))
+        ckpt_save(save_to, (chain_state(ctx), value, x, q))
+    seal(ctx)
+    _, sp, i = q
+    log(f"  {'  ' * depth}[{name}] LP {value:.2f} (excess {value - float(W):.2f}): split {sp}/{i}")
     opt = ctx.opt_side.get((sp, i)) if on else None
-    kids = {}
-    for side in (True, False):
+
+    def solve(side):
         child = Context(ctx.case, [(q, side)] + list(ctx.facts), log=ctx.log, parent=ctx)
         if on:
             child.opt_vals, child.opt_side = ctx.opt_vals, ctx.opt_side
-        kids[side] = bnc(child, W, on and side == opt, f"{name}/{sp}.{i}{'+' if side else '-'}", depth + 1,
-                         rounds, per_round, min_gain, max_depth)
-        for k, v in child.stats.items():
-            if isinstance(v, int):
-                ctx.stats[k] = ctx.stats.get(k, 0) + v
-    return ctx.tree({"split": list(q), "yes": kids[True], "no": kids[False]})
+        tree = bnc(child, ctx, W, on and side == opt, f"{name}/{sp}.{i}{'+' if side else '-'}", depth + 1,
+                   rounds, per_round, min_gain, max_depth)
+        return tree, child.stats
+
+    other = _spawn(solve, False)        # in a forked process when a slot is free
+    yes, st_yes = solve(True)
+    no, st_no = _join(other)
+    for k, v in (*st_yes.items(), *st_no.items()):
+        if isinstance(v, int):
+            ctx.stats[k] = ctx.stats.get(k, 0) + v
+    return ctx.tree({"split": list(q), "yes": yes, "no": no})
 
 
 def region(case, facts, parent, W, on_path, plan, a, name):
@@ -185,10 +372,26 @@ def region(case, facts, parent, W, on_path, plan, a, name):
     if leaf.too_many_moves:
         return {"leaf": "moves"}, None
     ctx = Context(case, facts, log=log, parent=parent)
-    ctx.bounds_and_triangles()          # state-program relus of the years fixed here (household ones inherited)
+    f = ckpt_file(parent, facts, "region")
+    saved = ckpt_load(f)
+    if saved is not None:
+        tree, st = saved
+        set_chain_state(ctx, st)
+        log(f"  [{name}] from checkpoint")
+        return tree, ctx
+    g = ckpt_file(parent, facts, "regionchain")
+    part = ckpt_load(g)
+    if part is not None:
+        set_chain_state(ctx, part[0])
+    else:
+        ctx.bounds_and_triangles()      # state-program relus of the years fixed here (household ones inherited)
     if on_path:
         ctx.set_optimum(plan)
-    tree = close(ctx, W, on_path, a.rounds, a.per_round, name)
+    if part is not None:                # its cuts are done: go straight to the split
+        tree = bnc_split(ctx, W, on_path, part[1], part[2], name, 0, 6, a.per_round, q=part[3])
+    else:
+        tree = close(ctx, W, on_path, a.rounds, a.per_round, name, save_to=g)
+    ckpt_save(f, (tree, chain_state(ctx)))
     return tree, ctx
 
 
@@ -253,8 +456,8 @@ def on_path(case, facts, path):
     return all((lf.masks[t] >> idx[s]) & 1 for t, s in enumerate(path))
 
 
-# ---------------------------------------------------------------- parallel subtrees (bc mode)
-# Off-path subtrees are independent: each may run in a forked process (BC_PROCS of them at once, default 1 = no
+# ---------------------------------------------------------------- parallel subtrees
+# The two sides of a split are independent: each may run in a forked process (BC_PROCS of them at once, default 1 = no
 # forking). A child writes (tree, stats) to a temporary file; the parent joins it after its own branch.
 _SLOTS = None
 
@@ -287,7 +490,9 @@ def _join(h):
     if h[0] == "done":
         return h[1]
     _, pid, out = h
+    _SLOTS.release()                  # this process only waits now: let another one run
     os.waitpid(pid, 0)
+    _SLOTS.acquire()
     with open(out, "rb") as fh:
         st, res = pickle.load(fh)
     os.unlink(out)
@@ -319,6 +524,20 @@ def _bc_pair(case, q, facts, parent, W, plan, a, name_yes, name_no, depth, stats
 
 
 def bc_node(case, facts, parent, W, plan, a, name, depth, stats):
+    """`bc_tree`, or its saved result."""
+    f = ckpt_file(parent, facts, "bc")
+    saved = ckpt_load(f)
+    if saved is None:
+        st = {}
+        saved = bc_tree(case, facts, parent, W, plan, a, name, depth, st), st
+        ckpt_save(f, saved)
+    else:
+        log(f"  [{name}] from checkpoint")
+    stats.update(saved[1])
+    return saved[0]
+
+
+def bc_tree(case, facts, parent, W, plan, a, name, depth, stats):
     """Branch and cut over the state choices. Returns a tree (the local lemma chain wraps whatever follows)."""
     path = [y["state"] for y in plan["years"]]
     leaf = LeafLP(case, facts)
@@ -339,9 +558,17 @@ def bc_node(case, facts, parent, W, plan, a, name, depth, stats):
     on = on_path(case, facts, path)
     ctx = Context(case, facts, log=log, parent=parent)
     t0 = time.time()
-    ctx.bounds_and_triangles()
+    g = ckpt_file(parent, facts, "bcchain")
+    part = ckpt_load(g)
+    if part is not None:
+        set_chain_state(ctx, part[0])
+    else:
+        ctx.bounds_and_triangles()
     if on:
         ctx.set_optimum(plan)
+    if part is not None:                # its cuts are done: go straight to the split
+        _, ctx.final_lp, value, x, q = part
+        return bc_branch(ctx, W, on, plan, a, name, depth, stats, value, x, q)
     Wf = float(W)
     tol = 1e-6 * max(1.0, abs(Wf))
     hist = []
@@ -354,14 +581,15 @@ def bc_node(case, facts, parent, W, plan, a, name, depth, stats):
             if res is not None and res[0] == "farkas":
                 stats[name] = dict(ctx.stats, lemmas=len(ctx.chain), result="infeasible")
                 return ctx.tree(ctx.leaf_of(res, nl))
-            lp = LP(rows, {obj: Q(1)}, force_exact=True)
-            if lp.status == INFEAS:
-                raise RuntimeError(f"[{name}] infeasible LP without an exact Farkas certificate")
+            lp = LP(rows, {obj: Q(1)}, force_exact=True)     # HiGHS is not certified: exact solve
+            if lp.status != OPT:        # infeasible, or too hard for SoPlex
+                log(f"  [{name}] no exact answer: branching")
+                break
             log(f"  [{name}] HiGHS said infeasible, SoPlex finds LP {lp.value:.2f}")
         if lp.status != OPT:
             raise RuntimeError(f"[{name}] LP status {lp.status}")
-        if lp.value < Wf - tol or (on and lp.value <= Wf + tol):
-            res = exact_max(rows, {obj: Q(1)}, approx_ok=lp.value < Wf - tol)
+        if lp.value <= Wf + tol:
+            res = exact_tie(rows, {obj: Q(1)}, W, approx_ok=lp.value < Wf - tol)
             if res is not None and (res[0] == "farkas" or res[2] <= W):
                 log(f"  [{name}] closed after {rnd} rounds at {lp.value:.2f} {ctx.stats} ({time.time() - t0:.0f}s)")
                 stats[name] = dict(ctx.stats, lemmas=len(ctx.chain), result="leaf")
@@ -378,7 +606,10 @@ def bc_node(case, facts, parent, W, plan, a, name, depth, stats):
             # the split did not move the LP point: the parent's cut search at this same point found nothing
             # more, so branch again at once (a chain of destination exclusions costs seconds per node, not minutes)
             break
-        ys_sg = [(t, singles_for(ctx, t)) for t in open_years(ctx)]
+        pending = open_years(ctx)
+        if on and pending and a.branch_within is not None and lp.value - Wf < a.branch_within:
+            break                       # on the optimal path and close to W*: branch now instead of cutting further
+        ys_sg = [(t, singles_for(ctx, t)) for t in pending]
         added = ctx.state_cut_round(lp.x, [(t, sg) for t, sg in ys_sg if sg])
         added += ctx.cut_round(lp.x, a.per_round)
         if added == 0:
@@ -386,12 +617,12 @@ def bc_node(case, facts, parent, W, plan, a, name, depth, stats):
     rows, obj = ctx.rows()
     lp = LP(rows, {obj: Q(1)})
     ctx.final_lp = lp.value if lp.status == OPT else None
+    if lp.status != OPT:
+        lp = least_violation(rows)
     ys = open_years(ctx)
     if not ys:                          # one path: branch and cut on the nonlinear nodes
-        log(f"  [{name}] path fixed, LP {lp.value:.2f}: branching on nodes")
-        tree = bnc_split(ctx, W, on, lp, name, 0, rounds=6, per_round=a.per_round)
-        stats[name] = dict(ctx.stats, lemmas=len(ctx.chain), result="bnc")
-        return tree
+        ckpt_save(g, (chain_state(ctx), ctx.final_lp, lp.value, lp.x, None))
+        return bc_branch(ctx, W, on, plan, a, name, depth, stats, lp.value, lp.x, None)
     t = ys[0]
     prev = case.home if t == 0 else ctx.leaf.only[t - 1]
     if on:
@@ -407,9 +638,24 @@ def bc_node(case, facts, parent, W, plan, a, name, depth, stats):
         cands = [s for s in case.states if (ctx.leaf.masks[t] >> idx[s]) & 1]
         s = min(cands, key=lambda s: y["states"][s]["col"] * y["spending"] + case.liability(t, s, ins))
     q = ("mem", t, 1 << idx[s])
-    log(f"  [{name}] LP {lp.value:.2f}: split year {t} on {s}")
+    ckpt_save(g, (chain_state(ctx), ctx.final_lp, lp.value, lp.x, q))
+    return bc_branch(ctx, W, on, plan, a, name, depth, stats, lp.value, lp.x, q)
+
+
+def bc_branch(ctx, W, on, plan, a, name, depth, stats, value, x, q):
+    """The split of a node whose chain is final: on a state choice q, or (q None: one path) on nonlinear nodes."""
+    case = ctx.case
+    if q is None:
+        log(f"  [{name}] path fixed, LP {value:.2f}: branching on nodes")
+        tree = bnc_split(ctx, W, on, value, x, name, 0, 6, a.per_round)
+        stats[name] = dict(ctx.stats, lemmas=len(ctx.chain), result="bnc")
+        return tree
+    seal(ctx)
+    t = q[1]
+    s = next(s for n, s in enumerate(case.states) if q[2] == 1 << n)
+    log(f"  [{name}] LP {value:.2f}: split year {t} on {s}")
     stats[name] = dict(ctx.stats, lemmas=len(ctx.chain), result=f"split {t} {s}")
-    yes, no = _bc_pair(case, q, facts, ctx, W, plan, a, f"{name}/{t}{s}", f"{name}/{t}!{s}", depth + 1, stats)
+    yes, no = _bc_pair(case, q, ctx.facts, ctx, W, plan, a, f"{name}/{t}{s}", f"{name}/{t}!{s}", depth + 1, stats)
     return ctx.tree({"split": list(q), "yes": yes, "no": no})
 
 
@@ -445,10 +691,16 @@ def main():
     ap.add_argument("--root-rounds", type=int, default=30)
     ap.add_argument("--root-min-gain", type=float, default=100.0)
     ap.add_argument("--cache", default=None, help="pickle of the root chain")
+    ap.add_argument("--checkpoint", metavar="DIR", default=None,
+                    help="save finished parts here; the same command then resumes instead of starting over")
     ap.add_argument("--root-only", action="store_true", help="leave-home: build the root chain, save --cache, stop")
     ap.add_argument("--mode", choices=["leave-home", "bc"], default="leave-home")
     ap.add_argument("--min-gain", type=float, default=50.0, help="bc: branch when 2 rounds gain less")
+    ap.add_argument("--branch-within", type=float, default=None, metavar="USD",
+                    help="bc: on the optimal path, branch as soon as the LP bound is within USD of W* "
+                         "(default: keep cutting while cuts are found)")
     a = ap.parse_args()
+    sys.setrecursionlimit(100_000)         # a certificate nests one level per lemma and per split
     case = Case.load(a.export)
     plan = case.complete(json.loads(Path(a.plan).read_text()))
     res = case.evaluate(plan)
@@ -457,34 +709,40 @@ def main():
     W = res["terminal_wealth"]
     t0 = time.time()
     path = [y["state"] for y in plan["years"]]
+    if a.checkpoint:
+        open_checkpoint(Path(a.checkpoint), Path(a.export).read_bytes(), plan, W)
+        a.cache = a.cache or str(_CKPT[0] / f"{_CKPT[1][:32]}.root")
+    global _BETTER
+    _BETTER = a.out + ".better.json"
+    global _SLOTS
+    nproc = int(os.environ.get("BC_PROCS", "1"))
+    if nproc > 1:
+        import multiprocessing as mp
+        _SLOTS = mp.get_context("fork").Semaphore(nproc - 1)
     if a.mode == "bc" or any(y["wages_tied"] for y in case.years):
-        global _SLOTS
-        nproc = int(os.environ.get("BC_PROCS", "1"))
-        if nproc > 1:
-            import multiprocessing as mp
-            _SLOTS = mp.get_context("fork").BoundedSemaphore(nproc - 1)
         stats = {}
         tree = bc_node(case, [], None, W, plan, a, "root", 0, stats)
         out = {"W": rat_str(W), "W_usd": f"{float(W):.2f}",
                "states_needed": [[t, s] for t, s in states_needed(tree, case)],
                "plan": plan_to_json(plan), "path": path,
-               "stats": {"nodes": stats, "seconds": round(time.time() - t0, 1)}, "tree": tree}
+               "stats": {"nodes": stats, "seconds": seconds()}, "tree": tree}
         Path(a.out).write_text(json.dumps(out))
         log(json.dumps({"W_usd": out["W_usd"], "seconds": out["stats"]["seconds"], "nodes": len(stats)}))
         return
     root = Context(case, [], log=log)
     if a.cache and Path(a.cache).exists():
-        load(root, a.cache)
+        set_chain_state(root, ckpt_load(Path(a.cache)))
         log(f"root chain from cache: {root.stats}")
     else:
         root.bounds_and_triangles()
         log(f"root bounds and triangles: {root.stats} ({time.time() - t0:.0f}s)")
         root_cuts(root, a.root_rounds, a.per_round, a.root_min_gain)
         if a.cache:
-            save(root, a.cache)
+            ckpt_save(Path(a.cache), chain_state(root))
         log(f"root chain done: {root.stats} ({time.time() - t0:.0f}s)")
     if a.root_only:
         return
+    seal(root)
     inner, stats, needed = leave_home_tree(case, plan, W, root, a)
     tree = root.tree(inner)
     path = [y["state"] for y in plan["years"]]
@@ -492,7 +750,7 @@ def main():
            "states_needed": [[t, s] for t, s in states_needed(tree, case)],
            "plan": plan_to_json(plan), "path": path,
            "stats": {"root": dict(root.stats, lemmas=len(root.chain)), "regions": stats,
-                     "seconds": round(time.time() - t0, 1)},
+                     "seconds": seconds()},
            "tree": tree}
     Path(a.out).write_text(json.dumps(out))
     log(json.dumps({"W_usd": out["W_usd"], **out["stats"]}))

@@ -22,7 +22,7 @@ The pinned run above is a separate solve. Gaps use exact wealth before rounding 
 
 - **Version:** `owlplanner` 2026.11.24, git commit `3220bc1587c6bbb38e29f2e5f3710326230debaf` (the pinned one),
   Python 3.13.14, solver HiGHS (Owl's "default"; there is no MOSEK licence).
-- **How it ran:** Owl is GPL. `oracles/owl/owl_run.py` is a driver that runs in Owl's own venv on a Boat VM,
+- **How it ran:** Owl is GPL. `oracles/owl/owl_run.py` is a driver that runs in Owl's own venv,
   in its own process. Nothing in this repo imports Owl, and the driver imports nothing from
   this repo. The driver reads `inputs/household.json` and `inputs/assumptions.json` as plain JSON. It writes
   an Owl case (`owl_out/Case_<v>.toml` plus `HFP_<v>.xlsx`, which can be reopened in Owl's UI) and solves it
@@ -98,7 +98,6 @@ Repairs are applied year by year, only to the "repaired" plans, and every one is
 Reproduce:
 
 ```
-boat push <vm> <dir with oracles/owl + inputs> --to /home/user/owl_audit
 ~/venvs/owl/bin/python -I oracles/owl/owl_run.py --inputs inputs --out out \
     --variants ca6,fl6,ca6_bnb,fl6_bnb,ca_life,fl6_pin --repeat 5
 ~/venvs/owl/bin/python -I oracles/owl/owl_run.py --inputs inputs --out out_sweep --sweep

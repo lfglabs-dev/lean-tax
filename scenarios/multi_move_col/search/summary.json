@@ -1,14 +1,13 @@
 {
  "scenario": "multi_move_col",
- "states_sha256": "b827d0a074eeabc62325deb484b2ee660a6831e6bea193f2da8e790674dbb04b",
- "lean_tax_sha256": "52c93cddba5a4be0b21848d86b6dc176dfb32c431fd7a73db5495a10f84440ca",
- "compile_mode": "official",
+ "states_sha256": "bafef651869f0cfed4d7e9f7e607c3293a14276f20614607b722dfeb2f746253",
+ "lean_tax_sha256": "a392e43c660e409ab2365640c668f433a6b167f6a921babaa03bec7e0cb74029",
  "placeholder_states": [],
  "max_moves": 3,
  "lean_eval": {
   "legal": true,
-  "terminal_wealth": "7164609894646208150042294789044601616371677/6958812500000000000000000000000000000",
-  "terminal_wealth_usd": "1029573.64",
+  "terminal_wealth": "7167412763968358560333321289044601616371677/6958812500000000000000000000000000000",
+  "terminal_wealth_usd": "1029976.42",
   "moves": 1
  },
  "kept_states": [
@@ -24,19 +23,19 @@
   "WV"
  ],
  "dominated_states": 41,
- "milp_wall_s": 126.28311204910278,
+ "milp_wall_s": 292.2574620246887,
  "patterns": [
   {
    "pattern": "WWWWWW",
    "status": "solved",
-   "size": "1097 cols / 1370 rows / 211 int",
-   "highs_obj_usd": 1029573.6369741542,
-   "highs_bound_usd": 1029573.6369741544,
-   "highs_gap": 2.2084255781011216e-16,
-   "highs_time_s": 5.5808446407318115,
+   "size": "1299 cols / 1621 rows / 275 int",
+   "highs_obj_usd": 1029976.4168050737,
+   "highs_bound_usd": 1029976.4168050737,
+   "highs_gap": 0.0,
+   "highs_time_s": 16.41788148880005,
    "highs_status": "Optimal",
-   "scip_obj_usd": 1029573.6369741539,
-   "scip_time_s": 11.537538290023804,
+   "scip_obj_usd": 1029976.4168054766,
+   "scip_time_s": 15.790954113006592,
    "scip_status": "optimal",
    "path": [
     "CA",
@@ -46,20 +45,20 @@
     "MS",
     "MS"
    ],
-   "closure_ub_usd": 1029573.6369741089,
-   "closure_obj_usd": 1029573.6369741089
+   "closure_ub_usd": 1029976.4168050742,
+   "closure_obj_usd": 1029976.4168050742
   },
   {
    "pattern": "nWWWWW",
    "status": "solved",
-   "size": "1186 cols / 1523 rows / 236 int",
-   "highs_obj_usd": 861039.6680783718,
-   "highs_bound_usd": 861039.6680783718,
+   "size": "1418 cols / 1809 rows / 309 int",
+   "highs_obj_usd": 861446.4759001388,
+   "highs_bound_usd": 861446.4759001388,
    "highs_gap": 0.0,
-   "highs_time_s": 8.532419919967651,
+   "highs_time_s": 24.790395498275757,
    "highs_status": "Optimal",
-   "scip_obj_usd": 861039.6680783714,
-   "scip_time_s": 17.753021001815796,
+   "scip_obj_usd": 861446.4759001394,
+   "scip_time_s": 39.09873723983765,
    "scip_status": "optimal",
    "path": [
     "MS",
@@ -69,20 +68,20 @@
     "MS",
     "MS"
    ],
-   "closure_ub_usd": 861039.6680783713,
-   "closure_obj_usd": 861039.6680783713
+   "closure_ub_usd": 861446.4759001391,
+   "closure_obj_usd": 861446.4759001391
   },
   {
    "pattern": "WnWWWW",
    "status": "solved",
-   "size": "1186 cols / 1513 rows / 236 int",
-   "highs_obj_usd": 918718.1934655549,
-   "highs_bound_usd": 918718.1934655549,
+   "size": "1418 cols / 1799 rows / 309 int",
+   "highs_obj_usd": 919122.3428371997,
+   "highs_bound_usd": 919122.3428371997,
    "highs_gap": 0.0,
-   "highs_time_s": 9.126461029052734,
+   "highs_time_s": 21.276567220687866,
    "highs_status": "Optimal",
-   "scip_obj_usd": 918718.1934655546,
-   "scip_time_s": 18.986043691635132,
+   "scip_obj_usd": 919122.3428372004,
+   "scip_time_s": 43.40859794616699,
    "scip_status": "optimal",
    "path": [
     "CA",
@@ -92,20 +91,20 @@
     "MS",
     "MS"
    ],
-   "closure_ub_usd": 918718.1934667043,
-   "closure_obj_usd": 918718.1934655545
+   "closure_ub_usd": 919122.3428371998,
+   "closure_obj_usd": 919122.3428371998
   },
   {
    "pattern": "nnWWWW",
    "status": "solved",
-   "size": "1275 cols / 1656 rows / 261 int",
-   "highs_obj_usd": 789405.4892870069,
-   "highs_bound_usd": 789405.4892870069,
+   "size": "1537 cols / 1979 rows / 343 int",
+   "highs_obj_usd": 789812.9776998067,
+   "highs_bound_usd": 789812.9776998067,
    "highs_gap": 0.0,
-   "highs_time_s": 7.689811706542969,
+   "highs_time_s": 22.64534640312195,
    "highs_status": "Optimal",
-   "scip_obj_usd": 789405.4892870069,
-   "scip_time_s": 15.535715341567993,
+   "scip_obj_usd": 789812.9776998074,
+   "scip_time_s": 37.26024651527405,
    "scip_status": "optimal",
    "path": [
     "MS",
@@ -115,25 +114,25 @@
     "MS",
     "MS"
    ],
-   "closure_ub_usd": 789405.4892870069,
-   "closure_obj_usd": 789405.4892870069
+   "closure_ub_usd": 789812.9776998073,
+   "closure_obj_usd": 789812.9776998073
   }
  ],
- "highs_time_total_s": 30.929537296295166,
- "scip_time_total_s": 63.812318325042725,
- "milp_obj_usd": 1029573.6369741542,
- "milp_bound_usd": 1029573.6369741544,
- "scip_obj_usd": 1029573.6369741539,
- "closure_ub_usd": 1029573.6369741089,
+ "highs_time_total_s": 85.13019061088562,
+ "scip_time_total_s": 135.55853581428528,
+ "milp_obj_usd": 1029976.4168050737,
+ "milp_bound_usd": 1029976.4168050737,
+ "scip_obj_usd": 1029976.4168054766,
+ "closure_ub_usd": 1029976.4168050742,
  "polish": {
   "status": "problem is solved [optimal]",
-  "time_s": 0.07095551490783691,
-  "lp_objective": "7164609894646208150042294789044601616371677/6958812500000000000000000000000000000",
-  "lp_objective_usd": 1029573.6369741545,
+  "time_s": 0.02779412269592285,
+  "lp_objective": "7167412763968358560333321289044601616371677/6958812500000000000000000000000000000",
+  "lp_objective_usd": 1029976.416805074,
   "exact_violations": [],
   "equals_lean": true
  },
- "milp_minus_lean_usd": -3.4924596548080444e-10,
+ "milp_minus_lean_usd": -2.3283064365386963e-10,
  "plan": [
   {
    "year": 2026,
@@ -183,33 +182,33 @@
    "whsa": 2573.04,
    "sell": 0.0,
    "spending": 104660.1606495361,
-   "state_tax": 5453.072230354299,
+   "state_tax": 5103.072230354299,
    "agi": 283902.0637244085,
    "fed_income_tax": 43665.309558661276,
    "niit": 110.27842152752422,
    "medicare": 2573.04,
    "irmaa_tier": 0,
    "irmaa_lag_magi_year": 2026,
-   "deposit": 2195.5028643293194
+   "deposit": 2545.5028643293194
   },
   {
    "year": 2029,
    "state": "MS",
    "moved": false,
    "conv": 100000.0,
-   "wira": 138149.06453948808,
+   "wira": 138143.11453948807,
    "wroth": 0.0,
    "whsa": 2645.16,
    "sell": 0.0,
    "spending": 85863.16990147386,
    "state_tax": 0.0,
    "agi": 250000.0,
-   "fed_income_tax": 35225.29705776417,
+   "fed_income_tax": 35224.88055776417,
    "niit": 0.0,
    "medicare": 2645.16,
    "irmaa_tier": 0,
    "irmaa_lag_magi_year": 2027,
-   "deposit": 17507.291040761986
+   "deposit": 17507.707540761985
   },
   {
    "year": 2030,
@@ -222,32 +221,32 @@
    "sell": 0.0,
    "spending": 88267.33296808903,
    "state_tax": 0.0,
-   "agi": 277240.1279314872,
-   "fed_income_tax": 40639.01918972308,
-   "niit": 130.72486139651517,
+   "agi": 277246.28731198725,
+   "fed_income_tax": 40639.94309679809,
+   "niit": 130.95891785551515,
    "medicare": 4001.64,
    "irmaa_tier": 1,
    "irmaa_lag_magi_year": 2028,
-   "deposit": 36862.114912278616
+   "deposit": 36867.116329244614
   },
   {
    "year": 2031,
    "state": "MS",
    "moved": false,
    "conv": 100000.0,
-   "wira": 243291.8674254827,
+   "wira": 243298.43979548267,
    "wroth": 0.0,
    "whsa": 5590.56,
    "sell": 0.0,
    "spending": 90738.81930286238,
    "state_tax": 0.0,
-   "agi": 385016.1038002647,
-   "fed_income_tax": 65278.273558333145,
-   "niit": 159.00523824171717,
+   "agi": 385029.1299937901,
+   "fed_income_tax": 65280.81900066196,
+   "niit": 159.2504835356832,
    "medicare": 5590.56,
    "irmaa_tier": 0,
    "irmaa_lag_magi_year": 2029,
-   "deposit": 117564.15770082748
+   "deposit": 117574.3932067301
   }
  ],
  "path": [
@@ -310,7 +309,7 @@
     ],
     [
      "MS",
-     354880.09934985585
+     354095.69849412475
     ],
     [
      "LA",
@@ -342,7 +341,7 @@
    "python_legal": true,
    "python_terminal_wealth": "1091624336299374196228728594370867140107382568067377143948061/1191156348973605235019920018225250000000000000000000000",
    "python_terminal_wealth_usd": 916440.8494653152,
-   "wall_s": 2.62046217918396,
+   "wall_s": 1.4938132762908936,
    "path": [
     "CA",
     "CA",
@@ -352,13 +351,13 @@
     "AR"
    ]
   },
-  "gap_usd": 113132.78750883926,
-  "gap_pct": 10.988314331875152
+  "gap_usd": 113535.56733975875,
+  "gap_pct": 11.023123004305223
  },
  "greedy_myopic": {
   "legal": true,
-  "terminal_wealth": "195308743389893312594072039363262094381203/213766021484375000000000000000000000",
-  "terminal_wealth_usd": "913656.63",
+  "terminal_wealth": "104045026949687357462902961657193972761272339128153969452963/114053412344469830279657219726562500000000000000000000",
+  "terminal_wealth_usd": "912248.26",
   "path": [
    "CA",
    "CA",
@@ -392,12 +391,12 @@
     {
      "year": 2030,
      "state": "SD",
-     "objective_usd": -92658.77871838195
+     "objective_usd": -92733.21039127611
     },
     {
      "year": 2031,
      "state": "SD",
-     "objective_usd": -70583.8351942155
+     "objective_usd": -70662.12853070845
     }
    ],
    "path": [
@@ -409,11 +408,11 @@
     "SD"
    ],
    "python_legal": true,
-   "python_terminal_wealth": "195308743389893312594072039363262094381203/213766021484375000000000000000000000",
-   "python_terminal_wealth_usd": 913656.6327692504,
-   "wall_s": 2.9445831775665283
+   "python_terminal_wealth": "104045026949687357462902961657193972761272339128153969452963/114053412344469830279657219726562500000000000000000000",
+   "python_terminal_wealth_usd": 912248.259924441,
+   "wall_s": 2.3716723918914795
   },
-  "gap_usd": 115917.00420490399,
-  "gap_pct": 11.258738573141406
+  "gap_usd": 117728.15688063297,
+  "gap_pct": 11.430179852643496
  }
 }

@@ -19,7 +19,7 @@ set_option maxHeartbeats 0
 
 namespace Proofs.MultiMoveCol
 
-cert_assemble% Proofs.MultiMoveCol.C Proofs.MultiMoveCol.inp Proofs.MultiMoveCol.tb Proofs.MultiMoveCol.W "../../../scenarios/multi_move_col/certificate.json" Proofs.MultiMoveCol.tree_ok
+cert_assemble% Proofs.MultiMoveCol.C Proofs.MultiMoveCol.inp Proofs.MultiMoveCol.tb Proofs.MultiMoveCol.W Proofs.MultiMoveCol.tree_ok
 
 /-- `P` is legal and reaches `W`, and no legal plan does better. -/
 theorem optimal : (legal inp P = true ∧ terminalWealth inp P = W) ∧

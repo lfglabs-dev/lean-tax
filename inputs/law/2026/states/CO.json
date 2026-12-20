@@ -14,6 +14,7 @@
         "min_age": 55,
         "cap_per_person": 20000,
         "agi_limit": null,
+        "cap_less_social_security": true,
         "note": "Pension/annuity subtraction, computed separately per spouse: up to $20,000 for ages 55-64 (C.R.S. 39-22-104(4)(f); DOR 'Social Security, Pensions and Annuities', Jan 2025). Qualifying income = taxable pensions (1040 line 5b) and taxable IRA distributions (line 4b) that are not premature; a Roth conversion is a taxable, non-premature traditional-IRA distribution on line 4b (DOR guidance silent on conversions specifically)."
       },
       {
@@ -21,6 +22,7 @@
         "min_age": 65,
         "cap_per_person": 4000,
         "agi_limit": null,
+        "cap_less_social_security": true,
         "note": "Incremental entry: the cap is $24,000 (not $20,000) for a spouse 65+ at year end, so a 65+ person gets this $4,000 on top of the first entry's $20,000."
       }
     ],
@@ -111,7 +113,7 @@
   ],
   "unmodeled": [
     "Indexing: 'deductions' is false because the pension caps ($20,000 / $24,000) and the $300,000 add-back threshold are fixed in statute; the standard deduction is the federal one and is indexed through the federal law file regardless. High-income add-back keeps $2,000 in law but the model drops the whole deduction above $300,000 AGI: ~$88/yr overstated in those years.",
-    "Social Security at ages 55-64: fully subtractable only if AGI <= $95,000 (joint); above that Jill's taxable SS shares her $20,000 pension cap. File treats SS as fully exempt, overstating subtractions by up to ~$880/yr in 2028-2030 when AGI > $95k (exact in 2031, when Jill is 65)",
+    "Social Security uses up the pension cap (CDOR Income Tax Topics: Social Security, Pensions, and Annuities): each spouse's cap ($20,000, $24,000 at 65+) is reduced by his or her taxable Social Security (cap_less_social_security; a spouse's share of the household's taxable benefits is his or her share of the benefits). Exact whenever a spouse's taxable Social Security is at most the cap (always so in 2026-2031). A spouse 55-64 whose taxable Social Security exceeds $20,000 with AGI above $95,000 would get a subtraction capped at $20,000 in total; the file subtracts all of it (tax too low, up to 4.4% of the excess; not reachable before 2033)",
     "Federal OBBBA senior deduction ($6,000 per person 65+, phased out above $150k MAGI, 2025-2028) lowers federal taxable income, Colorado's starting point, with no addback; 'federal' standard deduction here omits it — up to $264 per person-year (Jack in 2028)",
     "Roth conversions treated as qualifying IRA distributions; if DOR treated them as non-qualifying the subtraction lost would be up to $20k-$24k x 4.4% = $880-$1,056 per person-year",
     "TABOR sales-tax refunds and the Colorado EITC/family credits are not income-tax parameters — $0 for the model",

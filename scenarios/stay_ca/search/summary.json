@@ -1,8 +1,7 @@
 {
  "scenario": "stay_ca",
- "states_sha256": "b827d0a074eeabc62325deb484b2ee660a6831e6bea193f2da8e790674dbb04b",
- "lean_tax_sha256": "52c93cddba5a4be0b21848d86b6dc176dfb32c431fd7a73db5495a10f84440ca",
- "compile_mode": "official",
+ "states_sha256": "bafef651869f0cfed4d7e9f7e607c3293a14276f20614607b722dfeb2f746253",
+ "lean_tax_sha256": "a392e43c660e409ab2365640c668f433a6b167f6a921babaa03bec7e0cb74029",
  "placeholder_states": [],
  "max_moves": 0,
  "lean_eval": {
@@ -16,19 +15,19 @@
   "FL"
  ],
  "dominated_states": 49,
- "milp_wall_s": 6.9832024574279785,
+ "milp_wall_s": 12.002338409423828,
  "patterns": [
   {
    "pattern": "WWWWWW",
    "status": "solved",
-   "size": "632 cols / 681 rows / 114 int",
-   "highs_obj_usd": 896566.4500064942,
-   "highs_bound_usd": 896566.4500064942,
+   "size": "724 cols / 809 rows / 152 int",
+   "highs_obj_usd": 896566.4500064938,
+   "highs_bound_usd": 896566.4500064938,
    "highs_gap": 0.0,
-   "highs_time_s": 1.7622652053833008,
+   "highs_time_s": 2.7462003231048584,
    "highs_status": "Optimal",
-   "scip_obj_usd": 896566.4500064951,
-   "scip_time_s": 1.163440465927124,
+   "scip_obj_usd": 896566.450006495,
+   "scip_time_s": 5.246093273162842,
    "scip_status": "optimal",
    "path": [
     "CA",
@@ -38,25 +37,25 @@
     "CA",
     "CA"
    ],
-   "closure_ub_usd": 896566.4500064942,
-   "closure_obj_usd": 896566.4500064942
+   "closure_ub_usd": 896566.4500064937,
+   "closure_obj_usd": 896566.4500064937
   }
  ],
- "highs_time_total_s": 1.7622652053833008,
- "scip_time_total_s": 1.163440465927124,
- "milp_obj_usd": 896566.4500064942,
- "milp_bound_usd": 896566.4500064942,
- "scip_obj_usd": 896566.4500064951,
- "closure_ub_usd": 896566.4500064942,
+ "highs_time_total_s": 2.7462003231048584,
+ "scip_time_total_s": 5.246093273162842,
+ "milp_obj_usd": 896566.4500064938,
+ "milp_bound_usd": 896566.4500064938,
+ "scip_obj_usd": 896566.450006495,
+ "closure_ub_usd": 896566.4500064937,
  "polish": {
   "status": "problem is solved [optimal]",
-  "time_s": 0.05531144142150879,
+  "time_s": 0.052747249603271484,
   "lp_objective": "14031264942601624766104208679/15650000000000000000000",
   "lp_objective_usd": 896566.4500064936,
   "exact_violations": [],
   "equals_lean": true
  },
- "milp_minus_lean_usd": 5.820766091346741e-10,
+ "milp_minus_lean_usd": 2.3283064365386963e-10,
  "plan": [
   {
    "year": 2026,
@@ -120,14 +119,14 @@
    "state": "CA",
    "moved": false,
    "conv": 100000.0,
-   "wira": 67806.78878188055,
-   "wroth": 47231.1,
+   "wira": 73369.1407235867,
+   "wroth": 43337.45364080569,
    "whsa": 2645.16,
    "sell": 19309.57704984538,
    "spending": 108637.4,
-   "state_tax": 6232.721844663507,
-   "agi": 179452.97005829384,
-   "fed_income_tax": 19719.283263475714,
+   "state_tax": 6677.71,
+   "agi": 185015.322,
+   "fed_income_tax": 20943.000690651068,
    "niit": 0.0,
    "medicare": 2645.16,
    "irmaa_tier": 0,
@@ -138,9 +137,9 @@
    "year": 2030,
    "state": "CA",
    "moved": false,
-   "conv": 14325.622851020542,
-   "wira": 128815.58899154315,
-   "wroth": 0.0,
+   "conv": 37852.87210232972,
+   "wira": 105288.33974023396,
+   "wroth": 23527.24925130918,
    "whsa": 2719.2,
    "sell": 0.0,
    "spending": 111679.24,
@@ -226,7 +225,7 @@
    "python_legal": true,
    "python_terminal_wealth": "767785853769210215915312068303257191022738824098493/909412314409386341125000000000000000000000000",
    "python_terminal_wealth_usd": 844265.9524220817,
-   "wall_s": 1.4041626453399658,
+   "wall_s": 1.6139225959777832,
    "path": [
     "CA",
     "CA",
@@ -241,8 +240,8 @@
  },
  "greedy_myopic": {
   "legal": true,
-  "terminal_wealth": "69829310230535463129161909550919736303699687147732390026270839951193/83233637766658253061616159887912039062500000000000000000000000",
-  "terminal_wealth_usd": "838955.40",
+  "terminal_wealth": "34919314077665479122155197073486315792330406822825789726317575552159/41616818883329126530808079943956019531250000000000000000000000",
+  "terminal_wealth_usd": "839067.35",
   "path": [
    "CA",
    "CA",
@@ -293,11 +292,11 @@
     "CA"
    ],
    "python_legal": true,
-   "python_terminal_wealth": "69829310230535463129161909550919736303699687147732390026270839951193/83233637766658253061616159887912039062500000000000000000000000",
-   "python_terminal_wealth_usd": 838955.4043798828,
-   "wall_s": 1.3301289081573486
+   "python_terminal_wealth": "34919314077665479122155197073486315792330406822825789726317575552159/41616818883329126530808079943956019531250000000000000000000000",
+   "python_terminal_wealth_usd": 839067.3534072895,
+   "wall_s": 1.825413465499878
   },
-  "gap_usd": 57611.04562661076,
-  "gap_pct": 6.425741853957785
+  "gap_usd": 57499.0965992041,
+  "gap_pct": 6.413255436759612
  }
 }

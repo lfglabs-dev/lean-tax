@@ -1,46 +1,12 @@
-"""Solve a leaf LP with HiGHS (floating point), then recover an exact rational dual certificate.
+"""Exact rational dual certificates for the leaf LPs (the floating-point LP solvers only choose the support).
 
 The certificate is a vector μ over row ids with `Σ μ_r a_r = c · e_obj` (exactly), `μ_r ≥ 0` on `≤` rows; then
 `x_obj ≤ Σ μ_r rhs_r` for every point satisfying the rows (c = 1), or the rows are infeasible (c = 0,
-`Σ μ_r rhs_r < 0`). Only the certificate matters for soundness; HiGHS just tells us which rows to use.
+`Σ μ_r rhs_r < 0`). Only the certificate matters for soundness.
 """
 from __future__ import annotations
 
 from fractions import Fraction as Q
-
-import highspy
-import numpy as np
-
-INF = highspy.kHighsInf
-
-
-def _highs(rows, obj, cols):
-    h = highspy.Highs()
-    h.setOptionValue("output_flag", False)
-    h.setOptionValue("primal_feasibility_tolerance", 1e-9)
-    h.setOptionValue("dual_feasibility_tolerance", 1e-9)
-    n = len(cols)
-    cost = np.zeros(n)
-    cost[cols[obj]] = -1.0          # maximize x_obj
-    h.addVars(n, np.full(n, -INF), np.full(n, INF))
-    h.changeColsCost(n, np.arange(n, dtype=np.int32), cost)
-    ids = list(rows)
-    for rid in ids:
-        terms, rhs, eq = rows[rid]
-        acc = {}
-        for k, a in terms:
-            acc[cols[k]] = acc.get(cols[k], 0.0) + float(a)
-        idx = np.array(list(acc), dtype=np.int32)
-        val = np.array([acc[i] for i in acc])
-        lo = float(rhs) if eq else -INF
-        h.addRow(lo, float(rhs), len(idx), idx, val)
-    h.run()
-    return h, ids
-
-
-def exact_dual(rows, obj, support, c=Q(1)):
-    """Solve Σ_{r ∈ support} μ_r a_r = c·e_obj exactly by sparse elimination. Returns {rid: μ} or None."""
-    return exact_dual_target(rows, {obj: c}, support)
 
 
 def exact_dual_target(rows, target, support):
@@ -105,11 +71,6 @@ def exact_dual_target(rows, target, support):
     return mu
 
 
-def verify(rows, obj, mu, c=Q(1)):
-    """Exact check of a candidate certificate (same conditions as the Lean checker). Returns the bound."""
-    return verify_target(rows, {obj: c}, mu)
-
-
 def verify_target(rows, target, mu):
     """Exact check that Σ μ_r a_r = target with μ_r ≥ 0 on `≤` rows. Returns Σ μ_r rhs_r."""
     acc = {}
@@ -125,35 +86,6 @@ def verify_target(rows, target, mu):
         if acc.get(k, Q(0)) != target.get(k, Q(0)):
             raise ValueError(f"combination has {acc.get(k, Q(0))} at {k}, want {target.get(k, Q(0))}")
     return sum((m * rows[rid][1] for rid, m in mu.items()), Q(0))
-
-
-def solve_leaf(rows, obj):
-    """Returns dict(status=..., value=float, bound=Q, mu={rid: Q}, c=Q, x=float primal or None)."""
-    cols = {}
-    for terms, _, _ in rows.values():
-        for k, _ in terms:
-            cols.setdefault(k, len(cols))
-    cols.setdefault(obj, len(cols))
-    h, ids = _highs(rows, obj, cols)
-    st = h.getModelStatus()
-    sol = h.getSolution()
-    if st == highspy.HighsModelStatus.kOptimal:
-        y = np.array(sol.row_dual)
-        sup = [ids[i] for i in range(len(ids)) if abs(y[i]) > 1e-10]
-        mu = exact_dual(rows, obj, sup)
-        if mu is None:
-            basis = h.getBasis()
-            sup = [ids[i] for i in range(len(ids)) if basis.row_status[i] != highspy.HighsBasisStatus.kBasic]
-            mu = exact_dual(rows, obj, sup)
-        if mu is None:
-            return {"status": "optimal", "value": -h.getInfo().objective_function_value, "mu": None}
-        bound = verify(rows, obj, mu)
-        x = np.array(sol.col_value)
-        return {"status": "optimal", "value": -h.getInfo().objective_function_value, "bound": bound, "mu": mu,
-                "c": Q(1), "x": {k: x[i] for k, i in cols.items()}}
-    if st == highspy.HighsModelStatus.kInfeasible:
-        return {"status": "infeasible", "mu": None}   # Farkas certificate: TODO via auxiliary LP
-    return {"status": str(st), "mu": None}
 
 
 def leaf_json(mu, c=Q(1), nlems=0):

@@ -1,8 +1,7 @@
 {
  "scenario": "free_1_move",
- "states_sha256": "b827d0a074eeabc62325deb484b2ee660a6831e6bea193f2da8e790674dbb04b",
- "lean_tax_sha256": "52c93cddba5a4be0b21848d86b6dc176dfb32c431fd7a73db5495a10f84440ca",
- "compile_mode": "official",
+ "states_sha256": "bafef651869f0cfed4d7e9f7e607c3293a14276f20614607b722dfeb2f746253",
+ "lean_tax_sha256": "a392e43c660e409ab2365640c668f433a6b167f6a921babaa03bec7e0cb74029",
  "placeholder_states": [],
  "max_moves": 1,
  "lean_eval": {
@@ -16,19 +15,19 @@
   "FL"
  ],
  "dominated_states": 49,
- "milp_wall_s": 6.758936405181885,
+ "milp_wall_s": 25.114099264144897,
  "patterns": [
   {
    "pattern": "WWWWWW",
    "status": "solved",
-   "size": "632 cols / 681 rows / 114 int",
-   "highs_obj_usd": 967649.5980382506,
-   "highs_bound_usd": 967649.5980382506,
+   "size": "724 cols / 809 rows / 152 int",
+   "highs_obj_usd": 967649.5980382492,
+   "highs_bound_usd": 967649.5980382492,
    "highs_gap": 0.0,
-   "highs_time_s": 1.8371915817260742,
+   "highs_time_s": 4.077995777130127,
    "highs_status": "Optimal",
-   "scip_obj_usd": 967649.5980382493,
-   "scip_time_s": 3.0908212661743164,
+   "scip_obj_usd": 967649.5980382492,
+   "scip_time_s": 17.021364450454712,
    "scip_status": "optimal",
    "path": [
     "FL",
@@ -38,25 +37,25 @@
     "FL",
     "FL"
    ],
-   "closure_ub_usd": 967649.5980382494,
-   "closure_obj_usd": 967649.5980382494
+   "closure_ub_usd": 967649.5980382493,
+   "closure_obj_usd": 967649.5980382493
   }
  ],
- "highs_time_total_s": 1.8371915817260742,
- "scip_time_total_s": 3.0908212661743164,
- "milp_obj_usd": 967649.5980382506,
- "milp_bound_usd": 967649.5980382506,
- "scip_obj_usd": 967649.5980382493,
- "closure_ub_usd": 967649.5980382494,
+ "highs_time_total_s": 4.077995777130127,
+ "scip_time_total_s": 17.021364450454712,
+ "milp_obj_usd": 967649.5980382492,
+ "milp_bound_usd": 967649.5980382492,
+ "scip_obj_usd": 967649.5980382492,
+ "closure_ub_usd": 967649.5980382493,
  "polish": {
   "status": "problem is solved [optimal]",
-  "time_s": 0.03063035011291504,
+  "time_s": 0.036647796630859375,
   "lp_objective": "48324904750829195702793822139/49940500000000000000000",
   "lp_objective_usd": 967649.5980382494,
   "exact_violations": [],
   "equals_lean": true
  },
- "milp_minus_lean_usd": 1.1641532182693481e-09,
+ "milp_minus_lean_usd": -2.3283064365386963e-10,
  "plan": [
   {
    "year": 2026,
@@ -265,7 +264,7 @@
    "python_legal": true,
    "python_terminal_wealth": "594001991955815853782143892169348679/695810425449218750000000000000",
    "python_terminal_wealth_usd": 853683.6618570714,
-   "wall_s": 1.205627202987671,
+   "wall_s": 2.3413443565368652,
    "path": [
     "FL",
     "FL",
@@ -280,8 +279,8 @@
  },
  "greedy_myopic": {
   "legal": true,
-  "terminal_wealth": "69829310230535463129161909550919736303699687147732390026270839951193/83233637766658253061616159887912039062500000000000000000000000",
-  "terminal_wealth_usd": "838955.40",
+  "terminal_wealth": "69829961682239797005710440159294088455440428897732390026270839951193/83233637766658253061616159887912039062500000000000000000000000",
+  "terminal_wealth_usd": "838963.23",
   "path": [
    "CA",
    "CA",
@@ -332,11 +331,11 @@
     "CA"
    ],
    "python_legal": true,
-   "python_terminal_wealth": "69829310230535463129161909550919736303699687147732390026270839951193/83233637766658253061616159887912039062500000000000000000000000",
-   "python_terminal_wealth_usd": 838955.4043798828,
-   "wall_s": 0.6928279399871826
+   "python_terminal_wealth": "69829961682239797005710440159294088455440428897732390026270839951193/83233637766658253061616159887912039062500000000000000000000000",
+   "python_terminal_wealth_usd": 838963.2311638829,
+   "wall_s": 1.6135103702545166
   },
-  "gap_usd": 128694.1936583666,
-  "gap_pct": 13.299669004076778
+  "gap_usd": 128686.36687436659,
+  "gap_pct": 13.298860159220554
  }
 }

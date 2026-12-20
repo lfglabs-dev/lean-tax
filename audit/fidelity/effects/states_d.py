@@ -9,8 +9,9 @@ import json
 from fractions import Fraction as F
 from math import ceil, floor
 
-from leantax.fidelity import ROOT, sched
-from leantax.fidelity_effects import effect
+from fidelity.harness import ROOT, sched
+from fidelity.effects import effect
+from fidelity.effects.premium import model_premium, pe_premiums
 
 PEOPLE = ("jack", "jill")
 
@@ -355,12 +356,6 @@ def _vt_ss(x):
 
 # ================================================================ Wisconsin
 
-_MED = json.load(open(ROOT / "inputs/law/2026/medicare.json"))
-_PARTB = [F(v) for v in _MED["part_b_monthly_by_tier"]]
-_IRMAA_THR = [F(v) for v in _MED["irmaa_thresholds_mfj"]]
-_IRMAA_INCL = _MED["threshold_inclusive"]
-
-
 def _wi_formula(x, inc):
     """Wis. Stat. 71.05(22): sliding-scale standard deduction on Wisconsin income (2026: $25,840 less 19.778% of
     Wisconsin income over $29,040)."""
@@ -368,20 +363,11 @@ def _wi_formula(x, inc):
     return max(F(0), st["stdAmt"] - st["stdPhaseRate"] * max(F(0), F(inc) - st["stdPhaseThr"]))
 
 
-def _wi_partb_tier(agi):
-    tier = 0
-    for i, (thr, incl) in enumerate(zip(_IRMAA_THR, _IRMAA_INCL)):
-        if agi > thr or (incl and agi >= thr):
-            tier = i + 1
-    return tier
-
-
-def _wi_medicare_dti(x, prem):
-    """Change of WI taxable income from subtracting `prem` of medical care insurance (Schedule SB line 6): lower
-    Wisconsin income and a larger sliding-scale standard deduction."""
-    inc = x.o["state_base_floored"]
-    sub = min(F(prem), inc)                         # worksheet line 9: not more than Wisconsin income
-    return -sub - (_wi_formula(x, inc - sub) - _wi_formula(x, inc))
+def _wi_ti_at(x, inc):
+    """Wisconsin taxable income at Wisconsin income `inc` (after the premium subtraction): the standard deduction
+    slides on `inc` (Wis. Stat. 71.05(22)), the other deductions are the model's."""
+    st = x.st
+    return max(F(0), F(inc) - (st["deduction"] - st["stdAmt"]) - _wi_formula(x, inc))
 
 
 def _wi_credits_allowed(x):
@@ -407,61 +393,35 @@ def _wi_mcc(x):
 WI_STD_TABLE_TOL = F("2.65")
 
 
-@effect("WI", "WI-STD-DEDUCTION-ON-WI-INCOME", "simplification", tol=WI_STD_TABLE_TOL, text="""
-    Wis. Stat. 71.05(22), 2026 Form 1-ES/Form 1 instructions: the sliding-scale standard deduction ($25,840 less
-    19.778% of Wisconsin income over $29,040) is computed on WISCONSIN income (federal AGI less Social Security,
-    the 30% capital-gain exclusion and retirement subtractions); the model tests federal AGI (WI.json unmodeled:
-    'Sliding-scale standard deduction ... the model tests federal AGI ... up to ~$400/yr overstated'). tol: the
-    official Standard Deduction Table (midpoints of $500 bins, whole dollars), which PolicyEngine uses, is up to
-    $49.95 of deduction ($2.65 of tax) away from the formula.""")
-def _wi_std(x):
-    d = _std_kept(x) - _wi_formula(x, x.o["state_base_floored"])
-    return _dti(x, d) if d else None
+@effect("WI", "WI-STD-DEDUCTION-TABLE", "oracle_quirk", tol=WI_STD_TABLE_TOL, text="""
+    Wis. Stat. 71.05(22): the sliding-scale standard deduction ($25,840 less 19.778% of Wisconsin income over
+    $29,040) is a formula, but the 2026 Form 1 instructions (p.35) publish the Standard Deduction Table: the
+    deduction at the middle of each $500 bin of Wisconsin income, in whole dollars. PolicyEngine reads the table,
+    the model uses the formula. The difference is at most 19.778% x $250 + $0.50 = $49.95 of deduction, $2.65 of
+    tax at 5.3%, whenever the deduction is on its sliding part. Applied as a rounding band (tol), without a delta.""")
+def _wi_std_table(x):
+    inc = x.o["state_base_floored"]
+    if x.st["stdPhaseThr"] is None or inc <= x.st["stdPhaseThr"] or _wi_formula(x, inc) <= 0:
+        return None
+    return {"tax": F(0)}
 
 
-@effect("WI", "WI-MEDICARE-PREMIUM-SUBTRACTION", "model_bug", text="""
+@effect("WI", "WI-PE-PART-B-ONLY", "oracle_quirk", tol=WI_STD_TABLE_TOL, text="""
     Wis. Stat. 71.05(6)(b)28, 2026 Schedule SB instructions line 6: medical care insurance premiums, expressly
     including Medicare Parts B and D premiums deducted from Social Security benefits, are subtracted from income
-    (not if paid with tax-free HSA distributions). Neither WI.json nor SCHEMA.md has it, and WI.json's unmodeled
-    list does not mention it. Delta: the standard Part B premium ($202.90/month, CMS 2026, medicare.json) for each
-    spouse 65+, subtracted from Wisconsin income (which also raises the sliding-scale standard deduction).""")
-def _wi_medicare(x):
-    n = x.n_age(65)
-    if n == 0:
+    (not if paid with tax-free HSA distributions); the subtraction also raises the sliding-scale standard deduction
+    (Wis. Stat. 71.05(22), tested on Wisconsin income). The model subtracts the household's Medicare Part B and Part D
+    premiums at the IRMAA tier of this year's AGI (the one-year case has no MAGI of two years earlier);
+    PolicyEngine subtracts only the Part B premium, at the tier of this year's AGI deflated by two years of
+    inflation (the case gives no premiums). Delta = taxable income with PolicyEngine's premiums - the model's.
+    tol: as WI-STD-DEDUCTION-TABLE, the Standard Deduction Table PolicyEngine reads moves the result by up to $2.65.""")
+def _wi_pe_premium(x):
+    model = model_premium(x)
+    pe = sum(pe_premiums(x).values())
+    if pe == model:
         return None
-    d = _wi_medicare_dti(x, 12 * _PARTB[0] * n)
-    return _dti(x, d) if d else None
-
-
-@effect("WI", "WI-MEDICARE-IRMAA-SUBTRACTION", "model_bug", text="""
-    Same subtraction (Wis. Stat. 71.05(6)(b)28, Schedule SB line 6) for the Part B income-related surcharge: the
-    Part B premium of each spouse 65+ by CMS 2026 IRMAA tier (MFJ: > $218,000 / > $274,000 / ...), with this year's
-    federal AGI standing in for the MAGI of two years earlier (unknown in a one-year case). Part D premiums would
-    also qualify but are not in the grid. PolicyEngine applies no surcharge at AGI $222,000-$226,600 (its own
-    lookback); there WI-MEDICARE-PREMIUM-SUBTRACTION alone explains the case.""")
-def _wi_irmaa(x):
-    n = x.n_age(65)
-    tier = _wi_partb_tier(x.o["agi"])
-    if n == 0 or tier == 0:
-        return None
-    base, full = 12 * _PARTB[0] * n, 12 * _PARTB[tier] * n
-    d = _wi_medicare_dti(x, full) - _wi_medicare_dti(x, base)
-    return _dti(x, d) if d else None
-
-
-@effect("WI", "WI-PE-IRMAA-LOOKBACK-TIER", "oracle_quirk", text="""
-    The Part B surcharge is set by the MAGI of two years earlier (42 CFR 418.1135; CMS 2026 tiers), which a
-    one-year case does not give (outside oracles/INTERFACE.md). PolicyEngine's own lookback puts the couple one tier
-    below the tier of this year's federal AGI just above the CMS thresholds (no surcharge at $222,000-$226,600,
-    tier 1 at $276,600). Delta: the WI subtraction with the Part B premium of the next lower tier instead of
-    the tier used by WI-MEDICARE-IRMAA-SUBTRACTION (only when that tier is 2 or more; one tier below tier 1 is
-    WI-MEDICARE-PREMIUM-SUBTRACTION alone).""")
-def _wi_pe_irmaa_tier(x):
-    n = x.n_age(65)
-    tier = _wi_partb_tier(x.o["agi"])
-    if n == 0 or tier < 2:
-        return None
-    d = _wi_medicare_dti(x, 12 * _PARTB[tier - 1] * n) - _wi_medicare_dti(x, 12 * _PARTB[tier] * n)
+    inc = x.o["state_base_floored"] + model              # Wisconsin income before the premium subtraction
+    d = _wi_ti_at(x, inc - min(pe, inc)) - _wi_ti_at(x, inc - min(model, inc))
     return _dti(x, d) if d else None
 
 

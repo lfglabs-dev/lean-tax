@@ -13,13 +13,14 @@ ordinary theorems, and the assembled statement is the same `checkTree inp tb (.t
 
 * `cert_data% N "cert.json"` defines the data: `N.a<j>`, `N.d<j>`, `N.pf<j>` (lemma `j`: its row and proof),
   `N.L<j>` (the lemmas in scope at lemma `j`), `N.fin<m>`, `N.LF<m>` (final subtree `m` and its lemmas in scope),
-  and `N.tree`, the whole certificate built from them.
-* `cert_check% N inp tb W "cert.json" i k` proves the pieces whose number is `i` modulo `k`
+  and `N.tree`, the whole certificate built from them. It also records the certificate's shape (`Index`) for the next
+  two commands, so that they need not read the JSON again (that takes gigabytes for a large certificate).
+* `cert_check% N inp tb W i k` proves the pieces whose number is `i` modulo `k`
   (`N.okl<j>`, `N.okf<m>`), each by kernel evaluation.
-* `cert_assemble% N inp tb W "cert.json" thm` proves `thm : checkTree inp tb (.tw W) [] [] N.tree = true`.
+* `cert_assemble% N inp tb W thm` proves `thm : checkTree inp tb (.tw W) [] [] N.tree = true`.
 
 Pieces: every lemma's proof; every subtree without lemmas and with at most `leafMax` leaves. Pieces are numbered
-in depth-first order, so the three commands agree.
+in depth-first order.
 -/
 namespace LeanTax.Cert
 
@@ -72,7 +73,7 @@ structure Cut where
   ls : Array PieceL := #[]
   fs : Array PieceF := #[]
 
-def leafMax : Nat := 64
+def leafMax : Nat := 8
 
 partial def cut (t : Tree) (facts : Facts) (prev : Option Nat) : StateM Cut Skel := do
   let fin : StateM Cut Skel := do
@@ -92,7 +93,24 @@ partial def cut (t : Tree) (facts : Facts) (prev : Option Nat) : StateM Cut Skel
     else fin
   | .leaf _ => fin
 
+/-- What the checks need to know of a certificate besides the definitions of `cert_data%`: the skeleton, and for each
+lemma and each final piece its number, the facts at that node and the previous lemma in scope. -/
+structure Index where
+  sk : Skel
+  ls : Array (Nat × Facts × Option Nat)
+  fs : Array (Nat × Facts × Option Nat)
+  deriving Inhabited
+
 open Lean Elab Command Term Meta
+
+initialize indexExt : SimplePersistentEnvExtension (Name × Index) (NameMap Index) ←
+  registerSimplePersistentEnvExtension {
+    addEntryFn := fun m (n, x) => m.insert n x
+    addImportedFn := fun es => mkStateFromImportedEntries (fun m (n, x) => m.insert n x) {} es }
+
+def getIndex (N : Name) : TermElabM Index := do
+  let some x := (indexExt.getState (← getEnv)).find? N | throwError "no cert_data% for {N}"
+  return x
 
 def nm (N : Name) (s : String) : Name := .str N s
 
@@ -150,31 +168,32 @@ syntax (name := certDataStx) "cert_data% " ident str : command
       addDef (nm N s!"fin{p.m}") (mkConst ``Tree) (toExpr p.t)
       addDef (nm N s!"LF{p.m}") lemsType (lemsAfter N p.prev)
     addDef (nm N "tree") (mkConst ``Tree) (skelExpr N sk)
+    let ix : Index := ⟨sk, c.ls.map fun p => (p.j, p.facts, p.prev), c.fs.map fun p => (p.m, p.facts, p.prev)⟩
+    modifyEnv (indexExt.addEntry · (N, ix))
     logInfo m!"{N}: {c.ls.size} lemmas, {c.fs.size} final pieces"
 
-syntax (name := certCheckStx) "cert_check% " ident ident ident ident str num num : command
+syntax (name := certCheckStx) "cert_check% " ident ident ident ident num num : command
 @[command_elab certCheckStx] def elabCertCheck : CommandElab := fun stx => do
   let N := stx[1].getId
-  let some file := stx[5].isStrLit? | throwUnsupportedSyntax
-  let some i := stx[6].isNatLit? | throwUnsupportedSyntax
-  let some k := stx[7].isNatLit? | throwUnsupportedSyntax
+  let some i := stx[5].isNatLit? | throwUnsupportedSyntax
+  let some k := stx[6].isNatLit? | throwUnsupportedSyntax
   liftTermElabM do
     let inp := Lean.mkConst (← realizeGlobalConstNoOverloadWithInfo stx[2])
     let tb := Lean.mkConst (← realizeGlobalConstNoOverloadWithInfo stx[3])
     let W := Lean.mkConst (← realizeGlobalConstNoOverloadWithInfo stx[4])
-    let (_, c) ← loadCut file
+    let x ← getIndex N
     let mut idx := 0
-    for p in c.ls do
+    for (j, facts, _) in x.ls do
       if idx % k == i then
-        let g := mkApp2 (mkConst ``Goal.row) (mkConst (nm N s!"a{p.j}")) (mkConst (nm N s!"d{p.j}"))
-        addCheck (nm N s!"okl{p.j}")
-          (checkTreeE inp tb g (toExpr p.facts) (mkConst (nm N s!"L{p.j}")) (mkConst (nm N s!"pf{p.j}")))
+        let g := mkApp2 (mkConst ``Goal.row) (mkConst (nm N s!"a{j}")) (mkConst (nm N s!"d{j}"))
+        addCheck (nm N s!"okl{j}")
+          (checkTreeE inp tb g (toExpr facts) (mkConst (nm N s!"L{j}")) (mkConst (nm N s!"pf{j}")))
       idx := idx + 1
-    for p in c.fs do
+    for (m, facts, _) in x.fs do
       if idx % k == i then
-        addCheck (nm N s!"okf{p.m}")
-          (checkTreeE inp tb (mkApp (mkConst ``Goal.tw) W) (toExpr p.facts) (mkConst (nm N s!"LF{p.m}"))
-            (mkConst (nm N s!"fin{p.m}")))
+        addCheck (nm N s!"okf{m}")
+          (checkTreeE inp tb (mkApp (mkConst ``Goal.tw) W) (toExpr facts) (mkConst (nm N s!"LF{m}"))
+            (mkConst (nm N s!"fin{m}")))
       idx := idx + 1
 
 partial def assemble (N : Name) (inp tb g : Expr) : Skel → Facts → Option Nat → Expr
@@ -188,16 +207,15 @@ partial def assemble (N : Name) (inp tb g : Expr) : Skel → Facts → Option Na
         mkConst (nm N s!"pf{j}"), skelExpr N c, mkConst (nm N s!"okl{j}"), assemble N inp tb g c facts (some j)]
   | .fin m, _, _ => mkConst (nm N s!"okf{m}")
 
-syntax (name := certAssembleStx) "cert_assemble% " ident ident ident ident str ident : command
+syntax (name := certAssembleStx) "cert_assemble% " ident ident ident ident ident : command
 @[command_elab certAssembleStx] def elabCertAssemble : CommandElab := fun stx => do
   let N := stx[1].getId
-  let some file := stx[5].isStrLit? | throwUnsupportedSyntax
-  let thm := stx[6].getId
+  let thm := stx[5].getId
   liftTermElabM do
     let inp := Lean.mkConst (← realizeGlobalConstNoOverloadWithInfo stx[2])
     let tb := Lean.mkConst (← realizeGlobalConstNoOverloadWithInfo stx[3])
     let W := Lean.mkConst (← realizeGlobalConstNoOverloadWithInfo stx[4])
-    let (sk, _) ← loadCut file
+    let sk := (← getIndex N).sk
     let g := mkApp (mkConst ``Goal.tw) W
     let nilF := toExpr ([] : Facts)
     let type := mkApp3 (mkConst ``Eq [1]) (mkConst ``Bool)

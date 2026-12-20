@@ -3,7 +3,7 @@
 """Owl (owlplanner) driver for the "non-triviality vs Owl" audit item.
 
 Owl is GPL-3.0 (https://github.com/mdlacasse/Owl, pinned at 3220bc1587c6bbb38e29f2e5f3710326230debaf).
-This script is only ever run as a separate process, in Owl's own venv on a Boat VM:
+This script is only ever run as a separate process, in Owl's own venv:
 
     ~/venvs/owl/bin/python -I oracles/owl/owl_run.py --inputs inputs --out <dir> [--variants ca6,fl6,...]
 

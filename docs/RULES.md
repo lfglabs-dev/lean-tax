@@ -62,14 +62,19 @@ senior     = Σ_{p 65+} max(0, 6,000 − 0.06·max(0, MAGI − 150,000))      (T
 TI         = max(0, AGI − deductions)
 pref       = min(TI, div + ltcg)                (qualified dividends + net capital gain)
 ord        = TI − pref
-income tax = Brackets(ord) + [F(ord + pref) − F(ord)]   (F = the 0/15/20% capital-gains schedule, stacked)
+with prefs = Brackets(ord) + [F(TI) − F(ord)]   (F = the 0/15/20% capital-gains schedule, stacked)
+regular    = Brackets(TI)
+income tax = min(with prefs, regular) = with prefs − max(0, with prefs − regular)    (IRC §1(h)(1); Form 1040 QDCG worksheet)
 NIIT       = 0.038 · min(div + ltcg, max(0, MAGI − 250,000))
 payroll    = Σ_p [0.062·min(wage_p, wage_base) + 0.0145·wage_p] + 0.009·max(0, wages − 250,000)
 ```
 
-Not modeled (see `docs/DELTAS.md`): itemized deductions (the standard deduction is always taken, federal and
-state), credits, AMT, the Tax Table rounding below $100k (the rate-schedule formula is used,
-as in Tax-Calculator and PolicyEngine).
+The "smaller of" matters when gains sit above the 0% capital-gains breakpoint but inside the 12% ordinary bracket:
+there the 15% rate exceeds 12%, and the tax may not exceed the regular tax on all taxable income.
+
+Not modeled (see `docs/DELTAS.md`): federal itemized deductions (the standard deduction is always taken), credits,
+AMT, the Tax Table rounding below $100k (the rate-schedule formula is used, as in Tax-Calculator and PolicyEngine).
+State itemized deductions are modeled only for Alabama (section 7).
 
 **Social Security earnings test.** Before full retirement age (67 here), subtract $1 per $2 of the
 claimant's gross wages above $24,480 in 2026, capped at that claimant's benefits. In the year the claimant
@@ -105,15 +110,65 @@ spending_floor_t = spending_floor_2026 × (1+inflation)^t × COL(s_t)/COL(home) 
 
 ## 7. State tax (year t, parameters from `inputs/law/<year>/states/<XX>.json`, see `inputs/law/SCHEMA.md`)
 
+The state program for one state and year reads 13 values of the household program, in this order: `agi`, `taxable_ss`,
+`conv`, `wira_jack`, `wira_jill`, `ltcg`, `federal_income_tax`, `k401`, `div`, `wages_jack`, `wages_jill`, `prem`
+(the year's Medicare premiums, §5) and `prem_oop = prem − whsa_jack − whsa_jill` (the part not paid from HSAs; §2
+keeps it ≥ 0). Everything else is a constant of the year.
+
 ```
-base  = AGI + [addback 401k]·k401 + [addback HSA]·hsaC
-        − SS subtraction − retirement exclusions − ltcg_exclusion_rate·ltcg − federal tax deduction
-TIs   = max(0, base − std − personal exemptions − senior exemptions)
-tax   = max(0, Brackets_s(TIs) − credits)  +  separate capital-gains tax (WA)
+SSsub = taxable SS (exempt) | 0 (taxable) | taxable SS if AGI ≤ L (else 0) | taxable SS − min(taxable SS, r·max(0, AGI − L))
+excl  = Σ per person, per entry in file order: the person's retirement income not yet excluded (pension, IRA
+        withdrawals, conversion [Jack], half of div + ltcg, as the entry lists), capped, minus AGI tiers
+base  = AGI + [addback 401k]·k401 + [addback HSA]·hsaC − SSsub − excl − ltcg_exclusion_rate·ltcg
+        − federal tax deduction − premDed·prem_oop
+        (NJ: base := base − max(0, prem − 1/50·base), after the exclusions)
+ded   = std_kept + personal exemptions + senior exemptions + [AL: max(0, FICA + mortgage interest − std)]
+std_kept = max(0, std − rate·max(0, X − thr))   X = federal AGI, or base for Wisconsin
+TIs   = max(0, base − ded)
+tax   = max(0, Brackets_s(TIs) + recapture − credits)  +  separate capital-gains tax (WA)  +  capital-gains surtax (MD)
+        + state payroll tax on wages
 ```
 
 Residence-based only: after a move, the old state taxes nothing (4 U.S.C. §114 protects retirement income; wages
 are earned where the person lives). No local income taxes. State tax is never negative.
+
+**Exclusions.** An entry applies to a person who is old enough, to the part of the person's income that earlier
+entries did not exclude. Its cap is per person, or one cap for the couple (`joint_cap`), optionally reduced by
+`reduction_per_dollar` of AGI above a threshold. Each AGI tier removes a share of the exclusion once AGI is above
+its threshold (a cliff).
+- Colorado (`cap_less_social_security`): a person's cap is reduced by that person's taxable Social Security (the
+  household's `taxable_ss` times that person's share of the year's benefits), floored at 0. The entries of one
+  person share one cumulative cap: the second entry adds `max(0, 24,000 − t) − max(0, 20,000 − t)`.
+- New Jersey (`agi_tiers_on_total_income`): up to the first tier the exclusion is `min(income of spouses 62+,
+  100,000)`. In a tier that keeps the share q it is `min(income of spouses 62+, q × pension, IRA and conversion
+  income of both spouses)`, not capped at $100,000 (NJ-1040 line 28a). The tiers are nested gates on AGI.
+
+**Premiums and itemizing.**
+- `premDed`: the share of `prem_oop` subtracted from income. Wisconsin and Idaho 1 (premiums paid with after-tax money
+  are deductible). Missouri 17/20: premiums withheld from benefits count only for the taxable share of the
+  benefits, 85% at the top. This is a simplification, small in either direction.
+- New Jersey `medical_expense_floor_rate` 2%: the premiums (including those paid from HSAs, because NJ taxes the HSA
+  contributions) above 2% of the income after the exclusions are deducted.
+- Alabama `itemize_fica`: the deduction is the larger of the standard deduction and employee FICA (computed from the
+  wages like the payroll tax of §4, including the Additional Medicare Tax) plus the mortgage interest the file
+  allows. The mortgage interest is 0 for this household (§10).
+
+**Brackets.**
+- Washington has no income tax but taxes capital gains separately. Other states use one schedule.
+- Spouses taxed separately on the same return (DC, MS; `spouses_taxed_separately`), deductions divided freely.
+  Let `inc_p` be spouse p's state income, floored at 0: wages − 401(k) − HSA contribution (add-backs honoured) +
+  pension, IRA and conversion income not excluded + half of div and ltcg (the model's 50/50 convention) + the taxable
+  Social Security the state keeps. The tax is `Brackets(a) + Brackets(TIs − a)`, where `a` is the split of TIs
+  closest to TIs/2 with `a ≤ inc_jack`, `TIs − a ≤ inc_jill` and `0 ≤ a ≤ TIs`, that is
+  `a = min(max(TIs/2, max(0, TIs − inc_jill)), min(inc_jack, TIs))`. The schedule is convex with value 0 at 0, so
+  this never exceeds the joint tax.
+- Missouri (RSMo 143.031: each spouse is taxed on his or her share of Missouri AGI): a share is a ratio of two
+  plan-dependent values, so the model uses `2 × Brackets(TIs/2)`, every bracket bound doubled. It is exact when each
+  spouse's share of TIs is above the top bracket start ($9,436 in 2026) and otherwise at most $181 a year too low.
+
+**Recapture (New York).** Entry k adds `min(cap, rate × max(0, A − threshold))`, where `A` is New York AGI =
+`max(0, base)` (income before the standard deduction, after the Social Security subtraction and the pension
+exclusion), not federal AGI. Entries after the first apply only when `TIs > threshold` (strict).
 
 ## 8. Terminal wealth (end of 2031)
 
@@ -149,11 +204,13 @@ derived from `inputs/` by the rules below; when in doubt, `case.json` is authori
 |---|---|---|
 | `fed` | federal parameters of §4 | 2026 values; for t > 0, brackets, capital-gains thresholds, `std` and `add65` are ×(1+i)^t rounded **down** to $50, the Social Security wage base ×(1+i)^t rounded down to $300; NIIT, Additional Medicare, Social Security taxability thresholds and the senior deduction are not indexed (senior deduction 0 after 2028) |
 | `med` | IRMAA `thresholds` ([amount, inclusive]); per tier (0 = no surcharge), the monthly Part B premium (base included) `partB` and the monthly Part D surcharge `partD` | individual thresholds indexed and rounded before joint scaling (§5); premiums ×(1+medicare_growth)^t rounded to cents |
-| `states` | one entry per jurisdiction, each with its `code` (order: AL, AK, AZ, AR, CA, …, WY) | `inputs/law/2026/states/<XX>.json` (fields as in `SCHEMA.md`), `by_year` changes applied; amounts indexed when the file says so: ×(1+i)^n rounded to whole dollars, n = years since the value was set; `deduction` = standard deduction + all personal and senior exemptions, `stdAmt` = the part a standard-deduction phase-out may reduce, `credits` = all credits; `col` = cost-of-living factor RPP(state)/RPP(home) (1 when cost of living is off) |
+| `states` | one entry per jurisdiction, each with its `code` (order: AL, AK, AZ, AR, CA, …, WY) | `inputs/law/2026/states/<XX>.json` (fields as in `SCHEMA.md`), `by_year` changes applied; amounts indexed when the file says so: ×(1+i)^n rounded to whole dollars, n = years since the value was set; `deduction` = standard deduction + all personal and senior exemptions, `stdAmt` = the part a standard-deduction phase-out may reduce, `credits` = all credits; the flags of §7 (`itemizeFica`, `splitBrackets`, `premDed`, `premFloorRate`, `recapOnStateAgi`, `recapTiTest`, `stdPhaseOnStateIncome`, and per exclusion `capLessSS`, `tiersOnTotal`); Missouri's bracket bounds are already doubled; `col` = cost-of-living factor RPP(state)/RPP(home) (1 when cost of living is off) |
 | `wagesJack`, `wagesJill`, `k401*`, `hsaC*` | wages, 401(k) deferrals, HSA contributions | `household.json` `by_year` |
 | `pensionJack`, `pensionJill` | pension income | 12 × monthly from the year the owner reaches `start_age` (birth year + start age), else 0; not indexed |
 | `ss`, `ssNoWages` | Social Security after the earnings test with and without wages | per person: PIA × claiming factor × (1+i)^t, rounded to cents, × the number of benefit months in the year. Full retirement age 67; factor = 1 − 5/900 per month early (first 36) − 5/1200 per further month + 2/300 per month late (max 36); first benefit month = birth month + claim age (Jill: Feb 2028) |
 | `mortgage` | mortgage payments in the year | 12 × the monthly level payment (`principal × r / (1 − (1+r)^−n)`, r = rate/12, n = 12 × term, rounded to cents) while `start_year ≤ year < start_year + term` |
+| `mortgageInterest` | interest in those payments that a state may itemize (Alabama) | 0. The interest is computed by monthly amortization (interest rounded to cents each month) but left out: the $180,000 loan has the same principal as the vacation condo, its use is not stated, and nothing shows it is acquisition debt on a qualified residence (IRC §163(h)(3)). `MORTGAGE_INTEREST_ITEMIZABLE` in `compile_case.py` switches it on |
+| `ssShareJack` | Jack's share of the year's household benefits | his benefits ÷ (his + Jill's) after the earnings test, 0 when there are none. One constant per year: compilation fails when wages are tied to the home state and the share with wages differs from the share without |
 | `spending`, `moveCost` | the spending floor at home and the move cost of §6 | 2026 amount × (1+i)^t, rounded to cents (the floor in state s is `spending × col(s)`) |
 | `wagesTied` | wages require living in `home` this year | scenario `wages_tied_to_home` |
 | `shockProceeds`, `shockGain` | a forced sale (scenario `shock`): cash in, long-term gain | scenario |

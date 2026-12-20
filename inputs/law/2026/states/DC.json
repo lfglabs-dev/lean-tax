@@ -3,6 +3,7 @@
   "name": "District of Columbia",
   "year": 2026,
   "has_income_tax": true,
+  "spouses_taxed_separately": true,
   "income_base": {
     "start": "federal_agi",
     "addback_401k_deferrals": false,
@@ -74,6 +75,7 @@
     "DC enhanced senior deduction (TY2026-2028): taxpayers qualifying for the federal $6,000-per-person 65+ deduction (phased out 6% of MAGI over $150k) also deduct it in DC — up to $510 per person-year (Jack in 2028 only within its window)",
     "Pension exclusion up to $3,000 for DC-government or federal pensions/annuities at 62+ only (no private pensions, IRAs or conversions) — up to $255/yr if Jill's pension is a federal/DC government pension",
     "Schedule H property tax credit (refundable, max $1,475 in 2026; household income limit $92,100 for seniors) — only in low-income years; not modeled",
+    "Married filing separately on the same return (2025 D-40 booklet, Schedule S Calculation J; D.C. Code 47-1806.03): each spouse uses the full rate schedule on his or her own income, the deductions divided as the couple chooses (spouses_taxed_separately). The model splits taxable income as evenly as the spouses' own DC income allows. A spouse's income is his or her wages less 401(k) and HSA contributions, pension, IRA and conversion income, and half of the qualified dividends and long-term gains (the model's 50/50 convention; the household owns them about 60/40 for Jack, so the model's tax is too low, by about $45 a year in 2029-2031 when Jill has little other income); taxable Social Security is exempt.",
     "Standard deduction: DC basic amount $30,000 MFJ for 2026, CPI-indexed 2027-2029 (modeled with the 'deductions' flag), re-coupled to the federal standard deduction (incl. the 65+ additional amount) from TY2030 (by_year 2030 'federal')."
   ]
 }

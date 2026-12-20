@@ -109,7 +109,7 @@ def yearBlock (y : YearInput) (working : Bool) (bal : Balances) (magiLag : Aff) 
   require dep
   -- what the state-tax program reads (RULES §7)
   let inputs ← [agi, tss, conv, wiraJ, wiraL, ltcg, incomeTax, Aff.const k401, div, Aff.const wJ,
-    Aff.const wL].mapM mat
+    Aff.const wL, prem, prem - whsaJ - whsaL].mapM mat
   let h : YearHandles := { spend := ← mat spend, taxPaid := ← mat taxPaid, inputs }
   -- growth to next year (RULES §3)
   let lotG := bal.owner.map fun o => y.ownerReturn o - y.divYield
@@ -125,9 +125,10 @@ def yearBlock (y : YearInput) (working : Bool) (bal : Balances) (magiLag : Aff) 
       owner := bal.owner ++ [2] }
   return (next, agi, h)
 
-/-- RULES §7: the state income tax owed in state `s` for one year, as a program whose 11 inputs are
-`agi, taxable_ss, conv, wira_jack, wira_jill, ltcg, federal_income_tax, k401, dividends, wages_jack, wages_jill`
-(see `YearHandles.inputs`). -/
+/-- RULES §7: the state income tax owed in state `s` for one year, as a program whose 13 inputs are
+`agi, taxable_ss, conv, wira_jack, wira_jill, ltcg, federal_income_tax, k401, dividends, wages_jack, wages_jill,
+prem, prem_oop` (see `YearHandles.inputs`); `prem` is the year's Medicare premiums and `prem_oop` the part not paid
+from HSAs (`prem − whsa_jack − whsa_jill`, which `legal` keeps `≥ 0`). -/
 def stateProgram (y : YearInput) (s : Juris) : Program := B.build do
   let agi ← var
   let tss ← var
@@ -140,9 +141,14 @@ def stateProgram (y : YearInput) (s : Juris) : Program := B.build do
   let div ← var
   let wagesJ ← var
   let wagesL ← var
+  let prem ← var
+  let premOop ← var
+  let k401Tot := y.k401Jack + y.k401Jill
   stateTax (y.stateOf s)
-    { agi, tss, conv, wiraJ, wiraL, ltcg, fedIncomeTax, k401, div, wagesJ, wagesL,
-      pensionJ := y.pensionJack, pensionL := y.pensionJill, hsaC := y.hsaCJack + y.hsaCJill }
+    { agi, tss, conv, wiraJ, wiraL, ltcg, fedIncomeTax, k401, div, wagesJ, wagesL, prem, premOop,
+      pensionJ := y.pensionJack, pensionL := y.pensionJill, hsaCJ := y.hsaCJack, hsaCL := y.hsaCJill,
+      k401ShareJ := if k401Tot == 0 then 0 else y.k401Jack / k401Tot, ssShareJ := y.ssShareJack,
+      fed := y.fed, mortgageInterest := y.mortgageInterest }
 
 def initialBalances (inp : CaseInput) : Balances :=
   { iraJ := .const inp.iraJack, iraL := .const inp.iraJill

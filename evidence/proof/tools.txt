@@ -1,6 +1,4 @@
-Fri Dec 18 04:20:24 PM UTC 2026
+Sun Dec 20 03:26:41 AM UTC 2026
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /home/user/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean
-2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798  /home/user/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker
-8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5  /home/user/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanexport
-8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8  /home/user/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  lean
+2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798  leanchecker

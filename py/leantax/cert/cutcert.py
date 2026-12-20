@@ -53,6 +53,7 @@ class LP:
         self.ids = list(rows)
         h = highspy.Highs()
         h.setOptionValue("output_flag", False)
+        h.setOptionValue("threads", 1)      # HiGHS threads do not survive the fork of a subtree process
         h.setOptionValue("time_limit", float(os.environ.get("LP_TIME_LIMIT", "60")))
         h.setOptionValue("primal_feasibility_tolerance", 1e-9)
         h.setOptionValue("dual_feasibility_tolerance", 1e-9)
@@ -214,13 +215,44 @@ def _lcm_den(vals):
     return L
 
 
-def soplex_solve(rows, target, primal=False):
+# Exact solves of degenerate LPs take from a second to minutes depending on these settings, unpredictably: the first runs
+# alone for a moment, then the others join, and the first answer wins.
+SOPLEX_SETTINGS = [[], ["-g1", "-p4"], ["-g1"], ["-g1", "-p4", "-r1"], ["-p3", "-s0"]]
+
+
+def _soplex_race(lp, tmp, primal, timeout):
+    """Run SoPlex on the file lp with each setting; (status, dual file, primal file) of the first that answers."""
+    import subprocess
+    t0, running, todo = time.time(), [], list(enumerate(SOPLEX_SETTINGS))
+    try:
+        while (todo or running) and time.time() - t0 < timeout:
+            if todo and (not running or time.time() - t0 > 2):
+                n, opts = todo.pop(0)
+                d, p, o = (os.path.join(tmp, f"{n}.{x}") for x in ("dual", "primal", "out"))
+                cmd = [SOPLEX, "--readmode=1", "--solvemode=2", "-f0", "-o0", *opts, f"-Y={d}"]
+                running.append((subprocess.Popen(cmd + ([f"-X={p}"] if primal else []) + [lp], stdout=open(o, "w"),
+                                                 stderr=subprocess.STDOUT), o, d, p))
+                continue
+            for r in [r for r in running if r[0].poll() is not None]:
+                running.remove(r)
+                out = open(r[1]).read()
+                st = next((w for w in ("optimal", "infeasible", "unbounded") if f"[{w}]" in out), None)
+                if st:
+                    return st, r[2], r[3]
+            time.sleep(0.01 if time.time() - t0 < 2 else 0.1)
+    finally:
+        for r in running:
+            r[0].kill()
+            r[0].wait()
+    return None, None, None
+
+
+def soplex_solve(rows, target, primal=False, timeout=None):
     """Exact rational solve of max target·x over rows with SoPlex (rows scaled to integer coefficients).
     Returns (status, μ, x): status "optimal" / "infeasible" / "unbounded" / None (no SoPlex, timeout, other);
     μ = optimal dual scaled back to the original rows (verified by the caller); x = exact primal if asked."""
     if not os.path.exists(SOPLEX):
         return None, None, None
-    import subprocess
     import tempfile
     ids = list(rows)
     L0 = _lcm_den(target.values())
@@ -245,15 +277,9 @@ def soplex_solve(rows, target, primal=False):
     out += [f" -inf <= x{k} <= +inf" for k in sorted(cols)]
     out.append("End")
     with tempfile.TemporaryDirectory() as tmp:
-        lp, dual, prim = os.path.join(tmp, "m.lp"), os.path.join(tmp, "d.txt"), os.path.join(tmp, "p.txt")
+        lp = os.path.join(tmp, "m.lp")
         open(lp, "w").write("\n".join(out) + "\n")
-        cmd = [SOPLEX, "--readmode=1", "--solvemode=2", "-f0", "-o0", f"-Y={dual}"] + ([f"-X={prim}"] if primal else [])
-        try:
-            p = subprocess.run(cmd + [lp], capture_output=True, text=True,
-                               timeout=float(os.environ.get("SOPLEX_TIMEOUT", "60")))
-        except subprocess.TimeoutExpired:
-            return None, None, None
-        st = next((w for w in ("optimal", "infeasible", "unbounded") if f"[{w}]" in p.stdout), None)
+        st, dual, prim = _soplex_race(lp, tmp, primal, timeout or float(os.environ.get("SOPLEX_TIMEOUT", "120")))
         if st != "optimal":
             return st, None, None
         y, x = {}, None
@@ -272,35 +298,87 @@ def soplex_solve(rows, target, primal=False):
     return st, mu, x
 
 
-def soplex_farkas(rows):
-    """Exact Farkas certificate for an infeasible system, from the exact dual of the phase-1 LP
-    max −s  s.t.  a_r·x − s ≤ b_r (equalities as two inequalities), s ≥ 0. Returns μ over the original rows with
-    Σ μ_r a_r = 0 and Σ μ_r b_r < 0 (verified), or None."""
-    S = 10 ** 9                       # auxiliary column; node indices are far below this
+SLACK = 10 ** 9                       # auxiliary column of the phase-1 LP; node indices are far below this
+
+
+def phase1_rows(rows):
+    """Phase-1 system: a_r·x − s ≤ b_r (equalities as two inequalities), s ≥ 0. Always feasible; the smallest s is
+    0 exactly when `rows` is feasible."""
     rows2 = {}
     for rid, (terms, rhs, eq) in rows.items():
-        rows2[("p", rid)] = (list(terms) + [(S, Q(-1))], rhs, False)
+        rows2[("p", rid)] = (list(terms) + [(SLACK, Q(-1))], rhs, False)
         if eq:
-            rows2[("m", rid)] = ([(k, -a) for k, a in terms] + [(S, Q(-1))], -rhs, False)
-    rows2[("s",)] = ([(S, Q(-1))], Q(0), False)
-    st, mu2, _ = soplex_solve(rows2, {S: Q(-1)})
-    if st != "optimal" or not mu2:
+            rows2[("m", rid)] = ([(k, -a) for k, a in terms] + [(SLACK, Q(-1))], -rhs, False)
+    rows2[("s",)] = ([(SLACK, Q(-1))], Q(0), False)
+    return rows2
+
+
+def rounded_farkas(rows):
+    """Farkas certificate from the float dual of the phase-1 LP: rounded, then repaired exactly (`absorb`). The repair
+    weakens it a little, so this works when the system is infeasible by a margin. Verified; None if it fails."""
+    lp = LP(phase1_rows(rows), {SLACK: Q(-1)})
+    if lp.status != OPT or lp.soplex:
         return None
-    for sign in (1, -1):
-        mu = {}
-        for key, m in mu2.items():
-            if key[0] == "p":
-                mu[key[1]] = mu.get(key[1], Q(0)) + sign * m
-            elif key[0] == "m":
-                mu[key[1]] = mu.get(key[1], Q(0)) - sign * m
-        mu = {k: v for k, v in mu.items() if v != 0}
-        try:
-            b = verify_target(rows, {}, mu)
-        except ValueError:
+    y = np.array(lp.h.getSolution().row_dual)
+    mu = {}
+    for i, key in enumerate(lp.ids):
+        if key[0] != "s" and y[i] < 0:
+            m = Q(round(-y[i] * 2 ** 64), 2 ** 64)
+            mu[key[1]] = mu.get(key[1], Q(0)) + (m if key[0] == "p" else -m)
+    mu = absorb(rows, {k: v for k, v in mu.items() if v != 0}, {})
+    if mu is None:
+        return None
+    try:
+        return mu if verify_target(rows, {}, mu) < 0 else None
+    except ValueError:
+        return None
+
+
+def soplex_farkas(rows):
+    """Exact Farkas certificate for an infeasible system, from an exact dual of the phase-1 LP max −s. Returns μ
+    over the original rows with Σ μ_r a_r = 0 and Σ μ_r b_r < 0 (verified), or None. The dual comes from SoPlex, else
+    from HiGHS's basis solved exactly, else from SoPlex with a long time limit."""
+    rows2, target = phase1_rows(rows), {SLACK: Q(-1)}
+
+    def duals():
+        st, mu2, _ = soplex_solve(rows2, target)
+        if st == "optimal":
+            yield mu2
+        lp = LP(rows2, target)
+        if lp.status == OPT:
+            for sup in lp.supports():
+                yield exact_dual_target(rows2, target, sup)
+        if st != "optimal":
+            yield soplex_solve(rows2, target, timeout=900)[1]
+
+    for mu2 in duals():
+        if not mu2:
             continue
-        if b < 0:
-            return mu
+        for sign in (1, -1):
+            mu = {}
+            for key, m in mu2.items():
+                if key[0] == "p":
+                    mu[key[1]] = mu.get(key[1], Q(0)) + sign * m
+                elif key[0] == "m":
+                    mu[key[1]] = mu.get(key[1], Q(0)) - sign * m
+            mu = {k: v for k, v in mu.items() if v != 0}
+            try:
+                b = verify_target(rows, {}, mu)
+            except ValueError:
+                continue
+            if b < 0:
+                return mu
     return None
+
+
+def least_violation(rows):
+    """The LP point with the smallest worst violation of `rows` (an LP object with value inf). For an infeasible
+    system whose Farkas certificate could not be found: the caller branches from this point instead."""
+    lp = LP(phase1_rows(rows), {SLACK: Q(-1)})
+    if lp.status != OPT:
+        raise RuntimeError(f"phase-1 LP status {lp.status}")
+    lp.value = float("inf")
+    return lp
 
 
 def soplex_max(rows, target):
@@ -308,9 +386,10 @@ def soplex_max(rows, target):
     return soplex_solve(rows, target)[1]
 
 
-def exact_max(rows, target, approx_ok=False):
+def exact_max(rows, target, approx_ok=False, limit=None):
     """Exact certificate for max target·x over rows. Returns ("bound", μ, b) or ("farkas", μ) or None.
-    approx_ok: if the exact dual of the optimal basis fails, accept a repaired float dual (slightly weaker)."""
+    approx_ok: if the exact dual of the optimal basis fails, accept a repaired float dual (slightly weaker).
+    limit: a bound ≤ limit is all the caller needs, so a repaired float dual that gives one is taken before SoPlex."""
     lp = LP(rows, target)
     if lp.status == OPT:
         for attempt in range(3):
@@ -336,6 +415,15 @@ def exact_max(rows, target, approx_ok=False):
             if lp.h.getModelStatus() != OPT:
                 break
             lp.value = -lp.h.getInfo().objective_function_value
+        if limit is not None and not lp.soplex and lp.value < float(limit) + 1e-6 * max(1.0, abs(float(limit))):
+            mu = approx_dual(lp, rows, target)
+            if mu is not None:
+                try:
+                    b = verify_target(rows, target, mu)
+                    if b <= limit:
+                        return ("bound", mu, b, lp)
+                except ValueError:
+                    pass
         mu0 = soplex_max(rows, target)     # exact rational LP solve (SoPlex)
         for sign in ((1, -1) if mu0 is not None else ()):    # whichever dual sign convention it uses
             mu = {k: sign * v for k, v in mu0.items()}
@@ -366,7 +454,7 @@ def exact_max(rows, target, approx_ok=False):
                         return ("farkas", mu, b, lp)
                 except ValueError:
                     pass
-        mu = soplex_farkas(rows)          # exact phase-1 dual
+        mu = rounded_farkas(rows) or soplex_farkas(rows)
         if mu is not None:
             return ("farkas", mu, verify_target(rows, {}, mu), lp)
         st2, mu0, _ = soplex_solve(rows, target)      # HiGHS was wrong: the system is feasible, bound it exactly
@@ -378,6 +466,24 @@ def exact_max(rows, target, approx_ok=False):
                 continue
         return None
     return None
+
+
+def exact_tie(rows, target, W, approx_ok=False):
+    """`exact_max`, but when its bound is above W by a hair, ask SoPlex for the exactly optimal dual: the dual of a
+    float basis can be valid and still off by 1e-9, which matters in a region whose optimum is W itself."""
+    res = exact_max(rows, target, approx_ok=approx_ok, limit=W)
+    if res is None or res[0] != "bound" or res[2] <= W:
+        return res
+    st, mu0, _ = soplex_solve(rows, target, timeout=900)
+    for sign in ((1, -1) if st == "optimal" and mu0 else ()):
+        mu = {k: sign * v for k, v in mu0.items()}
+        try:
+            b = verify_target(rows, target, mu)
+        except ValueError:
+            continue
+        if b < res[2]:
+            return ("bound", mu, b, res[3])
+    return res
 
 
 def ceil_q(x: Q) -> Q:
@@ -642,6 +748,8 @@ class Context:
                     lo[o + r] = 0
         h = highspy.Highs()
         h.setOptionValue("output_flag", False)
+        h.setOptionValue("threads", 1)      # HiGHS threads do not survive the fork of a subtree process
+        h.setOptionValue("time_limit", float(os.environ.get("CUT_LP_TIME_LIMIT", "100")))    # some never finish
         h.addVars(nv, lo, hi)
         cost = np.zeros(nv)
         for k, j in acol.items():
@@ -791,10 +899,6 @@ class Context:
                 self.add_state_cut(out)
                 added += 1
         return added
-
-    def state_cut(self, t, x, singles, upto=None):
-        """One state-choice lemma for year t at x (sequential). Returns 1 if added, else None."""
-        return self.state_cut_round(x, [(t, singles)]) or None
 
     # ------------------------------------------------------------------ main
     def prove(self, W: Q, rounds=40, per_round=40, cache=None):
@@ -1019,6 +1123,7 @@ def main():
     ap.add_argument("--per-round", type=int, default=40)
     ap.add_argument("--cache", default=None, help="pickle of the bounds/triangles stage (debugging)")
     a = ap.parse_args()
+    sys.setrecursionlimit(100_000)         # a certificate nests one level per lemma and per split
     case = Case.load(a.export)
     plan = case.complete(json.loads(Path(a.plan).read_text()))
     res = case.evaluate(plan)

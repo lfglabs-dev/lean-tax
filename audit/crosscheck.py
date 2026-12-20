@@ -7,10 +7,10 @@ import tempfile
 from fractions import Fraction as Q
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "py"))
 from leantax.dsl import Case, plan_to_json, rat  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 BIN = ROOT / "lean/.lake/build/bin/lean-tax"
 
 

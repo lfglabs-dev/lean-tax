@@ -19,7 +19,7 @@ set_option maxHeartbeats 0
 
 namespace Proofs.StayCa
 
-cert_assemble% Proofs.StayCa.C Proofs.StayCa.inp Proofs.StayCa.tb Proofs.StayCa.W "../../../scenarios/stay_ca/certificate.json" Proofs.StayCa.tree_ok
+cert_assemble% Proofs.StayCa.C Proofs.StayCa.inp Proofs.StayCa.tb Proofs.StayCa.W Proofs.StayCa.tree_ok
 
 /-- `P` is legal and reaches `W`, and no legal plan does better. -/
 theorem optimal : (legal inp P = true ∧ terminalWealth inp P = W) ∧

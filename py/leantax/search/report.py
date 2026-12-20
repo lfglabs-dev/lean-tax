@@ -59,7 +59,6 @@ def summarize(runs: Path, sc: str):
     s = {"scenario": sc,
          "states_sha256": (d / "states.sha256").read_text().strip() if (d / "states.sha256").exists() else None,
          "lean_tax_sha256": (d / "lean-tax.sha256").read_text().strip() if (d / "lean-tax.sha256").exists() else None,
-         "compile_mode": (d / "compile.mode").read_text().strip() if (d / "compile.mode").exists() else None,
          "placeholder_states": caseinp.get("_missing_states"),
          "max_moves": caseinp.get("maxMoves")}
     if ev:
@@ -139,8 +138,7 @@ def readme(runs: Path, sums):
     L.append(f"State-law snapshot: sha256 of `cat inputs/law/2026/states/*.json` = `{', '.join(sorted(x for x in shas if x))}`; "
              f"`lean-tax` binary sha256 `{', '.join(sorted({s.get('lean_tax_sha256') or '?' for s in sums}))[:16]}…`.")
     ph = sorted({x for s in sums for x in (s.get("placeholder_states") or [])})
-    L.append(f"Placeholder (no-tax) states: {', '.join(ph) if ph else 'none'}. "
-             f"Case compiler: {', '.join(sorted({s.get('compile_mode') or '?' for s in sums}))}.")
+    L.append(f"Placeholder (no-tax) states: {', '.join(ph) if ph else 'none'}.")
     L += ["", "W* is `terminal_wealth` from `lean-tax eval` on `best_plan.json` (legal: true). MILP = HiGHS objective "
           "of the best working pattern (eps model: strict tests use a 1-cent margin, so every MILP point is legal); "
           "closure UB = HiGHS bound with eps = 0 (relaxes the open side of every strict test, an upper bound on "
@@ -175,19 +173,12 @@ def readme(runs: Path, sums):
         L.append(f"- `{s['scenario']}`: `{le.get('terminal_wealth')}`")
     L += ["", "Per-year decisions of each optimal plan are in `<scenario>/summary.json` (`plan`), the plan itself in "
           "`<scenario>/best_plan.json`, the Lean report in `<scenario>/eval.json`.", ""]
-    notes = runs / "notes.md"
-    if notes.exists():
-        L += [notes.read_text().rstrip(), ""]
     L += ["## Rerun", "", "```bash",
-          "# everything (compile + export locally, solvers on a fresh Boat VM, Lean eval + report locally)",
-          "py/leantax/search/run_all.sh",
-          "# a subset, or on an already running VM (left running), or with local solvers",
-          "py/leantax/search/run_all.sh stay_ca high_gain_shock",
-          "SEARCH_VM=bx_... py/leantax/search/run_all.sh",
-          "py/leantax/search/run_all.sh --local          # needs .venv-search (highspy, pyscipopt) and SOPLEX=<soplex binary>",
-          "# pieces",
-          "python3 -m leantax.search.milp .work/search/<sc>/case.export.json --out .work/search/<sc>   # from py/",
-          "python3 -m leantax.search.greedy .work/search/<sc>/case.export.json --out .work/search/<sc> # from py/",
+          "py/leantax/search/run_all.sh                    # all scenarios, on this machine",
+          "py/leantax/search/run_all.sh stay_ca            # a subset",
+          "# pieces (from py/)",
+          "python3 -m leantax.search.milp .work/search/<sc>/case.export.json --out .work/search/<sc>",
+          "python3 -m leantax.search.greedy .work/search/<sc>/case.export.json --out .work/search/<sc>",
           "lean/.lake/build/bin/lean-tax eval .work/search/<sc>/case.json .work/search/<sc>/best_plan.json",
           "```", ""]
     (runs / "README.md").write_text("\n".join(L))

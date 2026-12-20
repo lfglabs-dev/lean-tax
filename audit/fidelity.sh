@@ -5,7 +5,7 @@
 #   bash audit/fidelity.sh [--no-mutant]
 #
 # 1. builds the CLI (lean/, `lake build lean-tax`) and runs `lean-tax year` on every grid case
-#    (law compiled from inputs/ by py/leantax/compile_case.py's functions, see py/leantax/fidelity.py `cases`);
+#    (law compiled from inputs/ by py/leantax/compile_case.py's functions, see audit/fidelity/harness.py `cases`);
 # 2. writes evidence/fidelity/: per-quantity diff CSVs, state_income_tax.csv, mismatches.csv (each |diff| > $1 with
 #    its explanation), effects.csv, cliffs.csv (+ the IRMAA tier table), summary.{csv,json,md}, ours*.jsonl;
 # 3. mutant test (skipped with --no-mutant): in throwaway copies, (a) a Lean rule mutant, NIIT threshold
@@ -18,7 +18,7 @@ ROOT=$PWD
 OUT=$ROOT/evidence/fidelity
 O=$ROOT/oracles/out
 PY="python3 -I"
-FID="$PY $ROOT/py/leantax/fidelity.py"
+FID="$PY $ROOT/audit/fidelity/harness.py"
 MUTANT=1
 [ "${1:-}" = "--no-mutant" ] && MUTANT=0
 TMP=$(mktemp -d "${TMPDIR:-/tmp}/fidelity.XXXXXX")
@@ -66,7 +66,7 @@ echo "\$ (cd \$TMP/mut_lean/lean && lake build lean-tax)" >> "$LOG"
 build "$M/lean" "$TMP/build_mut.log"
 run "$M/lean/.lake/build/bin/lean-tax" year "$TMP/year_cases.jsonl" > "$M/ours.jsonl"
 $FID report "$O/grid.jsonl" "$M/ours.jsonl" "$O/taxcalc.jsonl" "$O/pe.jsonl" --out "$M/report" > /dev/null
-echo "\$ python3 -I py/leantax/fidelity.py report ... --out \$TMP/mut_lean/report" >> "$LOG"
+echo "\$ python3 -I audit/fidelity/harness.py report ... --out \$TMP/mut_lean/report" >> "$LOG"
 cp "$M/report/summary.json" "$M/report/summary.csv" "$OUT/mutants/lean_niit_threshold/"
 run $FID compare "$OUT/summary.json" "$M/report/summary.json" >> "$LOG" || status=1
 echo >> "$LOG"
@@ -81,7 +81,7 @@ diff -u "$ROOT/inputs/law/2026/states/CA.json" "$M/inputs/law/2026/states/CA.jso
 run $FID cases "$O/grid.jsonl" --root "$M" > "$M/year_cases.jsonl"
 run "$BIN" year "$M/year_cases.jsonl" > "$M/ours.jsonl"
 $FID report "$O/grid.jsonl" "$M/ours.jsonl" "$O/taxcalc.jsonl" "$O/pe.jsonl" --out "$M/report" --root "$M" > /dev/null
-echo "\$ python3 -I py/leantax/fidelity.py report ... --root \$TMP/mut_law --out \$TMP/mut_law/report" >> "$LOG"
+echo "\$ python3 -I audit/fidelity/harness.py report ... --root \$TMP/mut_law --out \$TMP/mut_law/report" >> "$LOG"
 cp "$M/report/summary.json" "$M/report/summary.csv" "$OUT/mutants/law_ca_rate/"
 run $FID compare "$OUT/summary.json" "$M/report/summary.json" >> "$LOG" || status=1
 

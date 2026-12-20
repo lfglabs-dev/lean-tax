@@ -1,12 +1,13 @@
 lean-tax
 Licensed under the MIT License (see LICENSE).
 
-Everything in this repository is MIT-licensed except the two oracle adapter scripts that import copyleft packages:
+Everything in this repository is MIT-licensed except the three oracle adapter scripts that import copyleft packages:
 
 - oracles/pe_run.py imports policyengine-us (AGPL-3.0) and is licensed AGPL-3.0-or-later.
+- oracles/plan_years_pe.py imports policyengine-us through pe_run.py and is licensed AGPL-3.0-or-later.
 - oracles/owl/owl_run.py imports owlplanner (GPL-3.0) and is licensed GPL-3.0-or-later.
 
-Those two scripts are run only as separate processes that read and write JSON. No other file imports them or the
+Those scripts are run only as separate processes that read and write JSON. No MIT-licensed file imports them or the
 packages they import, and no code from PolicyEngine-US or Owl is copied anywhere in this repository. The household
 of the base case takes its values (ages, balances, incomes, rates) from Owl's example files
 examples/Case_jack+jill.toml and HFP_jack+jill.xlsx at commit 3220bc1; they are re-entered as data in

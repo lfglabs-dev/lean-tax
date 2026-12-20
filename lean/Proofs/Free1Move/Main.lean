@@ -19,7 +19,7 @@ set_option maxHeartbeats 0
 
 namespace Proofs.Free1Move
 
-cert_assemble% Proofs.Free1Move.C Proofs.Free1Move.inp Proofs.Free1Move.tb Proofs.Free1Move.W "../../../scenarios/free_1_move/certificate.json" Proofs.Free1Move.tree_ok
+cert_assemble% Proofs.Free1Move.C Proofs.Free1Move.inp Proofs.Free1Move.tb Proofs.Free1Move.W Proofs.Free1Move.tree_ok
 
 /-- `P` is legal and reaches `W`, and no legal plan does better. -/
 theorem optimal : (legal inp P = true ∧ terminalWealth inp P = W) ∧

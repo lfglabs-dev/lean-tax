@@ -10,7 +10,8 @@
     "social_security": "exempt",
     "retirement_exclusions": [],
     "ltcg_exclusion_rate": "0",
-    "federal_income_tax_deduction": null
+    "federal_income_tax_deduction": null,
+    "medicare_premium_deduction": "1"
   },
   "deductions": {
     "standard_deduction_mfj": "federal",

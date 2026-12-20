@@ -1,8 +1,7 @@
 """Federal quantities (Tax-Calculator 6.9.1 and PolicyEngine-US 2.235.1)."""
 from fractions import Fraction as F
 
-from leantax.fidelity_effects import effect
-from leantax.fidelity import sched
+from fidelity.effects import effect
 
 
 @effect("federal", "FED-AMT", "simplification", quantity="federal_income_tax", oracle="any", text="""
@@ -11,19 +10,6 @@ from leantax.fidelity import sched
 def _amt(x):
     amt = x.tcx.get("amt") or F(0)
     return {"tax": amt} if amt > 0 else None
-
-
-@effect("federal", "FED-QDCG-SMALLER-OF", "model_bug", quantity="federal_income_tax", oracle="any", text="""
-    IRC 1(h)(1) caps the tax at the regular-schedule tax on all taxable income ('shall not exceed'); the
-    Qualified Dividends and Capital Gain Tax Worksheet (Form 1040 instructions, line 25) takes the SMALLER of
-    the preferential computation and the regular tax on taxable income. docs/RULES.md section 4 and
-    LeanTax.federalTax always use Brackets(ord) + F(TI) - F(ord). The two differ when gains sit above the 0%
-    capital-gains breakpoint ($98,900 in 2026) but inside the 12% ordinary bracket (up to $100,800): there 15%
-    exceeds 12%. In TY2026 the maximum is 3% x $1,900 = $57. Projected bracket indexing raises it to $66 in 2031.""")
-def _qdcg_min(x):
-    regular = sched(x.fed["brackets"], x.o["taxable_income"])
-    ours = x.o["federal_income_tax"]
-    return {"tax": regular - ours} if regular < ours else None
 
 
 @effect("federal", "FED-PE-CREDITS", "simplification", quantity="federal_income_tax", oracle="pe", text="""

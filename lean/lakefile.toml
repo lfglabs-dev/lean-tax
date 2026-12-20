@@ -3,6 +3,7 @@ version = "0.1.0"
 defaultTargets = ["LeanTax", "lean-tax"]
 # Every file is compiled with --trust=0 (the audit also replays every module with leanchecker).
 moreLeanArgs = ["--trust=0"]
+leanOptions = { linter.unusedSimpArgs = false }
 
 [[lean_lib]]
 name = "LeanTax"

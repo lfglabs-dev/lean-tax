@@ -14,8 +14,9 @@ import json
 from fractions import Fraction as F
 from pathlib import Path
 
-from leantax.fidelity_effects import effect
-from leantax.fidelity import sched
+from fidelity.effects import effect
+from fidelity.effects.premium import model_premium, pe_premiums
+from fidelity.harness import sched
 
 PEOPLE = ("jack", "jill")
 _ROOT = Path(__file__).resolve().parents[3]
@@ -172,40 +173,17 @@ def _id_senior(x):
     return _ti(x, -sd) if sd else None
 
 
-def _medicare_law():
-    med = json.loads((_ROOT / "inputs/law/2026/medicare.json").read_text())
-    infl = F(json.loads((_ROOT / "inputs/assumptions.json").read_text())["inflation"])
-    return med, infl
-
-
-_MED, _INFL = _medicare_law()
-
-
-def _part_b_annual(magi: F) -> F:
-    """CMS 2026 Part B premium (standard + IRMAA) for a joint return with this lookback MAGI, per person/yr."""
-    tier = 0
-    for th, incl in zip(_MED["irmaa_thresholds_mfj"], _MED["threshold_inclusive"]):
-        if magi >= th if incl else magi > th:
-            tier += 1
-    return 12 * F(_MED["part_b_monthly_by_tier"][tier])
-
-
-@effect("ID", "ID-MEDICARE-PREMIUM-DEDUCTION", "model_bug", text="""
+@effect("ID", "ID-PE-PART-B-ONLY", "oracle_quirk", text="""
     Idaho Code 63-3022P, Form 39R Part B line 18 'Health insurance premiums' (2025 Form 39R instructions: 'You can
-    deduct the premiums for Medicare B, D, or both if you voluntarily enrolled'): premiums paid with after-tax money
-    are subtracted from Idaho taxable income. Neither ID.json nor its `unmodeled` list has this subtraction, and
-    the schema has no field for it, although the model computes the household's Medicare premiums (RULES section
-    5). Here: CMS 2026 Part B premium ($202.90/month standard, IRMAA tiers of inputs/law/2026/medicare.json) for
-    each spouse 65+; the case has no 2024 MAGI, so the IRMAA lookback MAGI is the case's MAGI in 2024 dollars
-    (AGI / (1 + inflation)^2, inputs/assumptions.json). PolicyEngine subtracts Part B only (no Part D). Size for
-    this household as Idaho residents: Part B (+ Part D, + IRMAA on the MAGI two years earlier) ~$2.6k-$3.8k per
-    enrolled spouse, i.e. ~$140-$200/yr of Idaho tax in 2028-2030 (Jack) and ~$280-$400/yr from 2031 (both).""")
-def _id_medicare(x):
-    n = x.n_age(65)
-    if not n:
-        return None
-    magi_lookback = x.o["agi"] / (1 + _INFL) ** 2
-    return _ti(x, -n * _part_b_annual(magi_lookback))
+    deduct the premiums for Medicare B, D, or both if you voluntarily enrolled'): premiums paid with after-tax
+    money are subtracted from Idaho taxable income (ID.json `medicare_premium_deduction`). The model subtracts
+    the household's Medicare Part B and Part D premiums at the IRMAA tier of this year's AGI (the one-year case
+    has no MAGI of two years earlier); PolicyEngine subtracts only the Part B premium, at the tier of this year's
+    AGI deflated by two years of inflation (the case gives no premiums). Delta = PolicyEngine's premiums - the
+    model's.""")
+def _id_pe_premium(x):
+    d = sum(pe_premiums(x).values()) - model_premium(x)
+    return _ti(x, -d) if d else None
 
 
 # Idaho 2026 zero-rate amount (Idaho Code 63-3024, indexed; 2025 MFJ $9,622) estimated with the 2026 federal

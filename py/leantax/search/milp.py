@@ -493,7 +493,7 @@ def soplex_exact(model: LinModel, soplex_bin, workdir, tag="polish"):
                 vals[j] = v
             else:
                 vals[j] = Q(0)
-    return {"status": status, "time_s": dt, "cmd": " ".join(cmd)}, vals
+    return {"status": status, "time_s": dt, "cmd": " ".join([Path(cmd[0]).name, *(c for c in cmd[1:] if c.startswith("--") or c[:2] in ("-f", "-o"))])}, vals
 
 
 # ============================================================================================ driver

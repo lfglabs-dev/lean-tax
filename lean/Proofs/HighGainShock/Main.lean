@@ -19,7 +19,7 @@ set_option maxHeartbeats 0
 
 namespace Proofs.HighGainShock
 
-cert_assemble% Proofs.HighGainShock.C Proofs.HighGainShock.inp Proofs.HighGainShock.tb Proofs.HighGainShock.W "../../../scenarios/high_gain_shock/certificate.json" Proofs.HighGainShock.tree_ok
+cert_assemble% Proofs.HighGainShock.C Proofs.HighGainShock.inp Proofs.HighGainShock.tb Proofs.HighGainShock.W Proofs.HighGainShock.tree_ok
 
 /-- `P` is legal and reaches `W`, and no legal plan does better. -/
 theorem optimal : (legal inp P = true ∧ terminalWealth inp P = W) ∧

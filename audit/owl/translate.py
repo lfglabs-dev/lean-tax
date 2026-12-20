@@ -2,7 +2,7 @@
 """Translate Owl's yearly decisions into lean-tax plans, evaluate them with `lean-tax eval`, repair if needed.
 
 Reads only the JSON written by oracles/owl/owl_run.py (evidence/owl/owl_out/<variant>.json). Owl itself is never
-imported (it is GPL and runs out of process on a Boat VM).
+imported (it is GPL and runs out of process).
 
 Translation (per year t, Owl's nominal dollars, rounded to cents as Owl reports them):
   conv            = Owl x[Jack, t]  (Owl's x[Jill, t] is 0: noRothConversions = Jill)
@@ -396,7 +396,7 @@ def main():
         "scenario": "free_1_move",
         "case": "scenarios/free_1_move/case.json",
         "owl": {"package": "owlplanner", "version": owl0["owl_version"], "commit": owl0["owl_commit"],
-                "license": "GPL-3.0, run out of process on a Boat VM (oracles/owl/owl_run.py)",
+                "license": "GPL-3.0, run out of process (oracles/owl/owl_run.py)",
                 "python": owl0["python"], "solver": "HiGHS (Owl 'default'; no MOSEK licence)",
                 "run_date": owl0["today"]},
         "references": refs,

@@ -51,7 +51,7 @@ def workingFlags (inp : CaseInput) (path : List Juris) : List Bool :=
 def spendingFloor (y : YearInput) (prev s : Juris) : Rat :=
   y.spending * (y.stateOf s).col + (if s != prev then y.moveCost else 0)
 
-/-- RULES §7: state income tax owed, from the 8 inputs listed at `stateProgram`. -/
+/-- RULES §7: state income tax owed, from the 13 inputs listed at `stateProgram`. -/
 def stateLiability (y : YearInput) (s : Juris) (xs : List Rat) : Rat :=
   let p := stateProgram y s
   getV (p.evalAll xs) p.obj

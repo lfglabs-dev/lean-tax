@@ -145,19 +145,29 @@ OUT_VARS = ["c00100", "c02500", "c04800", "taxbc", "c09600", "c05800", "c07100",
             "othertaxes", "standard", "senior_deduction", "c04470", "qbided"]
 
 
-def run_taxcalc(cases):
-    """The oracle: run Tax-Calculator once per tax year over all cases of that year."""
+def run_taxcalc(cases, policy_of=None):
+    """The oracle: run Tax-Calculator once per tax year over all cases of that year.
+
+    `policy_of(case) -> (group_key, make_policy, inspect)` (optional) lets a caller run cases under parameter
+    overrides (oracles/plan_years_taxcalc.py): cases are grouped by (year, group_key), `make_policy(year)` returns
+    the `Policy` and `inspect(calc)` is called on the Calculator.  Without it the law is Tax-Calculator's own."""
     results = [None] * len(cases)
     by_year = {}
+    spec = {}
     for i, c in enumerate(cases):
-        by_year.setdefault(int(c["year"]), []).append(i)
-    for year, idx in sorted(by_year.items()):
+        key, make_policy, inspect = policy_of(c) if policy_of else (None, None, None)
+        by_year.setdefault((int(c["year"]), key), []).append(i)
+        spec[(int(c["year"]), key)] = (make_policy, inspect)
+    for (year, key), idx in sorted(by_year.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
+        make_policy, inspect = spec[(year, key)]
         df = pd.DataFrame([case_to_record(cases[i], k + 1) for k, i in enumerate(idx)])
         recs = tc.Records(data=df, start_year=year, gfactors=None, weights=None,
                           adjust_ratios=None, exact_calculations=True)
-        pol = tc.Policy()
+        pol = make_policy(year) if make_policy else tc.Policy()
         calc = tc.Calculator(policy=pol, records=recs, verbose=False)
         assert calc.current_year == year
+        if inspect is not None:
+            inspect(calc)
         calc.calc_all()
         out = calc.dataframe(OUT_VARS)
         for k, i in enumerate(idx):

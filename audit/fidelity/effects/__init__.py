@@ -1,11 +1,11 @@
 """Known reasons why our model's one-year numbers differ from an oracle's (statutory-fidelity audit).
 
-Each effect is a function of one case (`leantax.fidelity.Ctx`) returning how the oracle's treatment (or the exact
+Each effect is a function of one case (`fidelity.harness.Ctx`) returning how the oracle's treatment (or the exact
 statute) changes our number, or None when it does not apply:
 
     {"tax": d}     add d to our number (federal quantities: the only key)
     {"ti": d}      state only: change our state taxable income by d and recompute the state tax with the model's
-                   brackets, recapture and credits (so effects on the base combine correctly with each other)
+                   brackets (per spouse for `splitBrackets` states), recapture and credits (so effects on the base combine correctly with each other)
     {"recap": d}   state only: add d to the recapture/supplemental amounts (before credits and the 0 floor)
     {"credit": d}  state only: add d to the nonrefundable credits (before the 0 floor)
 
@@ -13,10 +13,12 @@ statute) changes our number, or None when it does not apply:
     simplification  a documented model simplification: docs/RULES.md, or the state file's `unmodeled` list
     param_estimate  a 2026 amount not yet published; model and oracle use different (defensible) estimates
     oracle_quirk    the oracle departs from the statute, or computes something outside oracles/INTERFACE.md
-    model_bug       the model departs from the statute and the departure is not documented (or understated)
+    model_bug       the model departs from the statute and the departure is not documented (or understated);
+                    none is known now (every earlier one was fixed in the model)
 
 Effects must be computed from the law and the case (never fitted to the oracle's number) and must cite the
-legal basis in `text`. `leantax.fidelity.explain` looks for the smallest set of effects (up to 3) that turns our
+legal basis in `text`. `fidelity.harness.explain` looks for the smallest set of effects (up to 3; Missouri up to 5, see
+`harness.MAX_EFFECTS_BY_STATE`) that turns our
 number into the oracle's within $1 plus the effects' `tol` (for oracle rounding, e.g. whole-dollar tax tables).
 A mismatch no set explains is reported as `unexplained` (a candidate model bug).
 
@@ -77,4 +79,4 @@ for _m in sorted(pkgutil.iter_modules(__path__), key=lambda m: m.name):
     except Exception as _e:  # one broken module must not hide the others' results; `report` refuses to run
         import sys
         LOAD_ERRORS.append(f"{_m.name}: {type(_e).__name__}: {_e}")
-        print(f"WARNING: fidelity_effects.{_m.name} failed to load: {_e}", file=sys.stderr)
+        print(f"WARNING: fidelity.effects.{_m.name} failed to load: {_e}", file=sys.stderr)

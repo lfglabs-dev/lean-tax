@@ -92,7 +92,10 @@ def complete (inp : CaseInput) (pin : PlanIn) : Plan := Id.run do
 
 def evalCmd (casePath planPath : String) (planOut : Option String) : IO Unit := do
   let inp ← decode CaseInput casePath
-  let P := complete inp (← decode PlanIn planPath)
+  let pin ← decode PlanIn planPath
+  unless pin.years.length == inp.years.length do
+    throw <| .userError s!"{planPath}: {pin.years.length} years, the case has {inp.years.length}"
+  let P := complete inp pin
   if let some o := planOut then IO.FS.writeFile o (toJson P).pretty
   let (prog, hs) := program inp P
   let vals := prog.evalAll P.amounts

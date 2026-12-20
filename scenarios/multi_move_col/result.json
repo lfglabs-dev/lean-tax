@@ -2,8 +2,8 @@
  "scenario": "multi_move_col",
  "theorem": "Proofs.MultiMoveCol.optimal",
  "statement": "(legal inp P = true \u2227 terminalWealth inp P = W) \u2227 \u2200 Q, legal inp Q = true \u2192 terminalWealth inp Q \u2264 W",
- "W": "7164609894646208150042294789044601616371677/6958812500000000000000000000000000000",
- "W_usd": "1029573.64",
+ "W": "7167412763968358560333321289044601616371677/6958812500000000000000000000000000000",
+ "W_usd": "1029976.42",
  "states_by_year": [
   "CA",
   "CA",
@@ -14,14 +14,14 @@
  ],
  "moves": 1,
  "certificate": {
-  "lemmas": 2562,
-  "raw_bytes": 93872253,
-  "sha256": "6ae5418512fca47aea513efb86052338cd2a43cb111d58635752d5022a64b1db",
-  "builder_seconds": 2401.8
+  "lemmas": 3668,
+  "raw_bytes": 158983689,
+  "sha256": "925424a0c8dd6a80de0b64e76c737f3ab62625949eddb5e336a7c792090d0645",
+  "builder_seconds": 4739.7
  },
  "sha256": {
-  "case.json": "44386d1eaca0b5007e5d6decf3223146221c8748b08c903eed5bad599d1a8dcd",
-  "plan.json": "54746e2a549f464156e303a6ed68d352495bd5f492589df9f1477ef7b8dc6f89"
+  "case.json": "11c1cdd74cebca3123aa17be947d9f5599b3f6ffd605b7f133c17cd1d4371027",
+  "plan.json": "0164fd5659620947b239a9946ccb0a286a11e4fe0fac79d021cbc7c9c7bcf2e8"
  },
- "search_wall_s": 126.28311204910278
+ "search_wall_s": 292.2574620246887
 }

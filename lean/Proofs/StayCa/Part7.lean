@@ -3,4 +3,4 @@ open LeanTax Cert
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-cert_check% Proofs.StayCa.C Proofs.StayCa.inp Proofs.StayCa.tb Proofs.StayCa.W "../../../scenarios/stay_ca/certificate.json" 7 12
+cert_check% Proofs.StayCa.C Proofs.StayCa.inp Proofs.StayCa.tb Proofs.StayCa.W 7 12

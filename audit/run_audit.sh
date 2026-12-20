@@ -6,8 +6,9 @@
 #
 # 1. Statutory fidelity (about 1 minute plus two mutant builds): audit/fidelity.sh -> evidence/fidelity/
 # 2. Inputs: audit/check_inputs.py recompiles every scenario from inputs/ and re-evaluates its plan and baselines.
-# 3. Proof integrity: audit/proof_integrity.sh -> evidence/proof/ (build, Statement, witnesses, scan, leanchecker, nanoda).
-# 4. Non-triviality: audit/owl/translate.py and audit/nontrivial.py -> evidence/owl/, evidence/baselines/
+# 3. Winning plans: audit/plans.sh --recorded compares every plan year with the stored oracle outputs -> evidence/plans/
+# 4. Proof integrity: audit/proof_integrity.sh -> evidence/proof/ (build, Statement, witnesses, scan, leanchecker).
+# 5. Non-triviality: audit/owl/translate.py and audit/nontrivial.py -> evidence/owl/, evidence/baselines/
 # The verdicts are written to evidence/summary.txt; the exit status is 1 if any line says FAIL.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -24,7 +25,11 @@ tail -n 5 evidence/fidelity/run.log
 echo "== 2. inputs"
 if python3 -I audit/check_inputs.py; then status+=("inputs: PASS (case, plan and baselines match inputs/)"); else status+=("inputs: FAIL"); fi
 
-echo "== 3. proof integrity"
+echo "== 3. winning plans against the recorded oracle outputs"
+if bash audit/plans.sh --recorded > evidence/plans/run.log 2>&1; then status+=("winning plans: PASS (every year within \$1 of both calculators, or explained)"); else status+=("winning plans: FAIL (see evidence/plans/run.log)"); fi
+tail -n 3 evidence/plans/run.log
+
+echo "== 4. proof integrity"
 if [ $PROOF = 1 ]; then bash audit/proof_integrity.sh > evidence/proof/run.log 2>&1 || true; fi
 if grep -Fxq "PROOF INTEGRITY: PASS" evidence/proof/summary.txt 2>/dev/null &&
    sha256sum --quiet --strict --check evidence/proof/inputs.sha256 &&
@@ -36,7 +41,7 @@ else
 fi
 cat evidence/proof/summary.txt 2>/dev/null || true
 
-echo "== 4. non-triviality"
+echo "== 5. non-triviality"
 python3 -I audit/owl/translate.py > evidence/owl/translate.log
 python3 -I audit/nontrivial.py > /dev/null
 status+=("non-triviality: written (evidence/baselines/nontrivial.md)")

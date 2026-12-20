@@ -14,13 +14,15 @@
         "min_age": 62,
         "cap_per_person": 100000,
         "agi_limit": null,
-        "note": "NJ-1040 line 28a pension exclusion (2026 NJ-1040 instructions p.20; GIT-1&2 Jan 2026). It covers line-20a income: taxable pensions, annuities and IRA withdrawals, including the taxable amount of a traditional-to-Roth conversion (instructions p.14: conversions go on line 20a). Only the income of a spouse who is 62+ (or disabled) on Dec 31 qualifies: Jack from 2025, Jill from 2028. MFJ maximum is $100,000 for the couple (joint_cap). Line-28a chart (MFJ): 100% up to $100,000 of NJ total income, 50% for $100,001-$125,000, 25% for $125,001-$150,000, 0 above (agi_tiers; tested on federal AGI, see unmodeled).",
+        "note": "NJ-1040 line 28a pension exclusion (2026 NJ-1040 instructions p.20; GIT-1&2 Jan 2026). It covers line-20a income: taxable pensions, annuities and IRA withdrawals, including the taxable amount of a traditional-to-Roth conversion (instructions p.14: conversions go on line 20a). Only the income of a spouse who is 62+ (or disabled) on Dec 31 qualifies: Jack from 2025, Jill from 2028. MFJ maximum is $100,000 for the couple (joint_cap). Line-28a chart (MFJ, line B): $100,000 up to $100,000 of NJ total income, then 50% of line 20a (all the couple's pension/IRA/conversion income, not capped at $100,000) for $100,001-$125,000, 25% of line 20a for $125,001-$150,000, 0 above (agi_tiers with agi_tiers_on_total_income: the exclusion is the lesser of the 62+ spouses' income and the kept share of the couple's income; tested on federal AGI, see unmodeled).",
         "joint_cap": true,
+        "agi_tiers_on_total_income": true,
         "agi_tiers": [[100000, "0.5"], [125000, "0.25"], [150000, "0.25"]]
       }
     ],
     "ltcg_exclusion_rate": "0",
-    "federal_income_tax_deduction": null
+    "federal_income_tax_deduction": null,
+    "medical_expense_floor_rate": "0.02"
   },
   "deductions": {
     "standard_deduction_mfj": 0,
@@ -91,6 +93,7 @@
   ],
   "unmodeled": [
     "The cliff test uses NJ total income (line 27), not federal AGI. Line 27 = wages net of 401(k) but including payroll HSA contributions, plus interest, dividends, net gains, and line-20a pensions/IRA/conversions; Social Security is excluded. The model compares federal AGI, which includes taxable SS, so from 2028 (Jill's SS) it can deny an exclusion NJ allows: up to about $1,000-$5,000/yr in years with NJ income near $100k.",
+    "Medical expenses (N.J.S.A. 54A:3-3; NJ-1040 line 31, Worksheet F): the model deducts the household's Medicare premiums (Part B and D, including premiums paid from HSAs: NJ taxes HSA contributions, so expenses paid from an HSA are deductible) above 2% of income after the pension exclusions; other unreimbursed medical expenses are not modeled. The 2% base is the model's income after its exclusions, not the NJ-1040 line 29 income; they differ only by the exclusion simplifications listed above (the line 27 test and line 28b), which moves the deduction by 2% of the difference.",
     "Other retirement income exclusion (line 28b, Worksheet D). It is available if a spouse is 62+, I <= $150,000, and earned income (wages + business + partnership + S-corp, lines 15/18/21/22) is <= $3,000. The unused part of the maximum pension exclusion can then shelter any other income (dividends, LTCG, interest). That maximum is $100,000 if I <= $100k, 50% of I at $100,001-125k, 25% of I at $125,001-150k. Relevant only 2029+ (no wages). Up to about $1,500-$4,000/yr when NJ income is <= $100k.",
     "IRA basis: traditional-IRA contributions were never NJ-deductible, so the part of withdrawals/conversions that returns NJ-taxed contributions is excluded (Worksheet C, line 20b). Money rolled over from a 401(k) is fully taxable. $0 unless the IRAs hold NJ-taxed contributions.",
     "NJ does not recognize HSAs. Contributions are taxed (modeled via addback). Interest, dividends and gains earned inside the HSA are also NJ-taxable each year: about $0-$100/yr.",

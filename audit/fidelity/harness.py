@@ -1,9 +1,9 @@
 """Statutory-fidelity audit: one tax year of OUR model vs the external oracles (standard library only).
 
-    python3 -I py/leantax/fidelity.py cases  <grid.jsonl> [--root DIR]          > year_cases.jsonl
+    python3 -I audit/fidelity/harness.py cases  <grid.jsonl> [--root DIR]          > year_cases.jsonl
     lean/.lake/build/bin/lean-tax year year_cases.jsonl                          > ours.jsonl
-    python3 -I py/leantax/fidelity.py report <grid.jsonl> <ours.jsonl> <taxcalc.jsonl> <pe.jsonl> --out DIR [--root DIR]
-    python3 -I py/leantax/fidelity.py compare <base summary.json> <mutant summary.json>
+    python3 -I audit/fidelity/harness.py report <grid.jsonl> <ours.jsonl> <taxcalc.jsonl> <pe.jsonl> --out DIR [--root DIR]
+    python3 -I audit/fidelity/harness.py compare <base summary.json> <mutant summary.json>
 
 `cases` maps each oracle grid case (oracles/INTERFACE.md) to the input of `lean-tax year` (LeanTax.Fidelity):
 the law is compiled from `<root>/inputs` by the same functions that build the model's case files
@@ -30,7 +30,7 @@ from collections import Counter, defaultdict
 from fractions import Fraction as F
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[2] / "py"), str(Path(__file__).resolve().parents[1])]
 from leantax.compile_case import JURIS, PEOPLE, fed_year, load, med_year, q, s, state_year  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -56,6 +56,13 @@ def per_person(c: dict, key: str) -> dict:
     if sum(out.values()) != q(v):
         raise ValueError(f"{c['id']}: by_person.{key} does not add up")
     return out
+
+
+def _ss_share_jack(c: dict) -> F:
+    """Jack's share of the household's Social Security benefits (0 when there are none)."""
+    pp = per_person(c, "social_security")
+    tot = sum(pp.values(), F(0))
+    return pp["jack"] / tot if tot else F(0)
 
 
 class Law:
@@ -98,6 +105,7 @@ class Law:
             "pensionJack": s(pen["jack"]), "pensionJill": s(pen["jill"]),
             "ss": s(q(c.get("social_security", 0) or 0) if not isinstance(c.get("social_security"), dict)
                     else sum(per_person(c, "social_security").values())),
+            "ssShareJack": s(_ss_share_jack(c)),
             "wiraJack": s(ira["jack"]), "wiraJill": s(ira["jill"]), "conv": s(conv["jack"]),
             "qualifiedDividends": s(q(c.get("qualified_dividends", 0) or 0)),
             "longTermGains": s(q(c.get("long_term_gains", 0) or 0)),
@@ -168,7 +176,7 @@ def frac_tree(v):
 
 
 class Ctx:
-    """Everything an explanation (`fidelity_effects`) may look at for one case.
+    """Everything an explanation (`fidelity.effects`) may look at for one case.
 
     case: the grid case; o: our numbers (Fractions); tc, pe: oracle results (Fractions where numeric);
     st: the compiled StateYear for this case (Fractions); law: the raw state law file; fed: compiled FedYear.
@@ -212,17 +220,62 @@ class Ctx:
     def sched(self, brs, x) -> F:
         return sched(brs, x)
 
+    def spouse_income(self, by_case: bool = False) -> dict:
+        """Each spouse's state income as `LeanTax.stateTax` defines it for `splitBrackets` states (DC, MS): wages less
+        401(k) and HSA contributions (add-backs honoured), pension, IRA and conversion income not excluded, half of the
+        dividends and gains (the model's 50/50 convention; `by_case`: as the grid case owns them, all to Jack), the
+        Social Security the state taxes; never negative."""
+        st = self.st
+        if st["ssMode"] != 0:
+            raise NotImplementedError("split brackets with taxable Social Security")
+        tss, agi = self.o["taxable_social_security"], self.o["agi"]
+        share = {"jack": F(0) if not self.ss else self.ss_pp["jack"] / self.ss}
+        share["jill"] = (1 - share["jack"]) if self.ss else F(0)
+        total_invest = self.qd + self.lt - st["ltcgExcl"] * self.lt
+        invest = {"jack": total_invest if by_case else total_invest / 2, "jill": F(0) if by_case else total_invest / 2}
+        out = {}
+        for p in PEOPLE:
+            used = F(0)
+            for e in st["excls"]:
+                if e["jointCap"] or e["capLessSS"] or e["tiers"] or e["capRedThr"] is not None:
+                    raise NotImplementedError("split brackets with this exclusion")
+                if not (e["eligJack"] if p == "jack" else e["eligJill"]):
+                    continue
+                inc = (self.pension[p] if e["pension"] else F(0)) + (self.ira[p] if e["ira"] else F(0)) \
+                    + (self.conv if e["conv"] and p == "jack" else F(0)) + ((self.qd + self.lt) / 2 if e["invest"] else F(0))
+                avail = max(F(0), inc - used)
+                used += avail if e["cap"] is None else min(avail, e["cap"])
+            earn = self.wages[p] - (F(0) if st["addback401k"] else self.k401[p]) \
+                - (F(0) if st["addbackHsa"] else self.hsa[p])
+            ret = self.pension[p] + self.ira[p] + (self.conv if p == "jack" else F(0))
+            out[p] = max(F(0), earn + ret - used + invest[p])
+        return out
+
+    def bracket_tax(self, ti: F, by_case: bool = False) -> F:
+        """The schedule applied to taxable income `ti`: once, or on each spouse's part for `splitBrackets`."""
+        brs = self.st["brackets"]
+        ti = max(F(0), F(ti))
+        if not self.st["splitBrackets"]:
+            return sched(brs, ti)
+        inc = self.spouse_income(by_case)
+        lo, hi = max(F(0), ti - inc["jill"]), min(inc["jack"], ti)
+        a = min(max(ti / 2, lo), hi)
+        return sched(brs, a) + sched(brs, ti - a)
+
     def state_tax_at(self, ti=None, d_recap=F(0), d_credit=F(0)) -> F:
         """The model's state income tax (without the wage payroll tax) recomputed from a taxable income."""
         ti = self.ti if ti is None else F(ti)
         if not self.st["hasIncomeTax"]:
             return self.sep
-        net = max(F(0), sched(self.st["brackets"], max(F(0), ti)) + self.recap + F(d_recap) - self.credits
-                  - F(d_credit))
+        net = max(F(0), self.bracket_tax(ti) + self.recap + F(d_recap) - self.credits - F(d_credit))
         return net + self.sep + self.surtax
 
 
 # ---------------------------------------------------------------- explaining mismatches
+
+# Missouri has five independent, documented differences (the ratio, the federal tax deduction and its NIIT quirk, the
+# premium share and PolicyEngine's premiums), so a case can need all five; every other state needs at most 3.
+MAX_EFFECTS_BY_STATE = {"MO": 5}
 
 STATUS_ORDER = ["model_bug", "unexplained", "oracle_quirk", "param_estimate", "simplification"]
 
@@ -240,7 +293,7 @@ def predict(x: Ctx, quantity: str, ours: F, deltas: list) -> F:
 
 
 def candidates(x: Ctx, quantity: str, oracle: str):
-    from leantax.fidelity_effects import EFFECTS
+    from fidelity.effects import EFFECTS
     out = []
     for e in EFFECTS:
         if not e.matches(x.state, quantity, oracle):
@@ -248,7 +301,7 @@ def candidates(x: Ctx, quantity: str, oracle: str):
         d = e.fn(x)
         if d:
             d = {k: F(v) for k, v in d.items()}
-            if any(v != 0 for v in d.values()):
+            if any(v != 0 for v in d.values()) or e.tol > 0:   # a rounding band may apply without a delta
                 out.append((e, d))
     return out
 
@@ -259,6 +312,8 @@ def explain(x: Ctx, quantity: str, oracle: str, ours: F, theirs: F, max_k: int =
     effects and residual are those of the closest attempt (no effect at all if none gets closer)."""
     from itertools import combinations
     cands = candidates(x, quantity, oracle)
+    if x.state in MAX_EFFECTS_BY_STATE and quantity == "state_income_tax":
+        max_k = MAX_EFFECTS_BY_STATE[x.state]
     best = (ours - theirs, [])
     for k in range(1, min(max_k, len(cands)) + 1):
         for combo in combinations(cands, k):
@@ -338,7 +393,7 @@ def _w(path: Path, header, rows):
 def cmd_report(a):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    from leantax.fidelity_effects import EFFECTS, LOAD_ERRORS
+    from fidelity.effects import EFFECTS, LOAD_ERRORS
     if LOAD_ERRORS:
         raise SystemExit("effect modules failed to load: " + "; ".join(LOAD_ERRORS))
     d = Data(a.grid, a.ours, a.taxcalc, a.pe, a.root)
@@ -441,7 +496,8 @@ def cmd_report(a):
                   f, indent=1)
     cliffs(d, out, a.irmaa)
     write_markdown(out, summ_rows, states, EFFECTS, used, contra, unexplained)
-    print(f"wrote {out}: {len(mm)} mismatches > $1, {len(unexplained)} unexplained")
+    shown = out.relative_to(ROOT) if out.is_absolute() and out.is_relative_to(ROOT) else out.name
+    print(f"wrote {shown}: {len(mm)} mismatches > $1, {len(unexplained)} unexplained")
     return 0
 
 

@@ -5,12 +5,12 @@ taxable_social_security,tc,5668,0,0.0,,0,0,0,0,0
 taxable_social_security,pe,5668,0,0.0,,0,0,0,0,0
 taxable_income,tc,5668,0,0.0,,0,0,0,0,0
 taxable_income,pe,5668,0,0.0,,0,0,0,0,0
-federal_income_tax,tc,5668,17,11385.0,WA-P-WACG-1289999-ret,14,0,0,0,3
-federal_income_tax,pe,5668,110,11385.01,WA-P-WACG-1290001-ret,14,0,0,0,96
+federal_income_tax,tc,5668,3,11385.0,WA-P-WACG-1289999-ret,0,0,0,0,3
+federal_income_tax,pe,5668,96,11385.01,WA-P-WACG-1290001-ret,0,0,0,0,96
 niit,tc,5668,0,0.0,,0,0,0,0,0
 niit,pe,5668,0,0.0,,0,0,0,0,0
 payroll_tax_employee,tc,5668,0,0.0,,0,0,0,0,0
 payroll_tax_employee,pe,5668,0,0.0,,0,0,0,0,0
 additional_medicare_tax,tc,5668,0,0.0,,0,0,0,0,0
 additional_medicare_tax,pe,5668,0,0.0,,0,0,0,0,0
-state_income_tax,pe,5668,1689,3153.56,NE-CG-001,413,280,181,48,767
+state_income_tax,pe,5668,1392,3153.56,NE-CG-001,0,280,268,73,771

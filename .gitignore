@@ -14,3 +14,5 @@ evidence/fidelity/fed_*.csv
 evidence/fidelity/state_income_tax.csv
 evidence/fidelity/ours.jsonl
 evidence/fidelity/ours_irmaa.jsonl
+# scratch scenarios from `tool.py optimize`
+lean/Proofs/Job*/

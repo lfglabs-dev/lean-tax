@@ -1,8 +1,7 @@
 {
  "scenario": "high_gain_shock",
- "states_sha256": "b827d0a074eeabc62325deb484b2ee660a6831e6bea193f2da8e790674dbb04b",
- "lean_tax_sha256": "52c93cddba5a4be0b21848d86b6dc176dfb32c431fd7a73db5495a10f84440ca",
- "compile_mode": "official",
+ "states_sha256": "bafef651869f0cfed4d7e9f7e607c3293a14276f20614607b722dfeb2f746253",
+ "lean_tax_sha256": "a392e43c660e409ab2365640c668f433a6b167f6a921babaa03bec7e0cb74029",
  "placeholder_states": [],
  "max_moves": 1,
  "lean_eval": {
@@ -16,19 +15,19 @@
   "FL"
  ],
  "dominated_states": 49,
- "milp_wall_s": 8.725391864776611,
+ "milp_wall_s": 28.427844762802124,
  "patterns": [
   {
    "pattern": "WWWWWW",
    "status": "solved",
-   "size": "630 cols / 671 rows / 108 int",
-   "highs_obj_usd": 1502543.0451135456,
-   "highs_bound_usd": 1502543.0451135456,
-   "highs_gap": 0.0,
-   "highs_time_s": 1.825920820236206,
+   "size": "718 cols / 790 rows / 142 int",
+   "highs_obj_usd": 1502543.0451135437,
+   "highs_bound_usd": 1502543.04636402,
+   "highs_gap": 8.322399283928015e-10,
+   "highs_time_s": 3.5604777336120605,
    "highs_status": "Optimal",
-   "scip_obj_usd": 1502543.0451135454,
-   "scip_time_s": 4.729216575622559,
+   "scip_obj_usd": 1502543.0451135468,
+   "scip_time_s": 18.35240936279297,
    "scip_status": "optimal",
    "path": [
     "FL",
@@ -38,25 +37,25 @@
     "FL",
     "FL"
    ],
-   "closure_ub_usd": 1502543.0451135507,
-   "closure_obj_usd": 1502543.0451135507
+   "closure_ub_usd": 1502543.0463640213,
+   "closure_obj_usd": 1502543.0451135458
   }
  ],
- "highs_time_total_s": 1.825920820236206,
- "scip_time_total_s": 4.729216575622559,
- "milp_obj_usd": 1502543.0451135456,
- "milp_bound_usd": 1502543.0451135456,
- "scip_obj_usd": 1502543.0451135454,
- "closure_ub_usd": 1502543.0451135507,
+ "highs_time_total_s": 3.5604777336120605,
+ "scip_time_total_s": 18.35240936279297,
+ "milp_obj_usd": 1502543.0451135437,
+ "milp_bound_usd": 1502543.04636402,
+ "scip_obj_usd": 1502543.0451135468,
+ "closure_ub_usd": 1502543.0463640213,
  "polish": {
   "status": "problem is solved [optimal]",
-  "time_s": 0.018891096115112305,
+  "time_s": 0.05381464958190918,
   "lp_objective": "122841010358120348287424406532859020894476765291/81755401788730377111700000000000000000000",
   "lp_objective_usd": 1502543.0451135456,
   "exact_violations": [],
   "equals_lean": true
  },
- "milp_minus_lean_usd": 0.0,
+ "milp_minus_lean_usd": -1.862645149230957e-09,
  "plan": [
   {
    "year": 2026,
@@ -265,7 +264,7 @@
    "python_legal": true,
    "python_terminal_wealth": "10130513052262651179286936780661/7420797554687500000000000",
    "python_terminal_wealth_usd": 1365151.5187695026,
-   "wall_s": 0.9677066802978516,
+   "wall_s": 2.587634325027466,
    "path": [
     "FL",
     "FL",
@@ -280,8 +279,8 @@
  },
  "greedy_myopic": {
   "legal": true,
-  "terminal_wealth": "3105885520355430594123703389906624388201/2239615266113281250000000000000000",
-  "terminal_wealth_usd": "1386794.23",
+  "terminal_wealth": "18660067991979488435231414575412510163581/13437691596679687500000000000000000",
+  "terminal_wealth_usd": "1388636.42",
   "path": [
    "FL",
    "FL",
@@ -315,12 +314,12 @@
     {
      "year": 2030,
      "state": "FL",
-     "objective_usd": -105229.64670720354
+     "objective_usd": -105128.62383625594
     },
     {
      "year": 2031,
      "state": "FL",
-     "objective_usd": -83682.65890514602
+     "objective_usd": -83576.39476622452
     }
    ],
    "path": [
@@ -332,11 +331,11 @@
     "FL"
    ],
    "python_legal": true,
-   "python_terminal_wealth": "3105885520355430594123703389906624388201/2239615266113281250000000000000000",
-   "python_terminal_wealth_usd": 1386794.2263786716,
-   "wall_s": 0.5458188056945801
+   "python_terminal_wealth": "18660067991979488435231414575412510163581/13437691596679687500000000000000000",
+   "python_terminal_wealth_usd": 1388636.4229843016,
+   "wall_s": 1.4266774654388428
   },
-  "gap_usd": 115748.81873487393,
-  "gap_pct": 7.7035276367824075
+  "gap_usd": 113906.62212924403,
+  "gap_pct": 7.580922390189243
  }
 }

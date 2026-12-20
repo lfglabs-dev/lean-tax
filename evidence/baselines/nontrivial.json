@@ -12,20 +12,19 @@
     "CA"
    ],
    "greedy_rule": 844265.95,
-   "greedy_myopic": 838955.4,
+   "greedy_myopic": 839067.35,
    "gap_best_greedy": 52300.5,
    "gap_best_greedy_pct": 5.833421493744273,
    "kept_states": [
     "CA",
     "FL"
    ],
-   "search_s": 6.9832024574279785,
-   "highs_s": 1.7622652053833008,
-   "scip_s": 1.163440465927124,
-   "cert_s": 433.71,
-   "cert_note": "Wall time of the builder run that produced the shipped certificate.",
-   "cert_lemmas": 718,
-   "lean_s": 542
+   "search_s": 12.002338409423828,
+   "highs_s": 2.7462003231048584,
+   "scip_s": 5.246093273162842,
+   "cert_s": 1635.3,
+   "cert_lemmas": 700,
+   "lean_s": 404
   },
   {
    "scenario": "free_1_move",
@@ -39,20 +38,19 @@
     "FL"
    ],
    "greedy_rule": 853683.66,
-   "greedy_myopic": 838955.4,
+   "greedy_myopic": 838963.23,
    "gap_best_greedy": 113965.93999999994,
    "gap_best_greedy_pct": 11.777604207142746,
    "kept_states": [
     "CA",
     "FL"
    ],
-   "search_s": 6.758936405181885,
-   "highs_s": 1.8371915817260742,
-   "scip_s": 3.0908212661743164,
-   "cert_s": 731.02,
-   "cert_note": "Wall time of the builder run that produced the shipped certificate.",
-   "cert_lemmas": 1101,
-   "lean_s": 869
+   "search_s": 25.114099264144897,
+   "highs_s": 4.077995777130127,
+   "scip_s": 17.021364450454712,
+   "cert_s": 2158.4,
+   "cert_lemmas": 1055,
+   "lean_s": 936
   },
   {
    "scenario": "high_gain_shock",
@@ -66,24 +64,23 @@
     "FL"
    ],
    "greedy_rule": 1365151.52,
-   "greedy_myopic": 1386794.23,
-   "gap_best_greedy": 115748.82000000007,
-   "gap_best_greedy_pct": 7.703527695928584,
+   "greedy_myopic": 1388636.42,
+   "gap_best_greedy": 113906.63000000012,
+   "gap_best_greedy_pct": 7.5809228893641425,
    "kept_states": [
     "CA",
     "FL"
    ],
-   "search_s": 8.725391864776611,
-   "highs_s": 1.825920820236206,
-   "scip_s": 4.729216575622559,
-   "cert_s": 806.36,
-   "cert_note": "Wall time of the builder run that produced the shipped certificate.",
-   "cert_lemmas": 1079,
-   "lean_s": 613
+   "search_s": 28.427844762802124,
+   "highs_s": 3.5604777336120605,
+   "scip_s": 18.35240936279297,
+   "cert_s": 4779.9,
+   "cert_lemmas": 965,
+   "lean_s": 1014
   },
   {
    "scenario": "multi_move_col",
-   "W_star": 1029573.64,
+   "W_star": 1029976.42,
    "path": [
     "CA",
     "CA",
@@ -93,9 +90,9 @@
     "MS"
    ],
    "greedy_rule": 916440.85,
-   "greedy_myopic": 913656.63,
-   "gap_best_greedy": 113132.79000000004,
-   "gap_best_greedy_pct": 10.988314541541685,
+   "greedy_myopic": 912248.26,
+   "gap_best_greedy": 113535.57000000007,
+   "gap_best_greedy_pct": 11.023123228393915,
    "kept_states": [
     "AL",
     "AR",
@@ -108,13 +105,12 @@
     "SD",
     "WV"
    ],
-   "search_s": 126.28311204910278,
-   "highs_s": 30.929537296295166,
-   "scip_s": 63.812318325042725,
-   "cert_s": 2401.8,
-   "cert_note": "Wall time of the successful builder run only; earlier searches overlapped and are excluded. See docs/reproducing-certificates.md for the scratch settings.",
-   "cert_lemmas": 2562,
-   "lean_s": 1972
+   "search_s": 292.2574620246887,
+   "highs_s": 85.13019061088562,
+   "scip_s": 135.55853581428528,
+   "cert_s": 4739.7,
+   "cert_lemmas": 3668,
+   "lean_s": 4311
   }
  ],
  "owl": {

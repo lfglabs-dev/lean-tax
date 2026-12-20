@@ -4,7 +4,7 @@
 
 Reads only files already produced: scenarios/<sc>/ (search, greedy plans and their lean-tax evaluations,
 certificate.json.gz for the certificate builder stats), evidence/proof/build.log (Lean kernel check times),
-evidence/owl/results.json (Owl on free_1_move), evidence/timing/timing.json (builder wall times, when recorded).
+evidence/owl/results.json (Owl on free_1_move).
 """
 from __future__ import annotations
 
@@ -46,7 +46,6 @@ def main():
     log = ROOT / "evidence/proof/build.log"
     for m in re.finditer(r"BUILD TIME (\w+) (\d+) s", log.read_text() if log.exists() else ""):
         lean_t[m.group(1)] = int(m.group(2))
-    timing = load(ROOT / "evidence/timing/timing.json") or {}
     for sc, name in SCEN:
         d = ROOT / "scenarios" / sc
         summ = load(d / "search/summary.json") or {}
@@ -60,7 +59,7 @@ def main():
                 or cert["plan"] != load(d / "plan.json") or name not in lean_t):
             raise SystemExit(f"{sc}: missing or stale proof evidence, refusing to publish W*")
         cst = dict(cert.get("stats", {}))
-        if cert and not cst.get("lemmas"):
+        if cert:      # counted: the builder's own figure is from before unused lemmas were dropped
             cst["lemmas"] = count_lemmas(cert["tree"])
         rows.append({
             "scenario": sc, "W_star": W, "path": (load(d / "search/eval.json") or {}).get("years") and
@@ -71,8 +70,7 @@ def main():
             "kept_states": summ.get("kept_states"),
             "search_s": summ.get("milp_wall_s"), "highs_s": summ.get("highs_time_total_s"),
             "scip_s": summ.get("scip_time_total_s"),
-            "cert_s": (timing[sc]["seconds"] if isinstance(timing.get(sc), dict) else timing.get(sc, cst.get("seconds"))),
-            "cert_note": timing[sc].get("note") if isinstance(timing.get(sc), dict) else None,
+            "cert_s": cst.get("seconds"),
             "cert_lemmas": cst.get("lemmas"),
             "lean_s": lean_t.get(name),
         })
@@ -122,12 +120,9 @@ def main():
         lines += ["", "Owl's own rule forbids conversions in the last two years of its plan. The last two rows relax it and come within about",
                   "0.1% of W*."]
         out["owl"] = {"W_star": W1}
-    lines += ["", "Timing notes: search times are wall clock on the Boat VM (16 vCPU), certificate builder times are",
-              "the builder's own wall clock (below), and Lean kernel times are the clean `lake build` of each certificate in",
+    lines += ["", "Timing notes: search times are wall clock on the machine that ran the solvers, builder times are",
+              "the builder's own wall clock, and Lean kernel times are the clean `lake build` of each certificate in",
               "evidence/proof/build.log (12 parts in two batches of 6)."]
-    notes = [f"- {r['scenario']}: {r['cert_note']}" for r in rows if r.get("cert_note")]
-    if notes:
-        lines += ["", "Certificate builder timings (`evidence/timing/timing.json`):", *notes]
     (ROOT / "evidence/baselines").mkdir(parents=True, exist_ok=True)
     (ROOT / "evidence/baselines/nontrivial.md").write_text("\n".join(lines) + "\n")
     (ROOT / "evidence/baselines/nontrivial.json").write_text(json.dumps(out, indent=1) + "\n")

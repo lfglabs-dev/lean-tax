@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run both oracles on the grid.  Meant for the Boat VM (venvs in ~/venvs), from anywhere:
+# Run both oracles on the grid.  Needs the oracle environments in ~/venvs, from anywhere:
 #   bash oracles/run_all.sh [pe_shards] [pe_batch]
 # Writes oracles/out/{grid.jsonl,taxcalc.jsonl,pe.jsonl,results.csv,summary.txt,run_info.json}.
 set -euo pipefail

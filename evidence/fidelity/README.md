@@ -11,14 +11,14 @@ Regenerate everything here from the existing oracle outputs (no oracle rerun, ab
   the real model: it builds a one-year `CaseInput` and calls the same functions the planner uses (`program`,
   `stateLiability`, `payroll`, `seniorDeduction`, `medicarePremiums`), then reads the model's own labels (AGI,
   taxable SS, taxable income, federal income tax, NIIT, ...). No rule is re-implemented.
-- `py/leantax/fidelity.py cases` turns each grid case (oracles/out/grid.jsonl) into a year case, reading the law
+- `audit/fidelity/harness.py cases` turns each grid case (oracles/out/grid.jsonl) into a year case, reading the law
   from inputs/ exactly as compile_case.py does. `report` diffs our numbers against oracles/out/taxcalc.jsonl
   (federal) and oracles/out/pe.jsonl (federal and all 50 states + DC) and explains every difference > $1.
-- Explanations live in py/leantax/fidelity_effects/. Each "effect" is a cited, executable statement of one known
+- Explanations live in audit/fidelity/effects/. Each "effect" is a cited, executable statement of one known
   difference (what the statute or the oracle does that the model does not), with a kind: `simplification`
   (documented in docs/RULES.md or the state file's `unmodeled` list), `param_estimate`, `oracle_quirk` or
-  `model_bug`. A mismatch is explained when at most 3 effects together move our number to the oracle's within $1
-  (plus a stated rounding tolerance for table-based states). An effect that would break a case that currently
+  `model_bug`. A mismatch is explained when at most 3 effects (Missouri: 5) together move our number to the oracle's
+  within $1 (plus a stated rounding tolerance for table-based states). An effect that would break a case that currently
   matches is reported as a contradiction.
 - Wage-based state payroll taxes (CA SDI, NY PFL, WA PFML, ...) are reported apart from state income tax
   (`state_wage_tax`), since PolicyEngine's state income tax does not include them.
@@ -44,40 +44,37 @@ The large per-quantity CSVs and `ours*.jsonl` are stored in `data.tar.gz` (`tar 
 |---|---|---|---|---|---|---|---|---|---|
 | agi, taxable SS, taxable income | TC, PE | 0 | 0.00 | | | | | | |
 | niit, employee payroll, Additional Medicare | TC, PE | 0 | 0.00 | | | | | | |
-| federal_income_tax | TC | 17 | 11,385.00 | WA-P-WACG-1289999-ret | 14 | 0 | 0 | 0 | 3 |
-| federal_income_tax | PE | 110 | 11,385.01 | WA-P-WACG-1290001-ret | 14 | 0 | 0 | 0 | 96 |
-| state_income_tax | PE | 1,457 | 3,153.56 | NE-CG-001 | 413 | 48 | 181 | 48 | 767 |
+| federal_income_tax | TC | 3 | 11,385.00 | WA-P-WACG-1289999-ret | 0 | 0 | 0 | 0 | 3 |
+| federal_income_tax | PE | 96 | 11,385.01 | WA-P-WACG-1290001-ret | 0 | 0 | 0 | 0 | 96 |
+| state_income_tax | PE | 1,160 | 3,153.56 | NE-CG-001 | 0 | 48 | 268 | 73 | 771 |
 
 Required states: CA 0 (max 0.01), TX 0, FL 0, WA 0, IL 9 (all simplification), PA 255 (113 oracle quirk,
-142 simplification), NY 266 (223 model bug, 43 simplification). Also exact: AK, IN, KS, LA, MI, NC, NH, NV, OK,
+142 simplification), NY 4 (all simplification: the household credit). Also exact: AK, IN, KS, LA, MI, NC, NH, NV, OK,
 SD, TN, UT, WY. Per-state table: summary_states.csv. 1 contradiction (MN, below). No unexplained federal row.
 
-### Model bugs found (not fixed; model rules untouched)
+### Model bugs: none known
 
-| effect | cases | what | size for the household |
-|---|---|---|---|
-| FED-QDCG-SMALLER-OF | 14 (x2 oracles) | IRC 1(h)(1) / QDCG worksheet line 25 "smaller of" missing from RULES section 4 and `federalTax` | up to $57 in 2026 and $66 in projected 2031 |
-| NY-SUPPLEMENTAL-ON-NY-AGI | 223 | NY supplemental tax (recapture) keyed on federal AGI; the law (IT-201-I line 39, worksheets 1-3) uses NY AGI | ~$175-$215/yr in household-like cases; up to $333/$807/$3,071 by tier |
-| AL-FICA-ITEMIZED | 9 | AL Schedule A deducts employee FICA; "standard deduction always wins" (RULES section 4) is false for AL | $439-$458/yr 2026-28 |
-| CO-SS-USES-PENSION-CAP | 21 | CO SS subtraction uses up the pension cap; CO.json treats SS as separate and calls 2031 "exact" | understated ~$400-$470/yr 2031-32, ~$1,300-$1,550/yr from 2033 |
-| DC-SEPARATE-ON-SAME-RETURN | 26 | DC married filing separately on the same return not offered | ~$1,600/yr 2026-28, ~$750-$800/yr 2031+ |
-| ID-MEDICARE-PREMIUM-DEDUCTION | 36 | Idaho Code 63-3022P Medicare premium deduction missing | ~$140-$200/yr 2028-30, ~$280-$400/yr from 2031 |
-| MO-COMBINED-RETURN-PER-SPOUSE | 40 | RSMo 143.031: each spouse taxed on own share of the schedule | up to $181/yr, every year |
-| MO-HEALTH-PREMIUM-SUBTRACTION | 34 | RSMo 143.121.7 health/Medicare premium subtraction missing | ~$115-$230/yr from 2028, more in IRMAA years |
-| NJ-PENSION-EXCLUSION-CAP-ORDER | 4 | NJ-1040 line 28a: 50%/25% tiers apply to all line 20a income, not min(income, $100k) | ~$276/yr 2029-30 |
-| NJ-MEDICAL-EXPENSES | 20 | NJ medical deduction (> 2% of income, incl. Part B premiums) missing | ~$100/yr from 2031 |
-| WI-MEDICARE-PREMIUM-SUBTRACTION, WI-MEDICARE-IRMAA-SUBTRACTION | 36, 7 | Wis. Stat. 71.05(6)(b)28 Medicare premium subtraction missing | ~$130-$155/yr 2028-30, ~$260-$310/yr from 2031 |
+The first audit of this model found model bugs (rows counted as `model_bug`). They are fixed in the model, and their
+effects are gone, because the model no longer has the difference: the federal "smaller of" (IRC 1(h)(1)); the NY
+supplemental tax on NY AGI and the taxable-income test of its tiers 2 and 3; Alabama's itemized employee FICA; Colorado's
+Social Security that uses up the pension cap; DC and Mississippi spouses taxed separately on the same return; the
+Idaho, Missouri, New Jersey and Wisconsin Medicare premium subtractions; New Jersey's line 28a tiers on all
+pension income and its 2% medical floor; Wisconsin's sliding standard deduction on Wisconsin income. docs/RULES.md
+sections 4 and 7 state the rules; docs/DELTAS.md section 3 lists what is still different.
 
-The household's home state, CA, has no mismatch. The move scenarios (scenarios/free_1_move/scenario.json,
-multi_move_col.json) let the planner compare every state, so each state bug can bias a move decision toward or away
-from that state.
+What the state effects now explain are differences that remain on purpose or come from the oracle: the model splits
+investment income 50/50 between the spouses (DC-INVESTMENT-INCOME-OWNER, MS-INVESTMENT-INCOME-OWNER, the grid gives all of it to
+Jack); Missouri's tax by share of income is a doubled schedule (MO-COMBINED-RETURN-RATIO, up to $181 a year) and subtracts 85% of the
+premiums (MO-PREMIUM-TAXABLE-SHARE); and the model's Medicare premiums are Part B + D at this year's AGI tier while
+PolicyEngine imputes Part B only (ID-, MO-, NJ-, WI-PE-PART-B-ONLY).
 
 ### Oracle quirks and parameter estimates (the oracle, not the law, differs)
 
 PA-HSA-DEDUCTION (PE does not deduct HSA contributions; PA follows federal rules, PA PIT Guide), DC-PE-STANDARD-DEDUCTION
 (PE $30,650 vs $30,000), ME-PE-2026-INDEXED-AMOUNTS (PE's own 2026 indexing; one value, $255,800, is taken from PE output,
 <= $2/yr), CT-PE-ROTH-CONVERSION-NOT-SUBTRACTED, MO-PE-NIIT-IN-FEDERAL-TAX-DEDUCTION, RI-PE-SS-FRA-AT-66,
-RI-PE-PENSION-BELOW-FRA, SC-PE-TWEC-GROSS-WAGES, WI-PE-IRMAA-LOOKBACK-TIER; param estimates
+RI-PE-PENSION-BELOW-FRA, SC-PE-TWEC-GROSS-WAGES, WI-STD-DEDUCTION-TABLE (PE reads the form's $500-bin table, up to $2.65),
+ID-, MO-, NJ-, WI-PE-PART-B-ONLY (premiums, below); param estimates
 ID-ZERO-RATE-PBF-FOOD-CREDIT and MT-SENIOR-SUBTRACTION-2026. Federal: 93 PE cases differ by the Saver's credit
 (FED-PE-CREDITS, simplification: the model has no nonrefundable credits) and 3 by AMT at $1.29M of gains (FED-AMT).
 
@@ -124,8 +121,9 @@ Both mutants are built in a temporary copy; the real model files are never touch
 
 - The grid and this audit use TY2026 law only; later years are the model's own indexing.
 - PE's state income tax includes refundable state credits; wage-based payroll taxes are excluded on our side.
-- The ID, MO, NJ and WI premium effects impute the Part B premium the way PE does (IRMAA look-back MAGI estimated
-  as this year's MAGI deflated by two years of inflation), because the grid case has no earlier MAGI.
-- DE and GA split investment income 50/50 between spouses (simplification); the household split differs (~60/40).
-- Documentation issues found on the way: CO.json `unmodeled` item 2 ("exact in 2031") is wrong; RULES section 4
-  "standard deduction always wins" is false for AL; NY.json calls its recapture encoding "exact otherwise".
+- The model's state programs read the Medicare premiums at the IRMAA tier of this year's AGI (the grid case has no MAGI of
+  two years earlier). PE imputes the Part B premium only, at the tier of this year's AGI deflated by two years of
+  inflation; the ID, MO, NJ and WI `-PE-PART-B-ONLY` effects are that difference.
+- DC, DE, GA and MS split investment income 50/50 between spouses (simplification); the household split differs (~60/40).
+- The Social Security share of each spouse, the mortgage interest (left out, see docs/RULES.md section 10) and the
+  premiums are inputs of the year program, not of the grid.

@@ -66,35 +66,35 @@
     true
    ],
    "tag": "WWWWWW",
-   "bounds_time_s": 1.106839895248413,
+   "bounds_time_s": 0.5371203422546387,
    "eps": {
-    "cols": 1097,
-    "rows": 1370,
-    "integers": 211,
-    "household_binaries": 98,
-    "state_block_binaries": 71,
+    "cols": 1299,
+    "rows": 1621,
+    "integers": 275,
+    "household_binaries": 134,
+    "state_block_binaries": 99,
     "state_choice_binaries": 42,
     "highs": {
      "solver": "highs",
      "status": "Optimal",
-     "time_s": 5.5808446407318115,
-     "obj_k": 1029.5736369741542,
-     "bound_k": 1029.5736369741544,
-     "gap": 2.2084255781011216e-16,
-     "nodes": 1892,
-     "obj_usd": 1029573.6369741542,
-     "bound_usd": 1029573.6369741544
+     "time_s": 16.41788148880005,
+     "obj_k": 1029.9764168050738,
+     "bound_k": 1029.9764168050738,
+     "gap": 0.0,
+     "nodes": 17121,
+     "obj_usd": 1029976.4168050737,
+     "bound_usd": 1029976.4168050737
     },
     "scip": {
      "solver": "scip",
      "status": "optimal",
-     "time_s": 11.537538290023804,
-     "obj_k": 1029.573636974154,
-     "bound_k": 1029.573636974154,
+     "time_s": 15.790954113006592,
+     "obj_k": 1029.9764168054767,
+     "bound_k": 1029.9764168054767,
      "gap": 0.0,
-     "nodes": 78,
-     "obj_usd": 1029573.6369741539,
-     "bound_usd": 1029573.6369741539
+     "nodes": 2514,
+     "obj_usd": 1029976.4168054766,
+     "bound_usd": 1029976.4168054766
     },
     "path": [
      "CA",
@@ -106,22 +106,22 @@
     ]
    },
    "closure": {
-    "cols": 1097,
-    "rows": 1370,
-    "integers": 211,
-    "household_binaries": 98,
-    "state_block_binaries": 71,
+    "cols": 1299,
+    "rows": 1621,
+    "integers": 275,
+    "household_binaries": 134,
+    "state_block_binaries": 99,
     "state_choice_binaries": 42,
     "highs": {
      "solver": "highs",
      "status": "Optimal",
-     "time_s": 4.510118722915649,
-     "obj_k": 1029.573636974109,
-     "bound_k": 1029.573636974109,
+     "time_s": 12.675079584121704,
+     "obj_k": 1029.9764168050742,
+     "bound_k": 1029.9764168050742,
      "gap": 0.0,
-     "nodes": 1395,
-     "obj_usd": 1029573.6369741089,
-     "bound_usd": 1029573.6369741089
+     "nodes": 14342,
+     "obj_usd": 1029976.4168050742,
+     "bound_usd": 1029976.4168050742
     }
    }
   },
@@ -135,35 +135,35 @@
     true
    ],
    "tag": "nWWWWW",
-   "bounds_time_s": 0.9443163871765137,
+   "bounds_time_s": 0.5566403865814209,
    "eps": {
-    "cols": 1186,
-    "rows": 1523,
-    "integers": 236,
-    "household_binaries": 103,
-    "state_block_binaries": 83,
+    "cols": 1418,
+    "rows": 1809,
+    "integers": 309,
+    "household_binaries": 141,
+    "state_block_binaries": 118,
     "state_choice_binaries": 50,
     "highs": {
      "solver": "highs",
      "status": "Optimal",
-     "time_s": 8.532419919967651,
-     "obj_k": 861.0396680783717,
-     "bound_k": 861.0396680783717,
+     "time_s": 24.790395498275757,
+     "obj_k": 861.4464759001388,
+     "bound_k": 861.4464759001388,
      "gap": 0.0,
-     "nodes": 4269,
-     "obj_usd": 861039.6680783718,
-     "bound_usd": 861039.6680783718
+     "nodes": 20698,
+     "obj_usd": 861446.4759001388,
+     "bound_usd": 861446.4759001388
     },
     "scip": {
      "solver": "scip",
      "status": "optimal",
-     "time_s": 17.753021001815796,
-     "obj_k": 861.0396680783714,
-     "bound_k": 861.0396680783714,
+     "time_s": 39.09873723983765,
+     "obj_k": 861.4464759001394,
+     "bound_k": 861.4464759001394,
      "gap": 0.0,
-     "nodes": 80,
-     "obj_usd": 861039.6680783714,
-     "bound_usd": 861039.6680783714
+     "nodes": 5927,
+     "obj_usd": 861446.4759001394,
+     "bound_usd": 861446.4759001394
     },
     "path": [
      "MS",
@@ -175,22 +175,22 @@
     ]
    },
    "closure": {
-    "cols": 1186,
-    "rows": 1523,
-    "integers": 236,
-    "household_binaries": 103,
-    "state_block_binaries": 83,
+    "cols": 1418,
+    "rows": 1809,
+    "integers": 309,
+    "household_binaries": 141,
+    "state_block_binaries": 118,
     "state_choice_binaries": 50,
     "highs": {
      "solver": "highs",
      "status": "Optimal",
-     "time_s": 6.233879804611206,
-     "obj_k": 861.0396680783713,
-     "bound_k": 861.0396680783713,
+     "time_s": 13.391556024551392,
+     "obj_k": 861.446475900139,
+     "bound_k": 861.446475900139,
      "gap": 0.0,
-     "nodes": 2730,
-     "obj_usd": 861039.6680783713,
-     "bound_usd": 861039.6680783713
+     "nodes": 12766,
+     "obj_usd": 861446.4759001391,
+     "bound_usd": 861446.4759001391
     }
    }
   },
@@ -204,35 +204,35 @@
     true
    ],
    "tag": "WnWWWW",
-   "bounds_time_s": 0.9304733276367188,
+   "bounds_time_s": 0.5928676128387451,
    "eps": {
-    "cols": 1186,
-    "rows": 1513,
-    "integers": 236,
-    "household_binaries": 103,
-    "state_block_binaries": 83,
+    "cols": 1418,
+    "rows": 1799,
+    "integers": 309,
+    "household_binaries": 141,
+    "state_block_binaries": 118,
     "state_choice_binaries": 50,
     "highs": {
      "solver": "highs",
      "status": "Optimal",
-     "time_s": 9.126461029052734,
-     "obj_k": 918.7181934655548,
-     "bound_k": 918.7181934655548,
+     "time_s": 21.276567220687866,
+     "obj_k": 919.1223428371997,
+     "bound_k": 919.1223428371997,
      "gap": 0.0,
-     "nodes": 3750,
-     "obj_usd": 918718.1934655549,
-     "bound_usd": 918718.1934655549
+     "nodes": 15326,
+     "obj_usd": 919122.3428371997,
+     "bound_usd": 919122.3428371997
     },
     "scip": {
      "solver": "scip",
      "status": "optimal",
-     "time_s": 18.986043691635132,
-     "obj_k": 918.7181934655546,
-     "bound_k": 918.7181934655546,
+     "time_s": 43.40859794616699,
+     "obj_k": 919.1223428372003,
+     "bound_k": 919.1223428372003,
      "gap": 0.0,
-     "nodes": 31,
-     "obj_usd": 918718.1934655546,
-     "bound_usd": 918718.1934655546
+     "nodes": 6767,
+     "obj_usd": 919122.3428372004,
+     "bound_usd": 919122.3428372004
     },
     "path": [
      "CA",
@@ -244,22 +244,22 @@
     ]
    },
    "closure": {
-    "cols": 1186,
-    "rows": 1513,
-    "integers": 236,
-    "household_binaries": 103,
-    "state_block_binaries": 83,
+    "cols": 1418,
+    "rows": 1799,
+    "integers": 309,
+    "household_binaries": 141,
+    "state_block_binaries": 118,
     "state_choice_binaries": 50,
     "highs": {
      "solver": "highs",
      "status": "Optimal",
-     "time_s": 6.656508445739746,
-     "obj_k": 918.7181934655545,
-     "bound_k": 918.7181934667043,
-     "gap": 1.2515575340672026e-12,
-     "nodes": 2862,
-     "obj_usd": 918718.1934655545,
-     "bound_usd": 918718.1934667043
+     "time_s": 16.159718990325928,
+     "obj_k": 919.1223428371998,
+     "bound_k": 919.1223428371998,
+     "gap": 0.0,
+     "nodes": 12488,
+     "obj_usd": 919122.3428371998,
+     "bound_usd": 919122.3428371998
     }
    }
   },
@@ -273,35 +273,35 @@
     true
    ],
    "tag": "nnWWWW",
-   "bounds_time_s": 1.1004791259765625,
+   "bounds_time_s": 0.6736431121826172,
    "eps": {
-    "cols": 1275,
-    "rows": 1656,
-    "integers": 261,
-    "household_binaries": 108,
-    "state_block_binaries": 95,
+    "cols": 1537,
+    "rows": 1979,
+    "integers": 343,
+    "household_binaries": 148,
+    "state_block_binaries": 137,
     "state_choice_binaries": 58,
     "highs": {
      "solver": "highs",
      "status": "Optimal",
-     "time_s": 7.689811706542969,
-     "obj_k": 789.405489287007,
-     "bound_k": 789.405489287007,
+     "time_s": 22.64534640312195,
+     "obj_k": 789.8129776998067,
+     "bound_k": 789.8129776998067,
      "gap": 0.0,
-     "nodes": 2733,
-     "obj_usd": 789405.4892870069,
-     "bound_usd": 789405.4892870069
+     "nodes": 14193,
+     "obj_usd": 789812.9776998067,
+     "bound_usd": 789812.9776998067
     },
     "scip": {
      "solver": "scip",
      "status": "optimal",
-     "time_s": 15.535715341567993,
-     "obj_k": 789.405489287007,
-     "bound_k": 789.405489287007,
+     "time_s": 37.26024651527405,
+     "obj_k": 789.8129776998073,
+     "bound_k": 789.8129776998073,
      "gap": 0.0,
-     "nodes": 11,
-     "obj_usd": 789405.4892870069,
-     "bound_usd": 789405.4892870069
+     "nodes": 7478,
+     "obj_usd": 789812.9776998074,
+     "bound_usd": 789812.9776998074
     },
     "path": [
      "MS",
@@ -313,22 +313,22 @@
     ]
    },
    "closure": {
-    "cols": 1275,
-    "rows": 1656,
-    "integers": 261,
-    "household_binaries": 108,
-    "state_block_binaries": 95,
+    "cols": 1537,
+    "rows": 1979,
+    "integers": 343,
+    "household_binaries": 148,
+    "state_block_binaries": 137,
     "state_choice_binaries": 58,
     "highs": {
      "solver": "highs",
      "status": "Optimal",
-     "time_s": 9.2503821849823,
-     "obj_k": 789.4054892870068,
-     "bound_k": 789.4054892870068,
+     "time_s": 26.477245569229126,
+     "obj_k": 789.8129776998072,
+     "bound_k": 789.8129776998072,
      "gap": 0.0,
-     "nodes": 3318,
-     "obj_usd": 789405.4892870069,
-     "bound_usd": 789405.4892870069
+     "nodes": 16657,
+     "obj_usd": 789812.9776998073,
+     "bound_usd": 789812.9776998073
     }
    }
   }
@@ -337,13 +337,13 @@
   {
    "pattern": "WWWWWW",
    "status": "problem is solved [optimal]",
-   "time_s": 0.07095551490783691,
-   "cmd": "/home/user/opt/soplex/bin/soplex --readmode=1 --solvemode=2 -f0 -o0 -X=/home/user/lean-tax/.work/search/multi_move_col/work/polish_WWWWWW.sol /home/user/lean-tax/.work/search/multi_move_col/work/polish_WWWWWW.lp",
+   "time_s": 0.02779412269592285,
+   "cmd": "soplex --readmode=1 --solvemode=2 -f0 -o0",
    "exact_violations": [],
-   "lp_objective": "7164609894646208150042294789044601616371677/6958812500000000000000000000000000000",
-   "lp_objective_usd": 1029573.6369741545
+   "lp_objective": "7167412763968358560333321289044601616371677/6958812500000000000000000000000000000",
+   "lp_objective_usd": 1029976.416805074
   }
  ],
  "best_pattern": "WWWWWW",
- "wall_s": 126.28311204910278
+ "wall_s": 292.2574620246887
 }

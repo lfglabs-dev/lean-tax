@@ -14,8 +14,8 @@ from __future__ import annotations
 
 from fractions import Fraction as F
 
-from leantax.fidelity import per_person, sched
-from leantax.fidelity_effects import effect
+from fidelity.harness import per_person, sched
+from fidelity.effects import effect
 
 P = ("jack", "jill")
 
@@ -37,23 +37,6 @@ def _qd_lt(x):
     return per_person(x.case, "qualified_dividends"), per_person(x.case, "long_term_gains")
 
 
-def _tss_pp(x) -> dict:
-    """Taxable Social Security apportioned by each spouse's gross benefits (the usual state worksheet rule)."""
-    tss = x.o["taxable_social_security"]
-    if x.ss == 0:
-        return {p: F(0) for p in P}
-    return {p: tss * x.ss_pp[p] / x.ss for p in P}
-
-
-def _raw_ti(x) -> F:
-    """The model's state taxable income before its floor at 0 (base - deductions after the std phase-out)."""
-    st = x.st
-    ded = st["deduction"]
-    if st["stdPhaseThr"] is not None:
-        ded -= min(st["stdAmt"], st["stdPhaseRate"] * max(F(0), x.o["agi"] - st["stdPhaseThr"]))
-    return x.o["state_base_floored"] - ded
-
-
 def _ceil_steps(over, step) -> int:
     """Number of `step`s 'or fraction thereof' in `over` (0 when over <= 0)."""
     over = F(over)
@@ -61,26 +44,6 @@ def _ceil_steps(over, step) -> int:
 
 
 # ---------------------------------------------------------------- Alabama
-
-@effect("AL", "AL-FICA-ITEMIZED", "model_bug", text="""
-    Alabama lets a resident itemize on Schedule A independently of the federal return, and Schedule A line 6 deducts
-    'the FICA tax (Social Security and Medicare) withheld on your income by your employer' (2025 Form 40 booklet,
-    Schedule A instructions, 'Taxes (Other than Federal Income Tax) You CAN Deduct', p.18; https://www.revenue.
-    alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf). Mortgage interest and real estate taxes are also
-    Schedule A items.
-    Employee FICA on $80k+ of wages exceeds the $5,000 MFJ standard deduction, so every wage year itemizes. AL.json
-    has only standard_deduction_mfj = 5000 and its unmodeled list does not mention itemizing; docs/RULES.md section 4
-    drops itemized deductions because 'the standard deduction always wins here', which is false for Alabama. For
-    this household (wages $180k-$185k in 2026-28): FICA alone gives $13,770-$14,153 instead of $5,000, Alabama
-    tax overstated by $439-$458/yr; with the ~$5.5k-$6.2k of mortgage interest the household pays in those years
-    (outside the oracle interface) ~$720-$750/yr; small or 0 once wages stop. Delta = employee Social Security +
-    Medicare (incl. Additional Medicare Tax, a FICA tax under IRC 3101(b)(2), never reached by this household)
-    minus the standard deduction, when larger.""")
-def _al_fica(x):
-    fica = x.o["payroll_tax_employee"] + x.o["additional_medicare_tax"]
-    std = x.st["stdAmt"]
-    return {"ti": -(fica - std)} if fica > std else None
-
 
 @effect("AL", "AL-NIIT-DEDUCTION", "simplification", text="""
     Alabama's federal income tax deduction (Form 40 line 12) includes the net investment income tax (Federal Income
@@ -121,65 +84,10 @@ def _az_senior(x):
 
 # ---------------------------------------------------------------- Colorado
 
-CO_SS_FULL_AGI_JOINT = F(95000)   # C.R.S. 39-22-104(4)(f), TY2025+: full SS subtraction at 55-64 if AGI <= $95,000
-
-
-def _co_parts(x):
-    """(bug delta, documented delta) of Colorado taxable income per the pension/annuity + Social Security rules."""
-    tss = _tss_pp(x)
-    agi = x.o["agi"]
-    bug = doc = F(0)
-    for p in P:
-        age = x.ages[p]
-        if age < 55:
-            continue
-        cap = F(24000) if age >= 65 else F(20000)
-        pens = _ret(x, p)
-        model = tss[p] + min(pens, cap)                       # model: SS fully exempt + separate pension cap
-        if age >= 65 or agi <= CO_SS_FULL_AGI_JOINT:
-            law = tss[p] + min(pens, max(F(0), cap - tss[p]))  # SS in full, but it uses up the cap
-            bug += model - law
-        else:
-            law = min(tss[p] + pens, F(20000))               # 55-64 above $95k: SS only within the $20k cap
-            doc += model - law
-    return bug, doc
-
-
-def _co_positive(x, which):
-    bug, doc = _co_parts(x)
-    if x.ti > 0:
-        d = bug if which == "bug" else doc
-        return {"ti": d} if d else None
-    raw = _raw_ti(x)                                         # model's taxable income floored at 0: start below 0
-    if which == "bug":
-        d = max(F(0), raw + bug) - x.ti
-    else:
-        d = max(F(0), raw + bug + doc) - max(F(0), raw + bug)
-    return {"ti": d} if d else None
-
-
-@effect("CO", "CO-SS-USES-PENSION-CAP", "model_bug", text="""
-    Colorado's Social Security subtraction (full amount at 65+, and at 55-64 when AGI <= $95,000 joint) is part of
-    the pension and annuity subtraction: 'Any subtraction claimed for Social Security benefits will reduce the
-    subtraction an individual can claim for any other pension and annuity income' (CDOR Income Tax Topics: Social
-    Security, Pensions, and Annuities, rev. Jan 2025, p.3; C.R.S. 39-22-104(4)(f)). CO.json encodes Social
-    Security as 'exempt' plus a separate $20,000/$24,000 per-person pension cap, and its unmodeled list calls the
-    65+ case exact ('exact in 2031, when Jill is 65'). Per person with taxable SS t and pension/IRA income y the
-    model subtracts t + min(y, cap), the statute t + min(y, max(0, cap - t)). For this household: 2031-32, Jill
-    65 with ~$12,750 taxable SS and her pension -> subtraction overstated by ~$10,750, Colorado tax understated by
-    ~$400-$470/yr; from 2033 Jack's taxable SS (> $24,000) also wipes out his $24,000 cap on IRA withdrawals and
-    conversions -> ~$35,000 overstated, ~$1,300-$1,550/yr (4.4%, less under the 2027+ Amendment 87 bands).""")
-def _co_bug(x):
-    return _co_positive(x, "bug")
-
-
-@effect("CO", "CO-SS-55-64-AGI-TEST", "simplification", text="""
-    C.R.S. 39-22-104(4)(f) (TY2025+): a spouse aged 55-64 subtracts Social Security in full only if AGI <=
-    $95,000 (joint); above that the taxable benefits share his/her $20,000 pension cap (CDOR Income Tax Topics:
-    Social Security, Pensions, and Annuities, Jan 2025, p.3). CO.json unmodeled: 'File treats SS as fully exempt,
-    overstating subtractions by up to ~$880/yr in 2028-2030 when AGI > $95k'.""")
-def _co_doc(x):
-    return _co_positive(x, "doc")
+# Social Security and the pension cap (C.R.S. 39-22-104(4)(f)): the model subtracts taxable Social Security in full and
+# reduces each spouse's cap by it (`cap_less_social_security`), which is the statute whenever a spouse's taxable
+# Social Security is at most the cap. Only a spouse 55-64 with AGI above $95,000 and taxable benefits above $20,000
+# differs (CO.json unmodeled item 2): no grid case or year before 2033 has one, so no effect is registered.
 
 
 @effect("CO", "CO-SENIOR-DEDUCTION", "simplification", text="""
@@ -306,38 +214,23 @@ def _ct_conv(x):
 DC_PE_BASIC_STD_GAP = F(650)   # see DC-PE-STANDARD-DEDUCTION
 
 
-def _dc_income(x) -> dict:
-    """Each spouse's DC AGI: federal AGI items of that spouse, Social Security excluded (DC exempts it)."""
-    qd, lt = _qd_lt(x)
-    return {p: _earn(x, p) + _ret(x, p) + qd[p] + lt[p] for p in P}
+def _dc_tax_at(x, extra_ded: F = F(0), by_case: bool = False) -> F:
+    """D-40 Calculation J: the rate schedule applied to each spouse's part of the taxable income, split as evenly as
+    the spouses' own DC incomes allow (the model's `splitBrackets`, via `Ctx.bracket_tax`), with `extra_ded` more
+    deduction. `by_case`: dividends and gains owned as in the grid case (all Jack's), else half each."""
+    return x.bracket_tax(x.ti - extra_ded, by_case)
 
 
-def _dc_law(x, extra_ded=F(0)) -> F:
-    """D-40 line 20: joint return, or Calculation J (separately on the same return, deduction allocated freely)."""
-    brs = x.st["brackets"]
-    inc = _dc_income(x)
-    total = inc["jack"] + inc["jill"] - x.st["deduction"] - extra_ded
-    if total <= 0:
-        return F(0)
-    joint = sched(brs, total)
-    if min(inc.values()) <= 0:                       # both spouses must have income
-        return joint
-    lo, hi = max(F(0), total - inc["jill"]), min(inc["jack"], total)
-    a = min(max(total / 2, lo), hi)                  # schedule is convex: split taxable income as evenly as allowed
-    return min(joint, sched(brs, a) + sched(brs, total - a))
-
-
-@effect("DC", "DC-SEPARATE-ON-SAME-RETURN", "model_bug", text="""
-    DC lets a married couple file separately on the same return (2025 D-40 booklet, filing status instructions:
-    'Using this filing status may reduce the amount of tax you owe by allowing each spouse ... to take advantage of
-    lower tax brackets'; Schedule S Calculation J: each spouse's own federal AGI, and the standard deduction 'You may
-    allocate this amount as you wish'), each spouse using the full rate schedule (D.C. Code 47-1806.03). The
-    model taxes the couple's combined income on one schedule and DC.json does not mention the option. For this
-    household: wage years 2026-2028 (two earners) -> DC tax overstated by ~$1,600/yr; 2031+ (Jill's $22k-24k
-    pension) ~$750-800/yr; 0 when only Jack has DC-taxable income. Delta = min(joint, best separate split) - joint,
-    with the published $30,000 basic deduction plus $1,650 per spouse 65+.""")
-def _dc_sep(x):
-    d = _dc_law(x) - x.o["state_income_tax"]
+@effect("DC", "DC-INVESTMENT-INCOME-OWNER", "simplification", text="""
+    DC taxes each spouse separately on the same return (D.C. Code 47-1806.03, Calculation J) and a spouse's tax
+    cannot be reduced by income the other spouse owns. The model's split of the taxable income (DC.json
+    `spouses_taxed_separately`) gives each spouse half of the dividends and long-term gains (SCHEMA.md 50/50
+    convention, DC.json unmodeled); the grid case gives all of them to Jack (INTERFACE.md: a bare number belongs to the
+    first person). For this household the taxable accounts are individual (about 60/40 Jack/Jill, household.json).
+    Not a law difference: an input-attribution difference, only when Jill's other DC income is smaller than half
+    of the taxable income. Delta = DC tax with the case's ownership minus with half each.""")
+def _dc_owner(x):
+    d = _dc_tax_at(x, by_case=True) - _dc_tax_at(x)
     return {"tax": d} if abs(d) > F(1, 100) else None
 
 
@@ -346,9 +239,10 @@ def _dc_sep(x):
     is $30,000 for married filing jointly and for married filing separately on a combined return (COLA only from
     2027; D.C. Code 47-1801.04(44)). PolicyEngine uses $30,650 (DC taxable income $650 lower in every DC case of
     the grid, with or without spouses 65+), i.e. the 2025 $30,000 uprated like the federal standard deduction
-    (x 32,200/31,500, rounded down to $50). Delta = statutory DC tax with a $650 larger deduction minus without.""")
+    (x 32,200/31,500, rounded down to $50). Delta = statutory DC tax (spouses taxed separately, the case's
+    ownership of dividends and gains) with a $650 larger deduction minus without.""")
 def _dc_std(x):
-    d = _dc_law(x, DC_PE_BASIC_STD_GAP) - _dc_law(x)
+    d = _dc_tax_at(x, DC_PE_BASIC_STD_GAP, True) - _dc_tax_at(x, F(0), True)
     return {"tax": d} if abs(d) > F(1, 100) else None
 
 

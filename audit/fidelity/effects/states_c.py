@@ -11,14 +11,12 @@ import math
 from fractions import Fraction as F
 from pathlib import Path
 
-from leantax.compile_case import load, q
-from leantax.fidelity import sched
-from leantax.fidelity_effects import effect
+from fidelity.harness import sched
+from fidelity.effects import effect
+from fidelity.effects.premium import model_premium, pe_premiums
 
 PEOPLE = ("jack", "jill")
 ROOT = Path(__file__).resolve().parents[3]
-_MED = load(ROOT / "inputs/law/2026/medicare.json")
-_INFL = q(load(ROOT / "inputs/assumptions.json")["inflation"])
 
 
 # ---------------------------------------------------------------- shared helpers
@@ -37,30 +35,6 @@ def _fagi_pp(x) -> dict:
     out = {p: x.wages[p] - x.k401[p] - x.hsa[p] + x.pension[p] + x.ira[p] + t[p] for p in PEOPLE}
     out["jack"] += x.conv + x.qd + x.lt
     return out
-
-
-def _partb_tier_premium(x) -> F:
-    """Annual Medicare Part B premium per enrollee that PolicyEngine imputes for a person 65+ (premiums are not
-    an input of the case): the CMS 2026 premium of the IRMAA tier (inputs/law/2026/medicare.json) for the MAGI
-    of two years earlier (SSA POMS HI 01101.020, docs/RULES.md section 5), which a one-year case does not give and is
-    estimated as this year's MAGI deflated by two years of inflation (inputs/assumptions.json)."""
-    magi = x.o["agi"] / (1 + _INFL) ** 2
-    k = 0
-    for i, (thr, inc) in enumerate(zip(_MED["irmaa_thresholds_mfj"], _MED["threshold_inclusive"])):
-        if (magi >= thr) if inc else (magi > thr):
-            k = i + 1
-    return q(_MED["part_b_monthly_by_tier"][k]) * 12
-
-
-def _premiums_pp(x) -> dict:
-    prem = _partb_tier_premium(x)
-    return {p: (prem if x.ages[p] >= 65 else F(0)) for p in PEOPLE}
-
-
-PREMIUM_NOTE = """The premium is the Medicare Part B premium of each spouse 65+ (CMS 2026 amount, $202.90/month,
-    or the IRMAA tier for the MAGI of two years earlier, estimated as this year's MAGI deflated by two years of
-    inflation): PolicyEngine imputes it, the case does not give it. The household pays these premiums from the
-    year a spouse turns 65 (docs/RULES.md section 5: Part B by IRMAA tier plus Part D IRMAA)."""
 
 
 # ================================================================ Minnesota
@@ -173,11 +147,18 @@ def _mn_marriage(x):
 
 # ================================================================ Missouri
 
-def _mo_premium_pp(x) -> dict:
-    """RSMo 143.121.7 / Form 5695: qualified health insurance premiums; premiums withheld from Social Security
-    count only in the taxable share of the benefits (Form 5695 lines 1-5), the total is limited to federal
-    taxable income (lines 15-16) and allocated to the spouse who paid them (line 9)."""
-    prem = _premiums_pp(x)
+def _model_premiums_pp(x) -> dict:
+    """The model's household premiums (Part B + D) split evenly between the spouses 65+."""
+    n = x.n_age(65)
+    return {p: (model_premium(x) / n if x.ages[p] >= 65 else F(0)) for p in PEOPLE}
+
+
+def _mo_premium_pp(x, prem=None) -> dict:
+    """RSMo 143.121.7 / Form 5695: qualified health insurance premiums (default: PolicyEngine's, as the oracle's
+    number is the target); premiums withheld from Social Security count only in the taxable share of the benefits
+    (Form 5695 lines 1-5), the total is limited to federal taxable income (lines 15-16) and allocated to the spouse
+    who paid them (line 9)."""
+    prem = pe_premiums(x) if prem is None else prem
     share = x.o["taxable_social_security"] / x.ss if x.ss else F(0)
     pp = {p: prem[p] * (share if x.ss_pp[p] > 0 else 1) for p in PEOPLE}
     tot = sum(pp.values())
@@ -218,30 +199,45 @@ def _mo_fed_ded(x) -> F:
     return min(F(10000), _mo_fed_rate(moagi) * max(F(0), x.o["federal_income_tax"] - _fed_credits(x)))
 
 
+def _mo_model_sub(x) -> F:
+    """What the model subtracts for premiums (`premDed` x premiums not paid from HSAs)."""
+    return x.st["premDed"] * model_premium(x)
+
+
 def _mo_ti_exact(x) -> F:
-    return max(F(0), x.ti - sum(_mo_premium_pp(x).values()) - _mo_fed_ded(x))
+    """Missouri taxable income under the statute (PolicyEngine's premiums): the model's, with its premium
+    subtraction replaced by the statutory one, less the federal income tax deduction."""
+    return max(F(0), x.ti + _mo_model_sub(x) - sum(_mo_premium_pp(x).values()) - _mo_fed_ded(x))
 
 
-@effect("MO", "MO-COMBINED-RETURN-PER-SPOUSE", "model_bug", text="""
+def _mo_dti(x, d):
+    """Change of the model's floored taxable income when the unfloored one moves by d (MO: no phase-out)."""
+    d = F(d)
+    raw = x.o["state_base_floored"] - x.st["deduction"]
+    new = max(F(0), raw + d) - max(F(0), raw)
+    return {"ti": new} if new else None
+
+
+@effect("MO", "MO-COMBINED-RETURN-RATIO", "simplification", text="""
     RSMo 143.031.2-3 (Form MO-1040 lines 5-7 and 26-30): on a combined return each spouse's Missouri taxable
-    income is the couple's taxable income times that spouse's share of Missouri AGI, the tax of each spouse is
-    computed on the rate schedule, and the combined tax is the sum. The model applies the schedule once to the
-    joint taxable income (MO.json: one bracket list, nothing in unmodeled or docs/RULES.md), losing one set of
-    the lower brackets ($1,348 at 0%, then 2% ... 4.5%): MO tax overstated by up to $180.63/yr (2026 brackets),
-    the full amount whenever both spouses' shares exceed $9,436 - every wage year (both work) and every year from
-    2031 (Jill's pension), ~$150 in 2029-2030 (Jill's share = her taxable SS only). Computed at the statutory
-    taxable income, with the exact (unrounded) statutory proportions; the form rounds them to whole percent.""")
+    income is the couple's taxable income times that spouse's share of Missouri AGI, and the tax is the sum of
+    the schedule applied to each. A share is a ratio of two plan-dependent values, which the model's program
+    (var, lin, relu, step, gate) cannot compute; MO.json `brackets_doubled_for_combined_return` uses 2 x
+    schedule(TI / 2) instead, i.e. every bracket bound doubled. That is exact when each spouse's share of taxable
+    income is above the top bracket start ($9,436, the schedule then being linear), and otherwise at most
+    $181/yr too low. Computed at the statutory taxable income, with the exact (unrounded) statutory shares; the
+    form rounds them to whole percent. Delta = sum of the schedule on each spouse's share - the doubled schedule.""")
 def _mo_split(x):
     ti = _mo_ti_exact(x)
     if ti <= 0:
         return None
-    a = _mo_agi_pp(x)
-    if a["jill"] <= 0 or a["jack"] <= 0:
-        return None
+    a = {p: max(F(0), v) for p, v in _mo_agi_pp(x).items()}      # a spouse without Missouri AGI has no share
     tot = a["jack"] + a["jill"]
-    brs = x.st["brackets"]
+    if tot <= 0:
+        return None
+    brs = [(F(lo) / 2, r) for lo, r in x.st["brackets"]]       # the statutory schedule (the model's, bounds halved)
     split = sum(sched(brs, ti * a[p] / tot) for p in PEOPLE)
-    d = split - sched(brs, ti)
+    d = split - sched(x.st["brackets"], ti)
     return {"tax": d} if d else None
 
 
@@ -257,17 +253,28 @@ def _mo_fed(x):
     return {"ti": -d} if d and x.ti > 0 else None
 
 
-@effect("MO", "MO-HEALTH-PREMIUM-SUBTRACTION", "model_bug", text="""
-    RSMo 143.121.7 and Form MO-A line 13 / Form 5695: 100% of qualified health insurance premiums (any policy
-    primarily providing health care coverage, incl. Medicare premiums) included in federal taxable income are
-    subtracted; premiums withheld from Social Security only in the taxable share of the benefits (85% here), the
-    total limited to federal taxable income. MO.json has no such subtraction and neither its unmodeled list nor
-    docs/RULES.md mentions it, although the model itself charges the household Medicare premiums (RULES section 5):
-    MO tax overstated by ~4.7% x premiums = ~$114/yr per spouse on Medicare at the base premium (Jack from 2028,
-    both from 2031: ~$115-$230/yr; more in IRMAA years, plus Part D IRMAA). """ + PREMIUM_NOTE)
-def _mo_premium(x):
-    d = sum(_mo_premium_pp(x).values())
-    return {"ti": -d} if d and x.ti > 0 else None
+@effect("MO", "MO-PREMIUM-TAXABLE-SHARE", "simplification", text="""
+    RSMo 143.121.7 and Form MO-A line 13 / Form 5695: 100% of qualified health insurance premiums (incl. Medicare
+    premiums) are subtracted, but premiums withheld from Social Security only in the taxable share of the benefits,
+    the total limited to federal taxable income. The model subtracts 17/20 (85%, the top taxable share of benefits)
+    of the premiums not paid from HSAs (MO.json `medicare_premium_deduction`): too little when no benefits are
+    paid (premiums paid directly, 100% deductible), too much when the taxable share is below 85% and the premiums
+    are withheld. At most 4.7% x 15% of the premiums (~$17 per enrollee) one way, and 4.7% x premiums x (85% -
+    share) the other. Delta = statutory subtraction of the model's premiums - the model's 85%.""")
+def _mo_premium_share(x):
+    d = sum(_mo_premium_pp(x, _model_premiums_pp(x)).values()) - _mo_model_sub(x)
+    return _mo_dti(x, -d) if d else None
+
+
+@effect("MO", "MO-PE-PART-B-ONLY", "oracle_quirk", text="""
+    The Missouri premium subtraction is of premiums actually paid. The model charges the household's Medicare Part
+    B and Part D premiums at the IRMAA tier of this year's AGI (the one-year case has no MAGI of two years
+    earlier); PolicyEngine imputes only the Part B premium, at the tier of this year's AGI deflated by two years of
+    inflation (the case gives no premiums). Delta = statutory subtraction of PolicyEngine's premiums - of the
+    model's.""" )
+def _mo_pe_premium(x):
+    d = sum(_mo_premium_pp(x).values()) - sum(_mo_premium_pp(x, _model_premiums_pp(x)).values())
+    return _mo_dti(x, -d) if d else None
 
 
 @effect("MO", "MO-PE-NIIT-IN-FEDERAL-TAX-DEDUCTION", "oracle_quirk", text="""
@@ -288,22 +295,19 @@ def _mo_niit(x):
 
 # ================================================================ Mississippi
 
-@effect("MS", "MS-SPOUSE-COLUMNS", "simplification", text="""
+@effect("MS", "MS-INVESTMENT-INCOME-OWNER", "simplification", text="""
     Miss. Code 27-7-5 and Form 80-100 instructions (line 17, Tax Computation Schedule): on a combined return each
-    spouse's column is taxed separately when both are positive, so each spouse has the $10,000 zero bracket, and
-    the exemptions and deductions 'may be divided in any manner you choose'. Documented in MS.json unmodeled
-    ('overstates tax by up to $400/yr when both spouses have taxable income'): the best division shelters
-    min(taxable income - $10,000, $10,000, the smaller spouse's Mississippi income) at the 4% rate.""")
-def _ms_columns(x):
-    inc = {p: x.wages[p] - x.k401[p] - x.hsa[p] for p in PEOPLE}   # pensions, IRAs, conversions, SS: exempt
-    inc["jack"] += x.qd + x.lt
-    brs = x.st["brackets"]
-    zb, rate = F(brs[1][0]), F(brs[1][1])
-    small = min(inc.values())
-    if small <= 0:
-        return None
-    sheltered = min(max(F(0), x.ti - zb), zb, small)
-    return {"tax": -rate * sheltered} if sheltered > 0 else None
+    spouse's column is taxed separately, so each spouse has the $10,000 zero bracket, and the exemptions and
+    deductions 'may be divided in any manner you choose'. The model does this (MS.json `spouses_taxed_separately`):
+    it splits taxable income as evenly as the spouses' own Mississippi income allows. Pensions, IRAs, conversions
+    and Social Security are exempt, so a spouse's Mississippi income is wages less 401(k) and HSA contributions
+    plus his or her dividends and gains. The model gives each spouse half of the dividends and long-term gains
+    (SCHEMA.md 50/50 convention, MS.json unmodeled); the grid case gives all of them to Jack (INTERFACE.md: a bare
+    number belongs to the first person). Not a law difference: an input-attribution difference. Delta =
+    Mississippi tax with the case's ownership minus with half each.""")
+def _ms_owner(x):
+    d = x.bracket_tax(x.ti, True) - x.bracket_tax(x.ti)
+    return {"tax": d} if abs(d) > F(1, 100) else None
 
 
 # ================================================================ Montana
@@ -487,20 +491,6 @@ def _nj_28b(x) -> F:
     return max(F(0), min(unclaimed, room))
 
 
-@effect("NJ", "NJ-PENSION-EXCLUSION-CAP-ORDER", "model_bug", text="""
-    NJ-1040 line 28a (2026 instructions; N.J.S.A. 54A:6-10/-15): the exclusion is the lesser of line A (line-20a
-    pension/IRA/conversion income of the spouses 62+) and line B, where line B is $100,000 only for income up to
-    $100,000 and 50% / 25% OF LINE 20a (no $100,000 cap) for $100,001-$125,000 / $125,001-$150,000. NJ.json
-    encodes cap_per_person 100,000 (joint) with agi_tiers, so the model takes 50% / 25% of min(line 20a, 100,000)
-    and loses 50% / 25% of line 20a above $100,000. Not in NJ.json unmodeled or docs/RULES.md (the note even
-    describes the chart as '100% up to $100,000 ...'). For the household (2029-2030: IRA $40k + conversion $80k
-    = $120k on line 20a, NJ income ~$138k) the exclusion is $25,000 instead of $30,000: NJ tax overstated by
-    ~$276/yr. Delta = statutory line 28a minus the model's exclusion, both tested on federal AGI.""")
-def _nj_cap_order(x):
-    d = _nj_28a(x, x.o["agi"]) - _nj_model_excl(x)
-    return {"ti": -d} if d else None
-
-
 @effect("NJ", "NJ-PENSION-EXCLUSION-INCOME-TEST", "simplification", text="""
     NJ-1040 line 28a: the income test uses line 27 (NJ total income: no Social Security, HSA contributions not
     deducted), not federal AGI. Documented in NJ.json unmodeled ('The cliff test uses NJ total income (line 27),
@@ -521,22 +511,44 @@ def _nj_28b_eff(x):
     return {"ti": -d} if d and x.ti > 0 else None
 
 
-@effect("NJ", "NJ-MEDICAL-EXPENSES", "model_bug", text="""
+def _nj_line29(x) -> F:
+    """NJ-1040 line 29 here = line 27 less the statutory lines 28a and 28b."""
+    i27 = _nj_line27(x)
+    return max(F(0), i27 - _nj_28a(x, i27) - _nj_28b(x))
+
+
+def _nj_med(prem: F, base: F) -> F:
+    """Medical expenses above 2% of NJ gross income (N.J.S.A. 54A:3-3), floor from the model's `premFloorRate`."""
+    return max(F(0), prem - F(2, 100) * base)
+
+
+@effect("NJ", "NJ-MEDICAL-FLOOR-BASE", "simplification", text="""
     N.J.S.A. 54A:3-3 and NJ-1040 line 31 / Worksheet F (2026 instructions): unreimbursed medical expenses above 2%
     of NJ gross income (line 29) are deductible, explicitly including 'amounts paid as premiums under Part B of
-    Title XVIII of the Social Security Act'. NJ.json has no such deduction and neither its unmodeled list nor
-    docs/RULES.md mentions it, although the model charges the household Medicare premiums (RULES section 5). For
-    the household it matters once both spouses are on Medicare (2031: ~$4,900 of Part B premiums against 2% of
-    ~$160,000): NJ tax overstated by ~$100/yr, more in IRMAA years. Line 29 here = line 27 less the statutory
-    lines 28a and 28b. """ + PREMIUM_NOTE)
-def _nj_medical(x):
-    prem = sum(_premiums_pp(x).values())
+    Title XVIII of the Social Security Act'. NJ taxes HSA contributions (it does not recognize HSAs), so premiums
+    paid from an HSA are deductible too. The model deducts the household's Medicare premiums above 2% of its
+    income after the pension exclusions (NJ.json `medical_expense_floor_rate`); line 29 is that income less the
+    statutory lines 28a and 28b, and the model's exclusions differ from them (NJ-PENSION-EXCLUSION-INCOME-TEST and
+    NJ-OTHER-RETIREMENT-EXCLUSION), which moves the 2% floor by 2% of the difference. Delta = the model's premiums
+    above 2% of line 29, minus above 2% of the model's income.""")
+def _nj_floor_base(x):
+    prem = model_premium(x)
     if not prem or x.ti <= 0:
         return None
-    i27 = _nj_line27(x)
-    a28 = _nj_28a(x, i27)
-    line29 = max(F(0), i27 - a28 - _nj_28b(x))
-    d = max(F(0), prem - F(2, 100) * line29)
+    d = _nj_med(prem, _nj_line29(x)) - _nj_med(prem, x.o["state_base_floored"])
+    return {"ti": -d} if d else None
+
+
+@effect("NJ", "NJ-PE-PART-B-ONLY", "oracle_quirk", text="""
+    The medical expense deduction counts premiums actually paid. The model charges the household's Medicare Part B
+    and Part D premiums at the IRMAA tier of this year's AGI (the one-year case has no MAGI of two years earlier);
+    PolicyEngine imputes only the Part B premium, at the tier of this year's AGI deflated by two years of
+    inflation (the case gives no premiums). Delta = the deduction for PolicyEngine's premiums minus the deduction
+    for the model's premiums, both above 2% of line 29.""")
+def _nj_pe_premium(x):
+    if x.ti <= 0:
+        return None
+    d = _nj_med(sum(pe_premiums(x).values()), _nj_line29(x)) - _nj_med(model_premium(x), _nj_line29(x))
     return {"ti": -d} if d else None
 
 

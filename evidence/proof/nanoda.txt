@@ -1,4 +1,0 @@
-ok Proofs.StayCa.optimal: Checked 8850 declarations with no typechecker errors (1922 s, export 73M)
-ok Proofs.HighGainShock.optimal: Checked 10670 declarations with no typechecker errors (2902 s, export 89M)
-ok Proofs.Free1Move.optimal: Checked 10804 declarations with no typechecker errors (3351 s, export 102M)
-ok Proofs.MultiMoveCol.optimal: Checked 18187 declarations with no typechecker errors (9599 s, export 293M)

@@ -157,6 +157,8 @@ def state_year(code: str, st: dict | None, t: int, year: int, ages: dict, fedy: 
         "ltcgExcl": "0", "fedDedRate": "0", "fedDedCap": None, "deduction": "0", "stdAmt": "0",
         "stdPhaseThr": None, "stdPhaseRate": "0", "brackets": [], "recaptures": [],
         "credits": "0", "creditPhaseThr": None, "creditPhaseRate": "0", "ltcgSurtax": None,
+        "itemizeFica": False, "splitBrackets": False, "premDed": "0", "premFloorRate": None,
+        "recapOnStateAgi": False, "recapTiTest": False, "stdPhaseOnStateIncome": False,
         "sepLtcgExempt": s(r(sep["exemption"], ksep)) if sep else None,
         "sepLtcgBrackets": [[s(r(lo, ksep) if lo else F(0)), s(q(rt))] for lo, rt in sep["brackets"]] if sep else [],
         "wageTaxRate": s(q(wt["rate"])) if wt else "0",
@@ -195,7 +197,13 @@ def state_year(code: str, st: dict | None, t: int, year: int, ages: dict, fedy: 
             "capRedThr": None if not cp else s(r(cp["agi_threshold"], ki)),
             "capRedRate": "0" if not cp else s(q(cp["reduction_per_dollar"])),
             "tiers": tiers,
+            "capLessSS": bool(e.get("cap_less_social_security", False)),
+            "tiersOnTotal": bool(e.get("agi_tiers_on_total_income", False)),
         })
+        if excls[-1]["capLessSS"] and (cp or e.get("cap_per_person") is None):
+            raise ValueError(f"{code}: cap_less_social_security needs a constant cap_per_person")
+        if excls[-1]["tiersOnTotal"] and not excls[-1]["jointCap"]:
+            raise ValueError(f"{code}: agi_tiers_on_total_income needs joint_cap")
     ded = st["deductions"]
     std = ded["standard_deduction_mfj"]
     n65 = n65_at(ded.get("senior_age", 65))
@@ -209,6 +217,13 @@ def state_year(code: str, st: dict | None, t: int, year: int, ages: dict, fedy: 
         + n65_at(cr.get("senior_age", 65)) * r(cr.get("senior_credit_per_person", 0), kc)
     ph = cr.get("phaseout")
     fdd = base.get("federal_income_tax_deduction")
+    split = bool(st.get("spouses_taxed_separately", False))
+    if split and any(x["jointCap"] for x in excls):
+        raise ValueError(f"{code}: spouses_taxed_separately cannot be combined with a joint cap")
+    brs = [[s(r(lo, kb) if lo else F(0)), s(q(rt))] for lo, rt in st["brackets_mfj"]]
+    if st.get("brackets_doubled_for_combined_return"):
+        # RSMo 143.031: 2 x schedule(TI / 2) = every bracket bound doubled
+        brs = [[s(2 * F(lo)), rt] for lo, rt in brs]
     krec = factor("recapture", "brackets")
     sur = st.get("ltcg_surtax")
     out.update({
@@ -223,7 +238,15 @@ def state_year(code: str, st: dict | None, t: int, year: int, ages: dict, fedy: 
         "stdAmt": s(std_amt),
         "stdPhaseThr": None if not sp else s(r(sp["agi_threshold"], kd)),
         "stdPhaseRate": "0" if not sp else s(q(sp["reduction_per_dollar"])),
-        "brackets": [[s(r(lo, kb) if lo else F(0)), s(q(rt))] for lo, rt in st["brackets_mfj"]],
+        "brackets": brs,
+        "itemizeFica": bool(base.get("itemize_fica", False)),
+        "splitBrackets": split,
+        "premDed": s(q(base.get("medicare_premium_deduction", "0"))),
+        "premFloorRate": None if base.get("medical_expense_floor_rate") is None
+        else s(q(base["medical_expense_floor_rate"])),
+        "recapOnStateAgi": bool(st.get("recapture_on_state_agi", False)),
+        "recapTiTest": bool(st.get("recapture_taxable_income_test", False)),
+        "stdPhaseOnStateIncome": bool(sp and sp.get("tested_on") == "state_income"),
         "recaptures": [[s(r(x["agi_threshold"], krec)), [s(q(x["rate"])), s(r(x["cap"], krec))]]
                        for x in st.get("recapture", [])],
         "credits": s(credits),
@@ -239,7 +262,13 @@ def state_year(code: str, st: dict | None, t: int, year: int, ages: dict, fedy: 
 
 def social_security(hh: dict, year: int, t: int, infl: F, limits: dict, index: bool,
                     working: bool = True) -> F:
-    total = F(0)
+    return sum(social_security_by_owner(hh, year, t, infl, limits, index, working).values(), F(0))
+
+
+def social_security_by_owner(hh: dict, year: int, t: int, infl: F, limits: dict, index: bool,
+                             working: bool = True) -> dict:
+    """Benefits received in `year`, per owner (the household total is their sum)."""
+    total = {o: F(0) for o in PEOPLE}
     for b in hh["social_security"]:
         p = hh["people"][b["owner"]]
         fra_months = 67 * 12  # full retirement age 67 for anyone born 1960 or later
@@ -266,7 +295,7 @@ def social_security(hh: dict, year: int, t: int, infl: F, limits: dict, index: b
                 wages *= F(p["birth_month"] - 1, 12)
             withheld = max(F(0), wages - limit) / (3 if at_fra else 2)
             gross = max(F(0), gross - withheld)
-        total += gross
+        total[b["owner"]] += gross
     return total
 
 
@@ -285,13 +314,40 @@ def mortgage_payment(m: dict, year: int) -> F:
     return cents(pmt) * 12 if m["start_year"] <= year < m["start_year"] + m["term_years"] else F(0)
 
 
+def mortgage_interest(m: dict, year: int) -> F:
+    """Interest paid in `year`: monthly amortization from January of `start_year`, interest rounded to cents each
+    month, the level payment of `mortgage_payment`."""
+    r = q(m["rate"]) / 12
+    n = m["term_years"] * 12
+    pmt = cents(q(m["principal"]) * r / (1 - 1 / (1 + r) ** n))
+    bal, paid = q(m["principal"]), F(0)
+    for k in range(n):
+        interest = cents(bal * r)
+        if m["start_year"] + k // 12 == year:
+            paid += interest
+        bal -= pmt - interest
+    return paid
+
+
+# Whether the loan in `household.json` gives an itemizable deduction for a state that itemizes (Alabama). The file
+# gives no purpose for the $180,000 loan; its principal equals the value of the "vacation condo" in
+# `constant_terminal_items`, so it is a loan on a second property whose use (second home or rental) is not stated.
+# Interest on it is not shown to be home-acquisition debt on a qualified residence (IRC 163(h)(3)), so it is left out.
+MORTGAGE_INTEREST_ITEMIZABLE = False
+
+
+def ss_share_jack(by_owner: dict) -> F:
+    tot = sum(by_owner.values(), F(0))
+    return by_owner["jack"] / tot if tot else F(0)
+
+
 # ---------------------------------------------------------------- main
 
-def compile_case(scenario_path: Path, allow_missing: bool = False) -> dict:
+def compile_case(scenario_path: Path, allow_missing: bool = False, inputs: Path = ROOT / "inputs") -> dict:
     sc = load(scenario_path)
-    hh = load(ROOT / "inputs/household.json")
-    asm = load(ROOT / "inputs/assumptions.json")
-    law = ROOT / "inputs/law/2026"
+    hh = load(inputs / "household.json")
+    asm = load(inputs / "assumptions.json")
+    law = inputs / "law/2026"
     fed = load(law / "federal.json")
     med = load(law / "medicare.json")
     states = {}
@@ -304,7 +360,7 @@ def compile_case(scenario_path: Path, allow_missing: bool = False) -> dict:
             missing.append(c)
     if missing and not allow_missing:
         raise SystemExit(f"missing state files: {missing}")
-    col_path = ROOT / "inputs/law/col_rpp.json"
+    col_path = inputs / "law/col_rpp.json"
     rpp = {c: q(v) for c, v in load(col_path)["rpp"].items()} if col_path.exists() else {}
     home = hh["home_state"]
     infl = q(asm["inflation"])
@@ -320,6 +376,12 @@ def compile_case(scenario_path: Path, allow_missing: bool = False) -> dict:
         shock = sc.get("shock")
         on65 = {p: ages[p] >= 65 for p in PEOPLE}
         by = hh["by_year"]
+        tied = year in sc.get("wages_tied_to_home", [])
+        ss_work = social_security_by_owner(hh, year, t, infl, fed["retirement_earnings_test"], idx)
+        ss_none = social_security_by_owner(hh, year, t, infl, fed["retirement_earnings_test"], idx, False)
+        if tied and ss_share_jack(ss_work) != ss_share_jack(ss_none):
+            raise SystemExit(f"{year}: wages tied to the home state and Jack's share of benefits differs with and "
+                             "without wages; the state program has one constant share per year")
         years.append({
             "year": year,
             "fed": fedy,
@@ -329,12 +391,14 @@ def compile_case(scenario_path: Path, allow_missing: bool = False) -> dict:
             "k401Jack": s(q(by["k401"]["jack"][t])), "k401Jill": s(q(by["k401"]["jill"][t])),
             "hsaCJack": s(q(by["hsa_contrib"]["jack"][t])), "hsaCJill": s(q(by["hsa_contrib"]["jill"][t])),
             "pensionJack": s(pension(hh, "jack", year)), "pensionJill": s(pension(hh, "jill", year)),
-            "ss": s(social_security(hh, year, t, infl, fed["retirement_earnings_test"], idx)),
-            "ssNoWages": s(social_security(hh, year, t, infl, fed["retirement_earnings_test"], idx, False)),
+            "ss": s(sum(ss_work.values(), F(0))),
+            "ssNoWages": s(sum(ss_none.values(), F(0))),
+            "ssShareJack": s(ss_share_jack(ss_work)),
             "mortgage": s(mortgage_payment(hh["mortgage"], year)),
+            "mortgageInterest": s(mortgage_interest(hh["mortgage"], year) if MORTGAGE_INTEREST_ITEMIZABLE else F(0)),
             "spending": s(cents(q(asm["spending_floor_2026"]) * (1 + infl) ** t)),
             "moveCost": s(cents(q(asm["move_cost_2026"]) * (1 + infl) ** t)),
-            "wagesTied": year in sc.get("wages_tied_to_home", []),
+            "wagesTied": tied,
             "shockProceeds": s(q(shock["proceeds"]) if shock and shock["year"] == year else F(0)),
             "shockGain": s(q(shock["proceeds"]) - q(shock["basis"]) if shock and shock["year"] == year else F(0)),
             "n65": sum(1 for p in PEOPLE if on65[p]),
@@ -370,8 +434,9 @@ def main(argv=None):
     ap.add_argument("scenario")
     ap.add_argument("-o", "--out", required=True)
     ap.add_argument("--allow-missing", action="store_true", help="dev only: treat missing state files as no-tax")
+    ap.add_argument("--inputs", type=Path, default=ROOT / "inputs", help="folder to read instead of inputs/")
     a = ap.parse_args(argv)
-    case = compile_case(Path(a.scenario), a.allow_missing)
+    case = compile_case(Path(a.scenario), a.allow_missing, a.inputs)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     with open(a.out, "w") as fh:
         json.dump(case, fh, separators=(",", ":"))

@@ -66,35 +66,35 @@
     true
    ],
    "tag": "WWWWWW",
-   "bounds_time_s": 0.46656179428100586,
+   "bounds_time_s": 0.9727268218994141,
    "eps": {
-    "cols": 630,
-    "rows": 671,
-    "integers": 108,
-    "household_binaries": 85,
+    "cols": 718,
+    "rows": 790,
+    "integers": 142,
+    "household_binaries": 119,
     "state_block_binaries": 11,
     "state_choice_binaries": 12,
     "highs": {
      "solver": "highs",
      "status": "Optimal",
-     "time_s": 1.825920820236206,
-     "obj_k": 1502.5430451135455,
-     "bound_k": 1502.5430451135455,
-     "gap": 0.0,
-     "nodes": 9,
-     "obj_usd": 1502543.0451135456,
-     "bound_usd": 1502543.0451135456
+     "time_s": 3.5604777336120605,
+     "obj_k": 1502.5430451135437,
+     "bound_k": 1502.54304636402,
+     "gap": 8.322399283928015e-10,
+     "nodes": 115,
+     "obj_usd": 1502543.0451135437,
+     "bound_usd": 1502543.04636402
     },
     "scip": {
      "solver": "scip",
      "status": "optimal",
-     "time_s": 4.729216575622559,
-     "obj_k": 1502.5430451135453,
-     "bound_k": 1502.5430451135453,
+     "time_s": 18.35240936279297,
+     "obj_k": 1502.5430451135467,
+     "bound_k": 1502.5430451135467,
      "gap": 0.0,
-     "nodes": 5,
-     "obj_usd": 1502543.0451135454,
-     "bound_usd": 1502543.0451135454
+     "nodes": 1803,
+     "obj_usd": 1502543.0451135468,
+     "bound_usd": 1502543.0451135468
     },
     "path": [
      "FL",
@@ -106,22 +106,22 @@
     ]
    },
    "closure": {
-    "cols": 630,
-    "rows": 671,
-    "integers": 108,
-    "household_binaries": 85,
+    "cols": 718,
+    "rows": 790,
+    "integers": 142,
+    "household_binaries": 119,
     "state_block_binaries": 11,
     "state_choice_binaries": 12,
     "highs": {
      "solver": "highs",
      "status": "Optimal",
-     "time_s": 1.5781257152557373,
-     "obj_k": 1502.5430451135508,
-     "bound_k": 1502.5430451135508,
-     "gap": 0.0,
-     "nodes": 11,
-     "obj_usd": 1502543.0451135507,
-     "bound_usd": 1502543.0451135507
+     "time_s": 5.276672840118408,
+     "obj_k": 1502.5430451135458,
+     "bound_k": 1502.5430463640212,
+     "gap": 8.322393230892088e-10,
+     "nodes": 152,
+     "obj_usd": 1502543.0451135458,
+     "bound_usd": 1502543.0463640213
     }
    }
   }
@@ -130,13 +130,13 @@
   {
    "pattern": "WWWWWW",
    "status": "problem is solved [optimal]",
-   "time_s": 0.018891096115112305,
-   "cmd": "/home/user/opt/soplex/bin/soplex --readmode=1 --solvemode=2 -f0 -o0 -X=/home/user/lean-tax/.work/search/high_gain_shock/work/polish_WWWWWW.sol /home/user/lean-tax/.work/search/high_gain_shock/work/polish_WWWWWW.lp",
+   "time_s": 0.05381464958190918,
+   "cmd": "soplex --readmode=1 --solvemode=2 -f0 -o0",
    "exact_violations": [],
    "lp_objective": "122841010358120348287424406532859020894476765291/81755401788730377111700000000000000000000",
    "lp_objective_usd": 1502543.0451135456
   }
  ],
  "best_pattern": "WWWWWW",
- "wall_s": 8.725391864776611
+ "wall_s": 28.427844762802124
 }
