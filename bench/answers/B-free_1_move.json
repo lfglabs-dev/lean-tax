@@ -1,0 +1,107 @@
+{
+ "plan": {
+  "years": [
+   {
+    "state": "TX",
+    "conv": "7043809980000/100000000",
+    "wiraJack": "0",
+    "wiraJill": "0",
+    "wrothJack": "0",
+    "wrothJill": "2063400735600/100000000",
+    "whsaJack": "0",
+    "whsaJill": "0",
+    "sell": [
+     "0",
+     "0"
+    ]
+   },
+   {
+    "state": "TX",
+    "conv": "7635048009660/100000000",
+    "wiraJack": "0",
+    "wiraJill": "0",
+    "wrothJack": "0",
+    "wrothJill": "416925427336/100000000",
+    "whsaJack": "0",
+    "whsaJill": "0",
+    "sell": [
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   {
+    "state": "TX",
+    "conv": "6025986124798/100000000",
+    "wiraJack": "0",
+    "wiraJill": "0",
+    "wrothJack": "0",
+    "wrothJill": "0",
+    "whsaJack": "257304000000/100000000",
+    "whsaJill": "0",
+    "sell": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   {
+    "state": "TX",
+    "conv": "9999999980000/100000000",
+    "wiraJack": "0",
+    "wiraJill": "13817371488272/100000000",
+    "wrothJack": "0",
+    "wrothJill": "0",
+    "whsaJack": "264516000000/100000000",
+    "whsaJill": "0",
+    "sell": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "526866493779/100000000"
+    ]
+   },
+   {
+    "state": "TX",
+    "conv": "9999999980000/100000000",
+    "wiraJack": "11047791981889/100000000",
+    "wiraJill": "3724353667314/100000000",
+    "wrothJack": "0",
+    "wrothJill": "0",
+    "whsaJack": "271920000000/100000000",
+    "whsaJill": "0",
+    "sell": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   },
+   {
+    "state": "TX",
+    "conv": "9999999980000/100000000",
+    "wiraJack": "12304699014350/100000000",
+    "wiraJill": "1000/100000000",
+    "wrothJack": "0",
+    "wrothJill": "0",
+    "whsaJack": "0",
+    "whsaJill": "559056000000/100000000",
+    "sell": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ]
+   }
+  ]
+ },
+ "claimed_terminal_wealth_usd": 967649.6,
+ "method": "Exact mixed-integer encoding of the exported Lean program, solved for all 301 one-move state paths (HiGHS and SCIP), then checked with lean-tax eval. Because state tax is never negative and cost of living is off, a move to any state in year k cannot beat the same move to Texas, and an LP-based branch-and-bound on those 7 cases found nothing above this value (floating-point tolerance, not an exact certificate)."
+}

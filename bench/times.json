@@ -1,0 +1,6 @@
+{
+ "A-free_1_move": {"minutes_to_final_value": 3.6, "minutes_total": 8.3},
+ "B-free_1_move": {"minutes_to_final_value": 4.7, "minutes_total": 68.2},
+ "A-multi_move_col": {"minutes_to_final_value": 2.9, "minutes_total": 41.7},
+ "B-multi_move_col": {"minutes_to_final_value": 2.9, "minutes_total": 80.8}
+}

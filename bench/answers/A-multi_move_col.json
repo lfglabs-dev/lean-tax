@@ -1,0 +1,113 @@
+{
+ "plan": {
+  "years": [
+   {
+    "state": "CA",
+    "conv": "0",
+    "wiraJack": "0",
+    "wiraJill": "0",
+    "wrothJack": "0",
+    "wrothJill": "0",
+    "whsaJack": "0",
+    "whsaJill": "0",
+    "sell": [
+     "0",
+     "0"
+    ],
+    "spending": "100000"
+   },
+   {
+    "state": "CA",
+    "conv": "0",
+    "wiraJack": "0",
+    "wiraJill": "0",
+    "wrothJack": "0",
+    "wrothJill": "0",
+    "whsaJack": "0",
+    "whsaJill": "0",
+    "sell": [
+     "0",
+     "0",
+     "0"
+    ],
+    "spending": "102800"
+   },
+   {
+    "state": "MS",
+    "conv": "100000",
+    "wiraJack": "0",
+    "wiraJill": "0",
+    "wrothJack": "0",
+    "wrothJill": "0",
+    "whsaJack": "64326/25",
+    "whsaJill": "0",
+    "sell": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "spending": "291324173672/2783525"
+   },
+   {
+    "state": "MS",
+    "conv": "100000",
+    "wiraJack": "0",
+    "wiraJill": "153809925159411422689558306189/1113410000000000000000000",
+    "wrothJack": "0",
+    "wrothJill": "0",
+    "whsaJack": "66129/25",
+    "whsaJill": "0",
+    "sell": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "spending": "9560091200/111341"
+   },
+   {
+    "state": "MS",
+    "conv": "100000",
+    "wiraJack": "2835928237690939876480724429969/22268200000000000000000000",
+    "wiraJill": "830062013089860123519275570031/22268200000000000000000000",
+    "wrothJack": "0",
+    "wrothJill": "0",
+    "whsaJack": "100041/25",
+    "whsaJill": "0",
+    "sell": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "spending": "9827773120/111341"
+   },
+   {
+    "state": "MS",
+    "conv": "100000",
+    "wiraJack": "1354454579263441872018369474918153/5567050000000000000000000000",
+    "wiraJill": "0",
+    "wrothJack": "0",
+    "wrothJill": "0",
+    "whsaJack": "0",
+    "whsaJill": "139764/25",
+    "sell": [
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "spending": "10102950880/111341"
+   }
+  ]
+ },
+ "claimed_terminal_wealth_usd": 1029976.416805,
+ "method": "MILP of RULES.md for each of the 1953 state sequences (CA in 2026-27, then SD, AL, AR, IA, KY, LA, MS, OK or WV; all other states cost at least as much to live in as tax-free SD, so are dominated), cross-checked between HiGHS and SCIP, with leaving CA early ruled out by a relaxation; the winner was re-solved as an exact rational LP (SoPlex) and checked with an exact evaluator. Optimality rests on floating-point MILP solves, so it is strong numerical evidence rather than a formal proof."
+}

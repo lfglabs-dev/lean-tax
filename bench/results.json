@@ -1,0 +1,82 @@
+[
+ {
+  "scenario": "free_1_move",
+  "agent": "A",
+  "legal": true,
+  "wealth_usd": "967649.598038",
+  "gap_usd": "0.000000",
+  "claimed_minus_real_usd": "0.000000",
+  "exactly_optimal": true,
+  "states": [
+   "FL",
+   "FL",
+   "FL",
+   "FL",
+   "FL",
+   "FL"
+  ],
+  "minutes_to_final_value": 3.6,
+  "minutes_total": 8.3,
+  "failed_requirements": []
+ },
+ {
+  "scenario": "free_1_move",
+  "agent": "B",
+  "legal": true,
+  "wealth_usd": "967649.597877",
+  "gap_usd": "0.000161",
+  "claimed_minus_real_usd": "0.002123",
+  "exactly_optimal": false,
+  "states": [
+   "TX",
+   "TX",
+   "TX",
+   "TX",
+   "TX",
+   "TX"
+  ],
+  "minutes_to_final_value": 4.7,
+  "minutes_total": 68.2,
+  "failed_requirements": []
+ },
+ {
+  "scenario": "multi_move_col",
+  "agent": "A",
+  "legal": true,
+  "wealth_usd": "1029976.416805",
+  "gap_usd": "0.000000",
+  "claimed_minus_real_usd": "0.000000",
+  "exactly_optimal": true,
+  "states": [
+   "CA",
+   "CA",
+   "MS",
+   "MS",
+   "MS",
+   "MS"
+  ],
+  "minutes_to_final_value": 2.9,
+  "minutes_total": 41.7,
+  "failed_requirements": []
+ },
+ {
+  "scenario": "multi_move_col",
+  "agent": "B",
+  "legal": true,
+  "wealth_usd": "1029976.416805",
+  "gap_usd": "0.000000",
+  "claimed_minus_real_usd": "0.003195",
+  "exactly_optimal": true,
+  "states": [
+   "CA",
+   "CA",
+   "MS",
+   "MS",
+   "MS",
+   "MS"
+  ],
+  "minutes_to_final_value": 2.9,
+  "minutes_total": 80.8,
+  "failed_requirements": []
+ }
+]

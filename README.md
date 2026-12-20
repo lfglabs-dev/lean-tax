@@ -55,6 +55,19 @@ They depend only on the standard axioms `propext`, `Classical.choice` and `Quot.
 
 [`docs/TRUST.md`](docs/TRUST.md) lists exactly what you have to read to trust a result.
 
+## Benchmark
+
+Can an AI agent find these plans without our optimizer? We gave Claude Sonnet 5.5 two of the scenarios, once with the
+written rules only (A) and once with the Lean model added (B). All four plans are legal and match the proved best to the
+cent. None of the agents could prove it. Details and limits are in [`bench/`](bench/README.md).
+
+| Scenario | Agent | Terminal wealth | Gap to the proved best | Total time |
+|---|---|---:|---:|---:|
+| `free_1_move` | A: rules only | $967,649.60 | none | 8 min |
+| `free_1_move` | B: rules and Lean model | $967,649.60 | $0.0002 | 68 min |
+| `multi_move_col` | A: rules only | $1,029,976.42 | none | 42 min |
+| `multi_move_col` | B: rules and Lean model | $1,029,976.42 | none | 81 min |
+
 ## Verify it
 
 You need Lean 4.36.0 ([elan](https://github.com/leanprover/elan)), `bc` and `gzip`. `stay_ca` took
